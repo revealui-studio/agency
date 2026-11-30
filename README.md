@@ -14,7 +14,7 @@ This is the customer-facing site for the **agency arm** of RevealUI Studio (serv
 
 ## Stack
 
-The same stack the platform itself runs on — this site consumes published contracts and router packages. Presentation is pinned to the checked-in `vendor/revealui-presentation-0.15.0.tgz`; CI validates that artifact alongside the npm dependencies.
+The same stack the platform itself runs on: this site consumes published contracts and router packages. Presentation is pinned to the checked-in `vendor/revealui-presentation-0.15.0.tgz`; CI validates that artifact alongside the npm dependencies.
 
 - Vite + React 19 (TypeScript strict)
 - Tailwind CSS v4 via `@tailwindcss/vite`
@@ -55,12 +55,12 @@ Vercel project pointed at this repo. `vercel.json` declares the framework + head
 
 Optional, consent-gated. After Accept, the site loads Vercel Speed Insights, the self-hosted Umami tracker (`script.js` with `data-website-id`), and the Sentry browser SDK when `VITE_SENTRY_DSN` is set. Umami records page views, referrer, and UTM query params via History API navigations. Sentry tracing and on-error replay stay at sample rate 0 until Accept *and* a production build; there is no proactive session recording. None of these tools load on Reject or before a choice. Do not add `@vercel/analytics`.
 
-Set these **build-time** variables on the Vercel project for `test` and production. They are not required locally — each sink no-ops when its variable is missing. Do not commit a real Sentry DSN; paste it in Vercel only (org `revealui-studio-llc`, separate agency project preferred).
+Set these **build-time** variables on the Vercel project for `test` and production. They are not required locally: each sink no-ops when its variable is missing. Do not commit a real Sentry DSN; paste it in Vercel only (org `revealui-studio-llc`, separate agency project preferred).
 
 ```bash
 VITE_UMAMI_URL=https://revealui-umami.fly.dev
 VITE_UMAMI_WEBSITE_ID=0fbf4090-7768-47f8-9f85-5ab24a822160
-# VITE_SENTRY_DSN — paste the agency Sentry project DSN in Vercel only; omit locally.
+# VITE_SENTRY_DSN: paste the agency Sentry project DSN in Vercel only; omit locally.
 ```
 
 `vercel.json` CSP allows `script-src` and `connect-src` for `https://revealui-umami.fly.dev`, and `connect-src` for `https://*.ingest.sentry.io` and `https://*.ingest.us.sentry.io`.
@@ -79,9 +79,9 @@ Strategy and design decisions are coordinated internally; see the founder for co
 
 ## Conventions
 
-- **Visual identity shares Cobalt tokens with RevealUI** — Tailwind tokens from `@revealui/presentation/tokens.css`, never overridden, so the site is system-adaptive (dark/light) automatically. **Typeface:** this site uses Geist / Geist Mono; the product marketing site on revealui.com uses Inter / Inter Tight / JetBrains Mono. Tokens and brand accent stay shared; fonts may diverge deliberately.
+- **Visual identity shares Cobalt tokens with RevealUI:** Tailwind tokens from `@revealui/presentation/tokens.css`, never overridden, so the site is system-adaptive (dark/light) automatically. **Typeface:** this site uses Geist / Geist Mono; the product marketing site on revealui.com uses Inter / Inter Tight / JetBrains Mono. Tokens and brand accent stay shared; fonts may diverge deliberately.
 - **Public site is a product-studio homepage plus the three-question calculator.** The calculator defaults to "Studio implements with me" and Pilot. Homepage cards are Consultation $300/hr, Pilot $3,997 (includes 1 Adapter; one receipted action you operate), and Launch $14,500 (up to 3 Adapters). Care is $1,997/mo, optional after Pilot or Launch, and not a homepage card. Adapter $2,497 is an add-on (extras, or while on Care) and is not sold alone. The public name for the $297 line is Domain add-on: after Consultation alone, included at Pilot and Launch. The SKU id stays stage-b. They operate, or they pay to implement. Self-host hops to revealui.com (start free) with no product SKUs. Do not add Fleet / stamp / kit SKUs, $25k / $50k, or third-party booking hosts. The open-source product lives at revealui.com.
-- **No "L.L.C." in any user-facing copy** except the legal-form footer line — brand surface is `RevealUI Studio`, not `RevealUI Studio L.L.C.`.
+- **No "L.L.C." in any user-facing copy** except the legal-form footer line: brand surface is `RevealUI Studio`, not `RevealUI Studio L.L.C.`.
 
 ## Origin
 
