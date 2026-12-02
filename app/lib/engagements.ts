@@ -102,6 +102,14 @@ export const CONSULTATION = {
 export const PILOT_CREDIT_LINE =
   '100% of the Pilot price credits to Launch within 45 days.' as const;
 
+export const OWNER_EDITION_POLICY_EXTRA_DOMAIN =
+  'Each extra domain is $297 (Pilot, Launch and Owner Edition).' as const;
+export const OWNER_EDITION_POLICY_LAUNCH =
+  'Launch includes Owner Edition for your domain, with the first year of updates and support.' as const;
+export const OWNER_EDITION_POLICY_CARE =
+  'Care includes Owner Edition updates and support.' as const;
+export const OWNER_EDITION_POLICY_PILOT = 'Add Owner Edition at Pilot checkout.' as const;
+
 export const PILOT = {
   id: 'pilot',
   name: 'Pilot',

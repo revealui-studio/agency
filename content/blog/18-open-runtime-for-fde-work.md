@@ -43,7 +43,7 @@ If any of those are missing, the handoff is a laptop dependency with a nicer nam
 - Independent deployers and small studios who will never be a lab's FDE headcount but do the same job
 - Agencies and MSPs who productize the motion for clients
 
-Who this is not for: six-month enterprise POCs that need a certification stamp before a first install. That path exists elsewhere. It is not the first-mile product.
+Who this is not for: six-month enterprise POCs that need a certification sign-off before a first install. That path exists elsewhere. It is not the first-mile product.
 
 ## What Studio ships into the field
 
