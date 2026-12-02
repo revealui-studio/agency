@@ -58,8 +58,8 @@ export function Hero() {
             </LinkButton>
           </div>
           <p className="mt-4 text-sm text-muted-foreground">
-            Consultation is paid when you book. Pilot and Launch are invoiced
-            after we agree on scope.{' '}
+            Consultation is paid when you book. Pilot and Launch are invoiced after we agree on
+            scope.{' '}
             <a
               href={`mailto:${CONTACT_EMAIL}`}
               className="font-semibold text-foreground hover:underline"

@@ -22,10 +22,9 @@ describe('QuoteCalculator', () => {
     expect(screen.queryByLabelText('Consultation hours')).not.toBeInTheDocument();
     expect(screen.queryByRole('checkbox')).not.toBeInTheDocument();
     expect(screen.queryByRole('link', { name: 'Book a Consultation' })).not.toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Discuss Pilot on a 30-minute intro' })).toHaveAttribute(
-      'href',
-      INTRO_CALL_URL,
-    );
+    expect(
+      screen.getByRole('link', { name: 'Discuss Pilot on a 30-minute intro' }),
+    ).toHaveAttribute('href', INTRO_CALL_URL);
   });
 
   it('keeps ownership lines and the Google Calendar intro on the quote card', () => {

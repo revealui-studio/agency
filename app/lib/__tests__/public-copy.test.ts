@@ -796,9 +796,7 @@ describe('public copy gates', () => {
     expect(heads).toContain('HOME_DOCUMENT_TITLE');
     expect(heads).toContain('HOME_META_DESCRIPTION');
     expect(app).toContain("routeMeta('/')");
-    expect(HOME_DOCUMENT_TITLE).toBe(
-      'AI Agents for Startups on Your Own Domain | RevealUI Studio',
-    );
+    expect(HOME_DOCUMENT_TITLE).toBe('AI Agents for Startups on Your Own Domain | RevealUI Studio');
     expect(HOME_META_DESCRIPTION).toBe(
       'AI agents for startups, set up on a domain you own and run. Start with a Pilot from RevealUI Studio. Open source core (MIT). Book a 30-minute intro.',
     );
