@@ -20,7 +20,11 @@ describe('QuoteCalculator', () => {
     expect(screen.getByText(PILOT.price)).toBeInTheDocument();
     expect(screen.queryByText(CONSULTATION.price)).not.toBeInTheDocument();
     expect(screen.queryByLabelText('Consultation hours')).not.toBeInTheDocument();
-    expect(screen.queryByRole('checkbox')).not.toBeInTheDocument();
+    expect(
+      screen.getByRole('checkbox', {
+        name: 'Each extra domain is $297 (Pilot, Launch and Owner Edition).',
+      }),
+    ).not.toBeChecked();
     expect(screen.queryByRole('link', { name: 'Book a Consultation' })).not.toBeInTheDocument();
     expect(
       screen.getByRole('link', { name: 'Discuss Pilot on a 30-minute intro' }),
@@ -83,7 +87,11 @@ describe('QuoteCalculator', () => {
       `${CONSULTATION_BOOK_PATH}?hours=4&stage_b=false`,
     );
     expect(container.textContent ?? '').not.toMatch(/\bHour\b/);
-    expect(screen.getByRole('checkbox', { name: 'Domain add-on: $297' })).not.toBeChecked();
+    expect(
+      screen.queryByRole('checkbox', {
+        name: 'Each extra domain is $297 (Pilot, Launch and Owner Edition).',
+      }),
+    ).not.toBeInTheDocument();
     expect(screen.queryByRole('checkbox', { name: /On Care/ })).not.toBeInTheDocument();
     expect(screen.queryByLabelText('Extra Adapters')).not.toBeInTheDocument();
     expect(container.textContent ?? '').not.toMatch(/waive/i);
@@ -109,20 +117,34 @@ describe('QuoteCalculator', () => {
     expect(screen.getByLabelText('Adapters')).toBeInTheDocument();
     fireEvent.change(screen.getByLabelText('Adapters'), { target: { value: '1' } });
     expect(screen.getByText('$2,497')).toBeInTheDocument();
-    expect(screen.queryByRole('checkbox', { name: 'Domain add-on: $297' })).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole('checkbox', {
+        name: 'Each extra domain is $297 (Pilot, Launch and Owner Edition).',
+      }),
+    ).not.toBeInTheDocument();
   });
 
-  it('keeps Stage B as a paid add-on with no public credit control', () => {
+  it('prices only an extra domain on Pilot and Launch, and does not charge one on Consultation', () => {
     const view = render(<QuoteCalculator />);
     fireEvent.click(screen.getByRole('radio', { name: OUTCOME_OPTIONS[0].label }));
-    fireEvent.click(screen.getByRole('checkbox', { name: 'Domain add-on: $297' }));
+    expect(
+      screen.queryByRole('checkbox', {
+        name: 'Each extra domain is $297 (Pilot, Launch and Owner Edition).',
+      }),
+    ).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Book a Consultation' })).toHaveAttribute(
+      'href',
+      `${CONSULTATION_BOOK_PATH}?hours=1&stage_b=false`,
+    );
+    fireEvent.click(screen.getByRole('radio', { name: OUTCOME_OPTIONS[1].label }));
+    fireEvent.click(
+      screen.getByRole('checkbox', {
+        name: 'Each extra domain is $297 (Pilot, Launch and Owner Edition).',
+      }),
+    );
     expect(screen.queryByRole('checkbox', { name: /waive/i })).not.toBeInTheDocument();
     expect(view.container.textContent ?? '').not.toMatch(/waive/i);
     expect(screen.getByText('$297')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Book a Consultation' })).toHaveAttribute(
-      'href',
-      `${CONSULTATION_BOOK_PATH}?hours=1&stage_b=true`,
-    );
     expect(screen.queryByText('Domain add-on credit')).not.toBeInTheDocument();
     expect(screen.queryByText('$0')).not.toBeInTheDocument();
   });

@@ -5,12 +5,8 @@ import {
   Button,
   Card,
   CardFooter,
-  Checkbox,
-  CheckboxField,
-  Description,
   FormField,
   Input,
-  Label,
   LinkButton,
   Select,
 } from '@revealui/presentation';
@@ -40,7 +36,6 @@ import {
   consultationWhenLine,
   NETWORK_LINK_USED,
   rememberConsultationReceipt,
-  STAGE_B_CHECKBOX,
   STAGE_B_HELPER,
   STAGE_B_ON_ORDER,
 } from '@/lib/consultation-buyer';
@@ -451,20 +446,7 @@ export function ConsultationBookPage({
               {STAGE_B_ON_ORDER}
             </p>
           ) : (
-            <div>
-              <CheckboxField className="rounded-xl border border-border px-4 py-3">
-                <Checkbox
-                  aria-describedby="consultation-stage-b"
-                  aria-labelledby="consultation-stage-b-label"
-                  checked={stageB}
-                  onChange={setStageB}
-                />
-                <Label id="consultation-stage-b-label">{STAGE_B_CHECKBOX}</Label>
-              </CheckboxField>
-              <Description className="mt-2" id="consultation-stage-b">
-                {STAGE_B_HELPER}
-              </Description>
-            </div>
+            <p className="mt-2 text-sm text-muted-foreground">{STAGE_B_HELPER}</p>
           )}
 
           <div>

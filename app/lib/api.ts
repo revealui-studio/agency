@@ -41,7 +41,7 @@ export async function submitContact(data: ContactFormData): Promise<string | nul
       const body = (await res.json().catch(() => ({}))) as ContactResponseError;
       return (
         (typeof body.error === 'string' ? body.error : undefined) ??
-        `We couldn't deliver your message right now (status ${res.status}). Email ${CONTACT_EMAIL} directly and we aim to respond within 1–2 business days.`
+        `We couldn't deliver your message right now (status ${res.status}). Email ${CONTACT_EMAIL} directly and we reply within 1 business day.`
       );
     }
 

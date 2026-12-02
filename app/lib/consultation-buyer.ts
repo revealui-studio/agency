@@ -2,8 +2,8 @@
  * Buyer-facing Consultation copy. The book page, the confirmation draft,
  * and the calendar invite share these sentences.
  *
- * Do not describe the Domain add-on as waived, free, or credited.
- * The book helper may say the Domain add-on is included with Pilot or Launch.
+ * Do not describe a fee as waived, free, or credited.
+ * Pilot and Launch each include setup on one domain. Each extra domain is $297.
  * The Stripe SKU stays stage-b. The buyer invite is the calendar event.
  */
 
@@ -14,6 +14,7 @@ import {
   CONSULTATION_DELIVERABLE,
   CONSULTATION_PRICE,
   DOMAIN_ADD_ON_LINE_ITEM,
+  SETUP_ON_ONE_DOMAIN,
   STAGE_B_CENTS,
   STAGE_B_PRICE,
 } from './engagements.ts';
@@ -22,13 +23,12 @@ import { CONTACT_EMAIL } from './site.ts';
 export const CONSULTATION_BOOK_INTRO =
   'Weekday slots in Eastern Time, 9:00 AM to 5:00 PM. $300 per hour. The 30-minute intro stays a separate booking.';
 
-export const STAGE_B_ADDON = `${DOMAIN_ADD_ON_LABEL}: optional, ${STAGE_B_PRICE} after a Consultation alone.`;
+export const STAGE_B_ADDON = SETUP_ON_ONE_DOMAIN;
 
 export const STAGE_B_CHECKBOX = DOMAIN_ADD_ON_LINE_ITEM;
 
-/** Book-page checkbox helper. Included with Pilot or Launch. Not a waiver. */
-export const STAGE_B_HELPER =
-  'Attach your own domain to the share host. Optional at Consultation; included with Pilot or Launch.';
+/** Book-page helper. First domain setup is included in Pilot and Launch. */
+export const STAGE_B_HELPER = SETUP_ON_ONE_DOMAIN;
 
 /** Network book link. The pack is on the order. Do not say the fee was removed. */
 export const STAGE_B_ON_ORDER = `${DOMAIN_ADD_ON_LABEL} is on this order.`;

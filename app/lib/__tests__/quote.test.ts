@@ -13,7 +13,6 @@ import {
   DEFAULT_HOSTER,
   DEFAULT_OUTCOME,
   DEFAULT_PLACES,
-  DOMAIN_ADD_ON_LABEL,
   INTRO_BODY,
   INTRO_HEADING,
   QUOTE_CALCULATOR_LEAD,
@@ -35,8 +34,16 @@ describe('buildQuote', () => {
       false,
     );
     const launch = buildQuote({ hoster: 'studio', outcome: 'launch', places: 'one', stageB: true });
-    expect(launch.lines.map((line) => line.price)).toEqual([LAUNCH.price, 'Included', 'Included']);
-    expect(launch.lines[0]?.detail).toContain('Half before work starts, half on delivery');
+    expect(launch.lines.map((line) => line.price)).toEqual([
+      LAUNCH.price,
+      'Included',
+      'Included',
+      '$297',
+    ]);
+    expect(launch.lines[0]?.detail).toContain('Up to 3 Adapters, set up on one domain');
+    expect(launch.lines.find((line) => line.id === 'stage-b-list')?.title).toBe(
+      'Each extra domain',
+    );
   });
 
   it('sends self-host visitors to the product site without quoting product SKUs', () => {
@@ -83,7 +90,7 @@ describe('buildQuote', () => {
     expect(quote.lines.map((line) => line.title)).not.toContain('Domain pack');
   });
 
-  it('prices the domain add-on at list and does not add a credit line', () => {
+  it('does not charge a Domain add-on on Consultation, including when an extra domain is requested', () => {
     const off = buildQuote({
       hoster: 'studio',
       outcome: 'consultation',
@@ -97,13 +104,22 @@ describe('buildQuote', () => {
       places: 'one',
       stageB: true,
     });
-    expect(on.lines.find((line) => line.id === 'stage-b-list')?.price).toBe('$297');
-    expect(on.lines.find((line) => line.id === 'stage-b-list')?.title).toBe('Domain add-on');
-    expect(on.lines.some((line) => line.id === 'stage-b-credit')).toBe(false);
+    expect(on.lines.some((line) => line.id.startsWith('stage-b'))).toBe(false);
     expect(JSON.stringify(on)).not.toMatch(/Domain pack credit|waivedBy|guest-waive/);
   });
 
-  it('does not add a second Stage B charge when the offer already includes it', () => {
+  it('includes setup on one domain for Pilot and Launch and prices only an extra domain', () => {
+    const includedOnly = buildQuote({
+      hoster: 'studio',
+      outcome: 'plan',
+      places: 'one',
+    });
+    expect(includedOnly.lines.find((line) => line.id === 'stage-b')?.price).toBe('Included');
+    expect(includedOnly.lines.find((line) => line.id === 'stage-b')?.title).toBe(
+      'Setup on one domain',
+    );
+    expect(includedOnly.lines.some((line) => line.id === 'stage-b-list')).toBe(false);
+
     const quote = buildQuote({
       hoster: 'studio',
       outcome: 'plan',
@@ -111,7 +127,9 @@ describe('buildQuote', () => {
       stageB: true,
     });
     expect(quote.lines.find((line) => line.id === 'stage-b')?.price).toBe('Included');
-    expect(quote.lines.find((line) => line.id === 'stage-b')?.title).toBe(DOMAIN_ADD_ON_LABEL);
+    expect(quote.lines.find((line) => line.id === 'stage-b')?.title).toBe('Setup on one domain');
+    expect(quote.lines.find((line) => line.id === 'stage-b-list')?.price).toBe('$297');
+    expect(quote.lines.find((line) => line.id === 'stage-b-list')?.title).toBe('Each extra domain');
     expect(quote.lines.some((line) => line.id === 'stage-b-credit')).toBe(false);
   });
 
@@ -154,7 +172,9 @@ describe('buildQuote', () => {
   it('names Care and the Domain add-on on the calculator lead', () => {
     expect(QUOTE_CALCULATOR_LEAD).toContain('Adapter $2,497');
     expect(QUOTE_CALCULATOR_LEAD).toContain('Care $1,997/mo');
-    expect(QUOTE_CALCULATOR_LEAD).toContain('Domain add-on $297');
+    expect(QUOTE_CALCULATOR_LEAD).toContain(
+      'Pilot and Launch each include setup on one domain. Each extra domain is $297.',
+    );
     expect(QUOTE_CALCULATOR_LEAD).not.toMatch(/Stage B/);
     expect(QUOTE_CALCULATOR_LEAD).not.toContain('\u2014');
   });

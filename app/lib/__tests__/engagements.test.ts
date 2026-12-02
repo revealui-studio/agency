@@ -9,11 +9,11 @@ import {
   ADAPTER_CARE_HELP,
   ADAPTER_CATEGORIES,
   ADAPTER_CENTS,
+  ADAPTER_DEFINITION,
   ADAPTER_PRICE,
   ADAPTER_ROLE,
   CARE_PRICE,
   CONSULTATION,
-  CONSULTATION_DELIVERABLE,
   CUSTOM_BUILD,
   FLEET_STAMP,
   LAUNCH,
@@ -34,8 +34,7 @@ describe('public studio offers', () => {
     expect(CONSULTATION.name).toBe('Consultation');
     expect(CONSULTATION.price).toBe('$300');
     expect(CONSULTATION.includes).toEqual([
-      'A focused review of your system',
-      CONSULTATION_DELIVERABLE,
+      'A paid first session, on Google Meet, to scope the work.',
     ]);
     expect(PILOT.name).toBe('Pilot');
     expect(PILOT.price).toBe('$3,997');
@@ -73,20 +72,22 @@ describe('public studio offers', () => {
     expect(names).not.toContain('Guardrail agent');
     expect(names).not.toContain('Guardrail agent (template)');
     expect(names).not.toContain('Knowledge Graph');
-    expect(PILOT.tagline).toBe('One site. One receipted action you operate.');
-    expect(PILOT.description).toMatch(/one receipted action you operate/i);
-    expect(PILOT.description).toMatch(/Includes 1 Adapter/i);
-    expect(PILOT.description).toMatch(/The Domain add-on is included/);
+    expect(PILOT.tagline).toBe('RevealUI set up on one domain, with 1 Adapter.');
+    expect(PILOT.description).toMatch(/RevealUI set up on one domain, with 1 Adapter/);
+    expect(PILOT.description).toMatch(/1 Adapter/);
+    expect(PILOT.description).toContain(
+      '100% of the Pilot price credits to Launch within 45 days.',
+    );
     expect(PILOT.description).not.toMatch(/\bdomain pack\b/i);
-    expect(PILOT.includes).toContain('Domain add-on included');
+    expect(PILOT.includes).toContain('RevealUI set up on one domain');
     expect(PILOT.description).toMatch(/45 days/i);
     expect(PILOT.description).not.toMatch(/written plan/i);
     expect(PILOT.description).not.toMatch(/\bdemo\b/i);
     expect(PILOT.description).not.toMatch(/\bSpec\b/);
     expect(PILOT.description).not.toMatch(/Proof Sprint/);
-    expect(LAUNCH.description).toMatch(/inside this offer/i);
-    expect(LAUNCH.includes).toContain('Runbook');
-    expect(LAUNCH.includes).toContain('30-day async stabilization');
+    expect(LAUNCH.description).toMatch(/Up to 3 Adapters, set up on one domain/);
+    expect(LAUNCH.includes).toContain('Up to 3 Adapters');
+    expect(LAUNCH.includes).toContain('Set up on one domain');
     expect(PUBLIC_OFFERS).toHaveLength(3);
     expect(LAUNCH.description).not.toMatch(/\$\d/);
   });
@@ -101,7 +102,7 @@ describe('public studio offers', () => {
     expect(CONSULTATION.payment).toContain('No holdback');
     expect(CONSULTATION.payment).toContain('Pay $300 per hour when you book the slot');
     expect(CONSULTATION.payment).not.toContain('first half back');
-    expect(PILOT.payment).toContain('Credits 100% to Launch');
+    expect(PILOT.payment).toContain('100% of the Pilot price credits to Launch');
     expect(PILOT.payment).toContain('45 days');
     expect(PILOT.payment).toContain('You keep the site if you walk');
     expect(PILOT.payment).not.toContain('first half back');
@@ -113,8 +114,8 @@ describe('public studio offers', () => {
     expect(ADAPTER.price).toBe(ADAPTER_PRICE);
     expect(ADAPTER.price).toBe('$2,497');
     expect(ADAPTER_CENTS).toBe(249_700);
-    expect(PILOT.description).toMatch(/Includes 1 Adapter/);
-    expect(LAUNCH.description).toMatch(/up to 3 Adapters/);
+    expect(PILOT.description).toMatch(/with 1 Adapter/);
+    expect(LAUNCH.description).toMatch(/Up to 3 Adapters/);
     expect(ADAPTER.description).toMatch(/Not sold alone/);
     expect(ADAPTER.description).toMatch(/while on Care \(\$1,997\/mo\)/);
     expect(ADAPTER_CARE_HELP).toBe(
@@ -123,16 +124,19 @@ describe('public studio offers', () => {
     expect(ADAPTER_CALC_LABEL).toBe('Adapter: one tool category, one custom integration');
     expect(LAUNCH.notIncluded).toContain(`Care (${CARE_PRICE}), which is optional`);
     expect(ADAPTER_ROLE).toBe(
-      'Pilot and Launch connect how leads find you, pay you, and get delivered to. An Adapter keeps one tool category on that work. It is not sold alone.',
+      'An Adapter is one custom integration between your RevealUI and one tool category, built by the Studio inside Pilot, Launch or Care. Your agents can call it, reads and writes are governed where scoped, every action gets a receipt, and you get a runbook.',
     );
+    expect(ADAPTER_ROLE).not.toMatch(/MCP/i);
     expect(ADAPTER_ROLE).not.toMatch(/leak|lead desk/);
     expect(ADAPTER_ROLE).not.toMatch(/\u2014/);
     expect(ADAPTER_CATEGORIES).toBe(
       'field-service CRM / estimating / dispatch, gallery / proofing, shopping cart, phone / SMS, calendar, payments / wallets, or labs / fulfillment',
     );
     expect(ADAPTER.description).toBe(
-      `One custom integration to one tool category (${ADAPTER_CATEGORIES}). Governed read/write where scoped, the agent can act on it, a receipt proves the action, and a short runbook. Pilot includes 1. Launch includes up to 3. List price is for extras. ${ADAPTER_CARE_HELP} Not sold alone.`,
+      `${ADAPTER_DEFINITION} Pilot includes 1. Launch includes up to 3. List price is for extras. ${ADAPTER_CARE_HELP} Not sold alone.`,
     );
+    expect(ADAPTER.description).not.toMatch(/MCP/i);
+    expect(ADAPTER.description).not.toMatch(/\u2014/);
     expect(ADAPTER.tagline).toBe('One tool category on Pilot, Launch, or Care.');
   });
 

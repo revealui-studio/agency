@@ -9,7 +9,7 @@
 import type { StageBFee } from './consultation-booking.ts';
 import { CONSULTATION_UNIT_CENTS, consultationDueCents } from './consultation-hours.ts';
 import { DOMAIN_ADD_ON_LABEL } from './domain-pack.ts';
-import { CONSULTATION, CONSULTATION_PRICE, STAGE_B_CENTS, STAGE_B_PRICE } from './engagements.ts';
+import { CONSULTATION, CONSULTATION_PRICE, STAGE_B_CENTS } from './engagements.ts';
 
 /** Live Consultation price. $300 per hour. Override with STRIPE_CONSULTATION_PRICE_ID. */
 export const DEFAULT_CONSULTATION_PRICE_ID = 'price_1TxpQTJz64n6uEibitNE5eJP' as const;
@@ -88,7 +88,7 @@ export function consultationCheckoutDescription(hours: number): string {
 }
 
 export function domainAddOnCheckoutDescription(): string {
-  return `Custom domain setup, ${STAGE_B_PRICE}. Included at Pilot and Launch.`;
+  return 'Each extra domain is $297. Pilot and Launch each include setup on one domain.';
 }
 
 export function consultationPriceDataLine(hours: number): CheckoutPriceDataLine {

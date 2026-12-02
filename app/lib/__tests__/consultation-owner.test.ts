@@ -35,8 +35,14 @@ const booking: Booking = {
 
 describe('consultation mail copy', () => {
   it('keeps the session deliverable distinct from the optional domain pack', () => {
-    expect(CONSULTATION.description).toContain(CONSULTATION_DELIVERABLE);
-    expect(CONSULTATION.includes).toContain(CONSULTATION_DELIVERABLE);
+    expect(CONSULTATION.description).toBe(
+      'A paid first session, on Google Meet, to scope the work.',
+    );
+    expect(CONSULTATION.description).not.toContain(CONSULTATION_DELIVERABLE);
+    expect(CONSULTATION.includes).not.toContain(CONSULTATION_DELIVERABLE);
+    expect(CONSULTATION_DELIVERABLE).toBe('Session notes and a recommended next step.');
+    expect(CONSULTATION_DELIVERABLE).not.toMatch(/each extra domain|Domain add-on/i);
+    expect(CONSULTATION.description).not.toMatch(/each extra domain|Domain add-on/i);
     for (const stage_b of [false, true]) {
       const input = { ...booking, stage_b };
       for (const text of [confirmationText(input), calendarInviteDescription(input)]) {

@@ -653,7 +653,8 @@ describe('public copy gates', () => {
     expect(hero).not.toMatch(/Fortune 500|SOC ?2 certified|SOC2 ready|Maryville/i);
     expect(findBannedToolNames(hero)).toEqual([]);
     expect(hero).not.toMatch(/Meet the Fleet/i);
-    expect(about).toContain('the agentic business runtime');
+    expect(about).toContain('the self-hosted AI agent runtime');
+    expect(about).not.toContain('agentic business runtime');
     expect(about).toMatch(/paid studio work:/);
     expect(about).toContain('{CONSULTATION.name}');
     expect(about).toContain('PILOT.name');
@@ -680,29 +681,24 @@ describe('public copy gates', () => {
     expect(consultationOffer).toContain('"@type": "UnitPriceSpecification"');
     expect(consultationOffer).toContain('"unitCode": "HUR"');
     expect(consultationOffer).toContain('"unitText": "hour"');
-    expect(consultationOffer).toContain(CONSULTATION_DELIVERABLE);
+    expect(consultationOffer).toContain('A paid first session, on Google Meet, to scope the work.');
     expect(consultationOffer).toContain('$300 per hour');
     const pilotOffer = jsonLd.slice(
       jsonLd.indexOf('"name": "Pilot"'),
       jsonLd.indexOf('"name": "Launch"'),
     );
-    expect(pilotOffer).toContain('One receipted action you operate.');
-    expect(pilotOffer).toContain('The Domain add-on is included.');
+    expect(pilotOffer).toContain('RevealUI set up on one domain, with 1 Adapter.');
     expect(pilotOffer).toContain(PILOT_CREDIT_LINE);
     const launchOffer = jsonLd.slice(
       jsonLd.indexOf('"name": "Launch"'),
       jsonLd.indexOf('"name": "Adapter"'),
     );
-    expect(launchOffer).toContain('The Domain add-on is included.');
-    expect(launchOffer).toContain('30 days of async stabilization');
+    expect(launchOffer).toContain('Up to 3 Adapters, set up on one domain.');
+    expect(launchOffer).toContain('You own the result.');
     expect(quote).toContain("DEFAULT_OUTCOME: Outcome = 'plan'");
     expect(quote).toContain("label: 'Consultation: $300/hr'");
-    expect(quote).toContain(
-      "label: 'Pilot: one site, one receipted action you operate (includes 1 Adapter)'",
-    );
-    expect(quote).toContain(
-      "label: 'Launch: money path live on your accounts (includes up to 3 Adapters)'",
-    );
+    expect(quote).toContain("label: 'Pilot: RevealUI set up on one domain, with 1 Adapter'");
+    expect(quote).toContain("label: 'Launch: up to 3 Adapters, set up on one domain'");
     expect(quote).toContain('Product licenses are separate');
     expect(quote).not.toContain('outcome validation or proof of work. Licenses');
     expect(quote).not.toMatch(/free website/i);
@@ -833,7 +829,7 @@ describe('public copy gates', () => {
     expect(hero).not.toMatch(/SOC ?2|certified|ISO 27001/i);
     expect(hero).not.toMatch(/Fortune 500/);
 
-    expect(offers).toContain("tagline: 'One site. One receipted action you operate.'");
+    expect(offers).toContain("tagline: 'RevealUI set up on one domain, with 1 Adapter.'");
   });
 
   it('lists the process page in the public sitemap', () => {
@@ -891,15 +887,11 @@ describe('public copy gates', () => {
     expect(offers).toContain("name: 'Pilot'");
     expect(offers).toContain("name: 'Launch'");
     expect(offers).not.toMatch(/name: 'Knowledge Graph'/);
-    expect(offers).toContain('30 days of async stabilization');
+    expect(offers).toContain('Up to 3 Adapters, set up on one domain');
     expect(PUBLIC_OFFERS).toHaveLength(3);
     expect(quote).toContain("label: 'Consultation: $300/hr'");
-    expect(quote).toContain(
-      "label: 'Pilot: one site, one receipted action you operate (includes 1 Adapter)'",
-    );
-    expect(quote).toContain(
-      "label: 'Launch: money path live on your accounts (includes up to 3 Adapters)'",
-    );
+    expect(quote).toContain("label: 'Pilot: RevealUI set up on one domain, with 1 Adapter'");
+    expect(quote).toContain("label: 'Launch: up to 3 Adapters, set up on one domain'");
     expect(quote).not.toMatch(/Knowledge Graph/);
     expect(quote).not.toMatch(/RevMind/);
     expect(jsonLd).not.toContain('"name": "Knowledge Graph"');
@@ -986,6 +978,8 @@ describe('public copy gates', () => {
     expect(pdfText).toContain('Pilot $3,997');
     expect(pdfText).toContain('Launch $14,500');
     expect(pdfText).not.toMatch(/Proof Sprint|\$0 gifts|Asset unlocked for Joshua/i);
+    expect(pdfText).not.toMatch(/free 30-minute/i);
+    expect(pdfText).toContain('Book a 30-minute intro on revealuistudio.com.');
     expect(pdfText).not.toMatch(/HOLD public|Joshua OK|Media Manager|agency#204|publish OK/i);
     expect(pdfText).not.toContain('\\227');
     expect(pdfText).not.toContain('\u2014');

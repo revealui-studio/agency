@@ -11,7 +11,7 @@ Most agent software is easy to demo and hard to leave behind. The customer has a
 
 The industry named the people who answer that in the field, then staffed the role widely. Labs, data platforms, and vertical AI companies hire forward deployed engineers because demos do not deploy themselves. Complex AI needs implementation.
 
-Most of those teams still leave a vendor-owned stack. RevealUI is the self-hosted runtime built for a different handoff. Your business and the agents that run it live under one roof. Every agent is a governed and audited user that lives on your infrastructure. Studio's job is the forward-deployed practice on that runtime: stamp, wire, hand over, leave the keys.
+Most of those teams still leave a vendor-owned stack. RevealUI is the self-hosted runtime built for a different handoff. Your business and the agents that run it live under one roof. Every agent is a governed and audited user that lives on your infrastructure. Studio's job is the forward-deployed practice on that runtime: set up, wire, hand over, leave the keys.
 
 ## The job is bigger than one company
 

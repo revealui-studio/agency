@@ -169,7 +169,7 @@ export function QuoteCalculator() {
                     </p>
                   </div>
                 ) : null}
-                {outcome === 'consultation' ? (
+                {outcome === 'plan' || outcome === 'launch' ? (
                   <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-border px-4 py-3 has-[:checked]:border-primary has-[:checked]:bg-primary/5">
                     <input
                       type="checkbox"
