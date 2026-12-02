@@ -17,12 +17,7 @@ import {
 import { publishedCases } from '../data/cases/index.ts';
 import { publishedPress } from '../data/press/index.ts';
 import { STUDIO_BLOG_HOME_H1, STUDIO_BLOG_HOME_SUB } from './blog-copy.ts';
-import {
-  CONSULTATION_BOOK_INTRO,
-  CONSULTATION_CANCEL,
-  CONSULTATION_SUCCESS,
-  STAGE_B_ADDON,
-} from './consultation-buyer.ts';
+import { CONSULTATION_CANCEL, CONSULTATION_SUCCESS } from './consultation-buyer.ts';
 import { HOME_DOCUMENT_TITLE, HOME_META_DESCRIPTION } from './home-document.ts';
 
 export const STUDIO_ORIGIN = 'https://revealuistudio.com';
@@ -111,7 +106,8 @@ const ROUTE_SPECS: readonly RouteSpec[] = [
   {
     path: '/consultation/book',
     title: 'Book a Consultation | RevealUI Studio',
-    description: `${CONSULTATION_BOOK_INTRO} ${STAGE_B_ADDON}`,
+    description:
+      'Book a paid Consultation with RevealUI Studio, on Google Meet, to scope the work.',
   },
   {
     path: '/consultation/book/success',
