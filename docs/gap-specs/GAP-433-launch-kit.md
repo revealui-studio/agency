@@ -34,10 +34,12 @@ The coordination-repo copy of this kit was not reachable from this checkout. Thi
 | Tier | List price | Say it when |
 |---|---|---|
 | Free | $0 | Always fine. 1 site, 3 users, local AI, 200 API req/min. |
-| Pro | $49/mo | Always fine. 5 sites, 25 users, 10,000 agent tasks/mo, 300 req/min. |
-| Max | **$99/mo** ($799/yr) | Always fine. 15 sites, 100 users, 50,000 agent tasks/mo, 600 req/min. |
+| Pro | $49/mo ($470/yr) | Always fine. 5 sites, 25 users, 10,000 agent tasks/mo, 300 req/min. |
+| Max | **$99/mo** ($950/yr) | Always fine. 15 sites, 100 users, 50,000 agent tasks/mo, 600 req/min. |
 | Enterprise | Inquire / contact sales | Unlimited sites, users, and agent tasks on the published table. Customer still self-hosts. |
-| Pro Perpetual | $1,499 one-time, $149/yr support renewal | Only if someone asks about a perpetual license. |
+| RevealUI Owner Edition | $1,900 one-time, first year of updates and email support included, then $380/yr to renew | If someone asks about a one-time license. Say: "One-time, self-hosted license for your domain." "Built and licensed for your domain." "Includes Pro and Max on one licensed domain, up to 15 sites, 100 users and 50,000 agent tasks a month, on infrastructure you own." Do not say lifetime, buy once, or Pro Perpetual. |
+
+Each extra domain is $297 (Pilot, Launch and Owner Edition).
 
 Max is **$99/mo**. Do not write **$299**.
 
@@ -48,8 +50,9 @@ Open-source packages are MIT. Pro packages are Fair Source (FSL-1.1-MIT) and con
 | Offer | List price |
 |---|---|
 | Consultation | **$300** (tax $0). Default 1 hour. Multi-hour is $300 × hours. |
-| Pilot | **$3,997**. Includes 1 Adapter. One site, one receipted action they operate. Credits 100% to Launch if you start Launch within 45 days. |
-| Launch | **$14,500**. Architecture stays inside this offer. Runbook. 30-day async stabilization. |
+| Pilot | **$3,997**. Includes 1 Adapter. One site, one receipted action they operate. Credits 100% to Launch if you start Launch within 45 days. Add Owner Edition at Pilot checkout. The Pilot credit still applies to Launch only; it does not cover Owner Edition. |
+| Launch | **$14,500**. Architecture stays inside this offer. Runbook. 30-day async stabilization. Launch includes Owner Edition for your domain, with the first year of updates and support. Launch price unchanged. |
+| Care | **$1,997/mo**. Optional. Care includes Owner Edition updates and support. |
 
 Do not put these prices in the opening post. The opening post stays on the product.
 
@@ -89,9 +92,9 @@ Two ways in:
 
 Honest limits. The published quick start uses a hosted database URL, and it marks the payments processor and object storage optional for local dev. The default documented deploy still uses those cloud pieces. Local inference (a local inference runtime) is an optional path, not the default. I am not describing a zero-account offline appliance.
 
-License. Open-source packages are MIT. Pro packages are Fair Source (FSL-1.1-MIT) and convert to MIT two years after each release.
+License. Open-source packages are MIT. Pro packages are Fair Source (FSL-1.1-MIT). The 1.x line converts to the MIT license on April 8, 2028.
 
-Licenses, if you want one. Free is $0 (1 site, 3 users, local AI). Pro is $49/mo. Max is $99/mo ($799/yr). Enterprise is inquire, and you still self-host. You can clone the repo without buying a license.
+Licenses, if you want one. Free is $0 (1 site, 3 users, local AI). Pro is $49/mo. Max is $99/mo ($950/yr). Enterprise is inquire, and you still self-host. You can clone the repo without buying a license.
 
 Where it actually is. The runtime is shipped and the product docs mark it Beta. Payments processor live mode is on. That is a billing-rail fact, not a customer claim. There are no paying external customers yet. RevealUI is not SOC 2 certified.
 
@@ -123,9 +126,9 @@ I built RevealUI. It is an agentic business runtime you run on your own domain. 
 
 Self-host is the point of the post. `npx create-revealui@latest` is the new-project path (Node.js 24+, pnpm 10+). The repo-root docker-compose.yml runs local Postgres (pgvector/pgvector:pg16) as the local database, plus the Hono API (port 3004) and the Next.js admin (port 4000). The marketing site is not in that compose. The quick start's database example is a hosted database, and the payments processor and object storage are optional for local dev. Local inference via a local inference runtime is optional. The default documented deploy still uses a hosted database, a payments processor, and object storage. This is not a single-binary homelab app with no accounts.
 
-Open-source packages are MIT. Pro packages are FSL-1.1-MIT and convert to MIT two years after each release.
+Open-source packages are MIT. Pro packages are FSL-1.1-MIT. The 1.x line converts to the MIT license on April 8, 2028.
 
-Free is $0. Pro is $49/mo. Max is $99/mo ($799/yr). Enterprise is inquire. You still self-host. I am not posting this to sell a hosted seat.
+Free is $0. Pro is $49/mo. Max is $99/mo ($950/yr). Enterprise is inquire. You still self-host. I am not posting this to sell a hosted seat.
 
 The runtime is shipped and marked Beta in the product docs. There are no paying external customers yet. Payments processor live mode is on; that only means the billing rail exists. RevealUI is not SOC 2 certified.
 
@@ -150,13 +153,13 @@ The compose file ships a local Postgres container (pgvector/pgvector:pg16) becau
 **“What’s the license / what’s not MIT?”**
 
 ```
-Open-source packages are MIT. Pro packages are FSL-1.1-MIT and convert to MIT two years after each release. Before I name the FSL package list I will re-read docs/MARKETING_METRICS.md section 1, because that list is the source.
+Open-source packages are MIT. Pro packages are FSL-1.1-MIT. The 1.x line converts to the MIT license on April 8, 2028. Before I name the FSL package list I will re-read docs/MARKETING_METRICS.md section 1, because that list is the source.
 ```
 
 **“How much is Max?”**
 
 ```
-Max is $99/mo, or $799/yr. Pro is $49/mo. Free is $0. Enterprise is inquire.
+Max is $99/mo, or $950/yr. Pro is $49/mo. Free is $0. Enterprise is inquire.
 ```
 
 **“Do you have users / customers / revenue?”**
