@@ -2,7 +2,7 @@
  * Buyer-facing Consultation copy. The book page, the confirmation draft,
  * and the calendar invite share these sentences.
  *
- * Do not describe a fee as waived, free, or credited.
+ * Do not describe a fee as waived or free.
  * Pilot and Launch each include setup on one domain. Each extra domain is $297.
  * The Stripe SKU stays stage-b. The buyer invite is the calendar event.
  */
