@@ -20,11 +20,10 @@ import {
 } from '@/lib/engagements';
 
 /**
- * Raster shop-line on public/og-card.png. Document title / OG title stay the
- * known-for H1. This card line is not the homepage H1 and is not the live
- * hero pain breath.
+ * Raster headline on public/og-card.png. Matches the visible homepage H1.
+ * Document title and OG title stay the Brand SEO title in index.html.
  */
-export const OG_CARD_HEADLINE = 'Build a business workflow your team can operate.';
+export const OG_CARD_HEADLINE = 'AI agents for startups, running on your own domain.';
 
 /**
  * Locked public ladder painted on the card.
@@ -37,7 +36,7 @@ export const OG_CARD_SKU_LINE =
 /** Catalog composition the SKU line must stay equal to. */
 export const OG_CARD_SKU_FROM_OFFERS = `${CONSULTATION.name} ${CONSULTATION.price}/hr, ${PILOT.name} ${PILOT.price} (includes ${ADAPTER_INCLUDED_ON_PILOT} Adapter), ${LAUNCH.name} ${LAUNCH.price} (up to ${ADAPTER_INCLUDED_ON_LAUNCH} Adapters), ${CARE.name} ${CARE.price}`;
 
-export const OG_CARD_BOOKING_LINE = 'Book a free 30-minute intro.';
+export const OG_CARD_BOOKING_LINE = 'Book a 30-minute intro.';
 
 export const OG_CARD_URL = 'revealuistudio.com';
 

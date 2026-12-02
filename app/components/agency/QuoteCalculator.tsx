@@ -253,8 +253,8 @@ export function QuoteCalculator() {
                 className="w-full justify-center"
               >
                 {quote.kind === 'studio' && outcome !== 'consultation'
-                  ? `Discuss ${quote.heading} on a free intro`
-                  : 'Book a free 30-minute intro'}
+                  ? `Discuss ${quote.heading} on a 30-minute intro`
+                  : 'Book a 30-minute intro'}
               </LinkButton>
             </div>
           </aside>

@@ -1,11 +1,11 @@
 /**
  * Home document title and meta description.
- * The visible H1 lives on the hero. This title is the same known-for sentence
- * without the period. Pain is not the document title.
+ * The visible H1 lives on the hero. Title and meta follow Brand SEO wording
+ * from 2026-12-01.
  */
 
 export const HOME_DOCUMENT_TITLE =
-  'RevealUI Studio | Build a business workflow your team can operate' as const;
+  'AI Agents for Startups on Your Own Domain | RevealUI Studio' as const;
 
 export const HOME_META_DESCRIPTION =
-  'Work with Joshua Vaughn to review, test, or launch a RevealUI business flow on your accounts. Book a free 30-minute intro with RevealUI Studio.' as const;
+  'AI agents for startups, set up on a domain you own and run. Start with a Pilot from RevealUI Studio. Open source core (MIT). Book a 30-minute intro.' as const;

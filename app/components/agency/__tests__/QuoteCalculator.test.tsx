@@ -22,7 +22,7 @@ describe('QuoteCalculator', () => {
     expect(screen.queryByLabelText('Consultation hours')).not.toBeInTheDocument();
     expect(screen.queryByRole('checkbox')).not.toBeInTheDocument();
     expect(screen.queryByRole('link', { name: 'Book a Consultation' })).not.toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Discuss Pilot on a free intro' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'Discuss Pilot on a 30-minute intro' })).toHaveAttribute(
       'href',
       INTRO_CALL_URL,
     );
@@ -33,7 +33,7 @@ describe('QuoteCalculator', () => {
     for (const line of QUOTE_OWNERSHIP) {
       expect(screen.getByText(line)).toBeInTheDocument();
     }
-    const intro = screen.getByRole('link', { name: 'Discuss Pilot on a free intro' });
+    const intro = screen.getByRole('link', { name: 'Discuss Pilot on a 30-minute intro' });
     expect(intro).toHaveAttribute('href', INTRO_CALL_URL);
     expect(intro).toHaveAttribute('href', expect.stringContaining('calendar.google.com'));
     expect(screen.queryByRole('link', { name: 'Book a Consultation' })).not.toBeInTheDocument();
@@ -44,7 +44,7 @@ describe('QuoteCalculator', () => {
     fireEvent.click(screen.getByRole('radio', { name: /More than one/ }));
     expect(screen.getByText(INTRO_HEADING)).toBeInTheDocument();
     expect(screen.queryByText(LAUNCH.price)).not.toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Book a free 30-minute intro' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'Book a 30-minute intro' })).toHaveAttribute(
       'href',
       INTRO_CALL_URL,
     );
@@ -65,7 +65,7 @@ describe('QuoteCalculator', () => {
     expect(container.textContent ?? '').not.toMatch(/\$99/);
     expect(container.textContent ?? '').not.toMatch(/\$299/);
     expect(container.textContent ?? '').not.toMatch(/Enterprise/);
-    expect(screen.getByRole('link', { name: 'Book a free 30-minute intro' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'Book a 30-minute intro' })).toHaveAttribute(
       'href',
       INTRO_CALL_URL,
     );

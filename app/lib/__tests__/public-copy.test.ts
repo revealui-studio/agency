@@ -488,7 +488,7 @@ describe('public copy gates', () => {
     const bannedRaster =
       /written plan|local studio|one-person software studio|\bSpec\b|cal\.com|RevDev|RevForge|RevKit|Fleet Stamp/i;
 
-    expect(OG_CARD_HEADLINE).toBe('Build a business workflow your team can operate.');
+    expect(OG_CARD_HEADLINE).toBe('AI agents for startups, running on your own domain.');
     expect(OG_CARD_HEADLINE).toBe(HERO_HEADLINE);
     expect(OG_CARD_HEADLINE).not.toBe(HERO_SHOP_LINE);
     expect(OG_CARD_SKU_LINE).toBe(
@@ -496,7 +496,7 @@ describe('public copy gates', () => {
     );
     expect(OG_CARD_SKU_LINE).toBe(OG_CARD_SKU_FROM_OFFERS);
     expect(OG_CARD_SKU_LINE).not.toContain('Proof Sprint');
-    expect(OG_CARD_BOOKING_LINE).toBe('Book a free 30-minute intro.');
+    expect(OG_CARD_BOOKING_LINE).toBe('Book a 30-minute intro.');
     expect(OG_CARD_URL).toBe('revealuistudio.com');
     expect(hero).toContain(HERO_HEADLINE);
     expect(fixture).toContain(OG_CARD_HEADLINE);
@@ -619,17 +619,29 @@ describe('public copy gates', () => {
     expect(jsonLd).toContain(HOME_DOCUMENT_TITLE);
     expect(jsonLd).toContain(HOME_META_DESCRIPTION);
     expect(jsonLd).toContain(HOME_META_DESCRIPTION);
+    expect(jsonLd).toContain(
+      'RevealUI Studio, AI agents for startups, AI agent infrastructure, open source AI agents, AI agent consulting, Consultation, Pilot, Launch',
+    );
+    expect(jsonLd).not.toContain('agentic business runtime');
+    expect(jsonLd).toContain(
+      'AI agents for startups, running on your own domain. For technical founders and small agencies who already run agents. We set up AI agent infrastructure on a domain you own and operate. Open source core (MIT), Pro under FSL. Consultation, Pilot, or Launch. Remote first. Book a 30-minute intro.',
+    );
+    expect(jsonLd).not.toContain('I help technical founders');
+    expect(jsonLd).not.toContain('The intro is free');
     expect(jsonLd).not.toContain('The agentic runtime startups operate on their own domain');
     expect(jsonLd).not.toContain('"name": "Knowledge Graph"');
     expect(jsonLd).not.toContain('"name": "Architecture Review"');
-    expect(HERO_HEADLINE).toBe('Build a business workflow your team can operate.');
-    expect(hero).toContain('Build a business workflow your team can operate.');
+    expect(HERO_HEADLINE).toBe('AI agents for startups, running on your own domain.');
+    expect(hero).toContain('AI agents for startups, running on your own domain.');
     expect(hero).not.toMatch(/HERO_HEADLINE = 'The agentic runtime startups/);
-    expect(hero).toContain('RevealUI workflows on their own accounts');
+    expect(hero).toContain('AI agent infrastructure on a domain you own and operate');
     expect(hero).toContain('RECEIPT_HERO_CAPTION');
     expect(hero).not.toContain('Powerful + safe');
     expect(hero).toContain(
-      'I help technical founders and small agencies review, test, and launch RevealUI workflows on their own accounts.',
+      'Set up for you. You own and run it, with Care if you want it maintained.',
+    );
+    expect(hero).toContain(
+      'For technical founders and small agencies who already run agents. We set up AI agent infrastructure on a domain you own and operate. Open source core (MIT), Pro under FSL.',
     );
     expect(hero).toContain(
       'Work directly with Joshua Vaughn, the founder and builder of RevealUI.',
@@ -785,12 +797,13 @@ describe('public copy gates', () => {
     expect(heads).toContain('HOME_META_DESCRIPTION');
     expect(app).toContain("routeMeta('/')");
     expect(HOME_DOCUMENT_TITLE).toBe(
-      'RevealUI Studio | Build a business workflow your team can operate',
+      'AI Agents for Startups on Your Own Domain | RevealUI Studio',
     );
-    expect(HOME_META_DESCRIPTION).toContain('RevealUI business flow');
-    expect(HOME_META_DESCRIPTION).toContain('Joshua Vaughn');
-    expect(HOME_META_DESCRIPTION).toContain('review, test, or launch');
-    expect(HOME_META_DESCRIPTION).toContain('free 30-minute intro');
+    expect(HOME_META_DESCRIPTION).toBe(
+      'AI agents for startups, set up on a domain you own and run. Start with a Pilot from RevealUI Studio. Open source core (MIT). Book a 30-minute intro.',
+    );
+    expect(HOME_META_DESCRIPTION).toContain('Book a 30-minute intro');
+    expect(HOME_META_DESCRIPTION).not.toContain('free 30-minute intro');
     expect(HOME_META_DESCRIPTION).not.toContain('Powerful + safe');
     expect(HOME_META_DESCRIPTION).not.toContain(HERO_SHOP_LINE);
     expect(HOME_DOCUMENT_TITLE).not.toContain('Tired of');

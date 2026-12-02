@@ -22,7 +22,7 @@ export function ProcessPage() {
           </h1>
           <p className="mt-6 text-lg text-muted-foreground">
             We agree on the problem, the deliverable, and the payment terms before starting. Here is
-            what you bring and what each engagement leaves you with. The 30-minute intro is free.
+            what you bring and what each engagement leaves you with.
             Consultation is paid when booking; Pilot and Launch are invoiced after scope is agreed.{' '}
             {ADAPTER_ROLE}
           </p>
