@@ -12,7 +12,7 @@ export function ContactPage() {
         </h1>
         <p className="mt-6 text-lg text-muted-foreground">
           Share your current system, the problem you want to solve, and whether you need a review or
-          implementation. You can also book a free 30-minute intro. An Adapter is not sold alone.
+          implementation. You can also book a 30-minute intro. An Adapter is not sold alone.
         </p>
 
         <div className="mt-12 grid grid-cols-1 gap-6">

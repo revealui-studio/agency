@@ -2,6 +2,7 @@ import '@testing-library/jest-dom/vitest';
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import {
+  HERO_BENEFIT_LINE,
   HERO_HEADLINE,
   HERO_MENU,
   HERO_RESULT,
@@ -14,15 +15,16 @@ describe('Studio hero', () => {
   it('explains implementation and displays the public offer menu', () => {
     const { container } = render(<Hero />);
     expect(screen.getByRole('heading', { level: 1, name: HERO_HEADLINE })).toBeInTheDocument();
+    expect(screen.getByText(HERO_BENEFIT_LINE)).toBeInTheDocument();
     expect(screen.getByText(HERO_SHOP_LINE)).toBeInTheDocument();
     expect(screen.getByText(HERO_RESULT)).toBeInTheDocument();
     expect(screen.queryByText(HERO_MENU)).not.toBeInTheDocument();
     expect(container).not.toHaveTextContent(/Proof Sprint|Powerful \+ safe|PROOF|\u2014/);
   });
 
-  it('links the free intro and quote to their supported destinations', () => {
+  it('links the intro and quote to their supported destinations', () => {
     render(<Hero />);
-    expect(screen.getByRole('link', { name: 'Book a free 30-minute intro' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'Book a 30-minute intro' })).toHaveAttribute(
       'href',
       INTRO_CALL_URL,
     );
