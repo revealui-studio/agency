@@ -1,6 +1,12 @@
 import { IconCheck, LinkButton } from '@revealui/presentation';
-import { DOMAIN_ADD_ON_LABEL } from '@/lib/domain-pack';
-import { ADAPTER, ADAPTER_ROLE, CARE, PUBLIC_OFFERS, STAGE_B_PRICE } from '@/lib/engagements';
+import {
+  ADAPTER,
+  ADAPTER_ROLE,
+  ADDONS_LINE,
+  CARE,
+  PUBLIC_OFFERS,
+  SETUP_ON_ONE_DOMAIN,
+} from '@/lib/engagements';
 import { CONSULTATION_BOOK_PATH, INTRO_CALL_URL } from '@/lib/site';
 
 export function ServiceTeasers() {
@@ -14,9 +20,8 @@ export function ServiceTeasers() {
           <p className="mt-4 text-base text-muted-foreground">
             Review the problem, test one action, or launch one business flow. Each engagement has a
             defined deliverable and payment terms. Consultation is paid when booking. Pilot and
-            Launch are invoiced after we agree on scope. {ADAPTER_ROLE} An extra {ADAPTER.name} is{' '}
-            {ADAPTER.price}. {DOMAIN_ADD_ON_LABEL} is {STAGE_B_PRICE} after Consultation alone, and
-            included at Pilot and Launch.
+            Launch are invoiced after we agree on scope. {ADAPTER_ROLE} {ADDONS_LINE}{' '}
+            {SETUP_ON_ONE_DOMAIN}
           </p>
         </div>
         <div className="mt-16 grid grid-cols-1 gap-6 sm:grid-cols-2">

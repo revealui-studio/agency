@@ -1,7 +1,13 @@
 import { Link } from '@revealui/router';
 import { ServiceTeasers } from '@/components/agency/ServiceTeasers';
-import { DOMAIN_ADD_ON_LABEL } from '@/lib/domain-pack';
-import { ADAPTER, ADAPTER_CARE_HELP, CARE, LAUNCH, PILOT, STAGE_B_PRICE } from '@/lib/engagements';
+import {
+  ADDONS_LINE,
+  CARE,
+  CONSULTATION,
+  LAUNCH,
+  PILOT,
+  SETUP_ON_ONE_DOMAIN,
+} from '@/lib/engagements';
 import { CONSULTATION_BOOK_PATH, CONTACT_EMAIL, INTRO_CALL_URL } from '@/lib/site';
 
 export function ServicesPage() {
@@ -11,15 +17,10 @@ export function ServicesPage() {
         <div className="mx-auto max-w-3xl px-6">
           <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl">Offers</h1>
           <p className="mt-6 text-lg text-muted-foreground">
-            Four paid offers for startups, and for technical founders and small agencies who already
-            run agents. You run it, or I ship it with you. Use the homepage calculator, book a
-            Consultation, or book a 30-minute intro first. Consultation is paid when you book the
-            slot. {PILOT.name} and {LAUNCH.name} are invoiced after we agree. {CARE.name} is{' '}
-            {CARE.price}, optional monthly support after {PILOT.name} or {LAUNCH.name}. {PILOT.name}{' '}
-            includes 1 Adapter. {LAUNCH.name} includes up to 3. An extra {ADAPTER.name} is{' '}
-            {ADAPTER.price}. {ADAPTER_CARE_HELP} Not sold alone. {DOMAIN_ADD_ON_LABEL} is{' '}
-            {STAGE_B_PRICE} after Consultation alone, and included at {PILOT.name} and {LAUNCH.name}
-            .{' '}
+            {CONSULTATION.name}, {CONSULTATION.price}/hr. {CONSULTATION.description} {PILOT.name},{' '}
+            {PILOT.price}. {PILOT.description} {LAUNCH.name}, {LAUNCH.price}. {LAUNCH.description}{' '}
+            {CARE.name}, {CARE.price}. {CARE.description} Add-ons: {ADDONS_LINE}{' '}
+            {SETUP_ON_ONE_DOMAIN}{' '}
             <Link to="/process" className="font-semibold text-foreground hover:underline">
               How each offer runs
             </Link>

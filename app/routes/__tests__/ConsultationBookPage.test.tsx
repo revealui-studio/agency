@@ -39,7 +39,7 @@ describe('ConsultationBookPage', () => {
     expect(source).toContain('<FormField');
     expect(source).toContain('<Select');
     expect(source).toContain('<Input');
-    expect(source).toContain('<Checkbox');
+    expect(source).not.toContain('<Checkbox');
     expect(source).toContain('<Button');
     expect(source).toContain('<Card');
     expect(source).toContain('<CardFooter');
@@ -97,8 +97,7 @@ describe('ConsultationBookPage', () => {
     for (const policy of CONSULTATION_CHANGE_POLICY)
       expect(screen.getByText(policy)).toBeInTheDocument();
     expect(view.container.textContent ?? '').not.toContain('calendar.google.com');
-    const stageB = await screen.findByRole('checkbox', { name: STAGE_B_CHECKBOX });
-    expect(stageB).not.toBeChecked();
+    expect(screen.queryByRole('checkbox', { name: STAGE_B_CHECKBOX })).toBeNull();
     expect(screen.getByText(STAGE_B_HELPER)).toBeInTheDocument();
     expect(screen.getByText(CONSULTATION_AFTER_PAY)).toBeInTheDocument();
     expect(screen.getByText('1 hour at $300 per hour.')).toBeInTheDocument();
@@ -291,7 +290,8 @@ describe('ConsultationBookPage', () => {
       );
     });
     render(<ConsultationBookPage />);
-    expect(await screen.findByRole('checkbox', { name: STAGE_B_CHECKBOX })).not.toBeChecked();
+    expect(screen.queryByRole('checkbox', { name: STAGE_B_CHECKBOX })).toBeNull();
+    expect(await screen.findByText(STAGE_B_HELPER)).toBeInTheDocument();
     expect(screen.queryByText(STAGE_B_ON_ORDER)).not.toBeInTheDocument();
     expect(screen.getByText('Due today $300.')).toBeInTheDocument();
     window.history.pushState({}, '', '/');
@@ -389,12 +389,10 @@ describe('ConsultationBookPage', () => {
     const name = screen.getByLabelText('Name');
     expect(name.className).toContain('w-full');
     expect(name.className).toContain('text-base');
-    const stageB = screen.getByRole('checkbox', { name: STAGE_B_CHECKBOX });
-    expect(stageB).not.toBeChecked();
-    fireEvent.click(stageB);
-    expect(stageB).toBeChecked();
+    expect(screen.queryByRole('checkbox', { name: STAGE_B_CHECKBOX })).toBeNull();
+    expect(screen.getByText(STAGE_B_HELPER)).toBeInTheDocument();
     expect(screen.getByText('1 hour at $300 per hour.')).toBeInTheDocument();
-    expect(screen.getByText('Due today $597.')).toBeInTheDocument();
+    expect(screen.getByText('Due today $300.')).toBeInTheDocument();
     expect(window.location.search).toBe('?hours=1');
     expect(
       await screen.findByText('No open slots for 1 hour in the next 3 weeks.'),
@@ -404,7 +402,7 @@ describe('ConsultationBookPage', () => {
       await screen.findByText('No open slots for 2 hours in the next 3 weeks.'),
     ).toBeInTheDocument();
     expect(screen.getByText('2 hours at $300 per hour.')).toBeInTheDocument();
-    expect(screen.getByText('Due today $897.')).toBeInTheDocument();
+    expect(screen.getByText('Due today $600.')).toBeInTheDocument();
     await waitFor(() => {
       expect(window.location.search).toBe('?hours=2');
       expect(availability.some((url) => url.includes('hours=2'))).toBe(true);

@@ -155,6 +155,6 @@ export function shareChrome(slug: string, level: ChromeLevel = 'studio'): ShareC
     level: 'studio',
     showStudioMark: true,
     showStudioName: true,
-    subtitle: `${label} · Stage A · ${slug}.revealuistudio.com`,
+    subtitle: `${label} · Share URL · ${slug}.revealuistudio.com`,
   };
 }

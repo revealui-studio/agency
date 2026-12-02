@@ -1,7 +1,7 @@
 /**
- * Buyer-facing Domain add-on. The Stripe SKU stays `stage-b`.
- * $297 after Consultation alone. Included with Pilot and Launch.
- * Public copy must not describe a waiver.
+ * Buyer-facing extra-domain add-on. The Stripe SKU stays `stage-b`.
+ * Pilot and Launch each include setup on one domain. Each extra domain is $297.
+ * Public copy must not describe a fee as waived.
  */
 
 import { CUSTOM_DOMAIN_CNAME_TARGET } from './share-stage-b.ts';

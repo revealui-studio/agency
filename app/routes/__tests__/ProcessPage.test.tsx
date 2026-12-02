@@ -41,7 +41,7 @@ describe('ProcessPage', () => {
 
     expect(text).toContain(CONSULTATION_DELIVERABLE);
     expect(text).toContain('Implementation and ongoing support are separate engagements');
-    expect(text).toContain('One receipted action you operate');
+    expect(text).toContain('RevealUI set up on one domain, with 1 Adapter');
     expect(text).toContain(PILOT_CREDIT_LINE);
     expect(text).toContain(CARE.price);
     expect(document.getElementById(CARE.id)).not.toBeNull();

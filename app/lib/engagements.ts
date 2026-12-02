@@ -18,7 +18,6 @@
  */
 
 import { LAUNCH_PACKAGE_PRICE } from '@revealui/contracts/pricing';
-import { DOMAIN_ADD_ON_LABEL } from './domain-pack.ts';
 
 /**
  * Monorepo counts for public proof points. Source: MARKETING_METRICS.md §1
@@ -54,12 +53,21 @@ export const PILOT_PRICE = '$3,997' as const;
 /** Published Launch list from `@revealui/contracts/pricing` (0.12.0 is $14,500). */
 export const LAUNCH_PRICE = LAUNCH_PACKAGE_PRICE;
 
-/** Domain add-on. $297 after Consultation alone. Included at Pilot and Launch. Not a homepage SKU. SKU id stays stage-b. */
+/** Each extra domain is $297 (Pilot, Launch and Owner Edition). Pilot and Launch each include setup on one domain. The first domain is not charged as a Domain add-on. Not a homepage SKU. SKU id stays stage-b. */
 export const STAGE_B_PRICE = '$297' as const;
 /** List price in cents. Matches STAGE_B_PRICE. */
 export const STAGE_B_CENTS = 29_700 as const;
-/** Buyer line. The public name is DOMAIN_ADD_ON_LABEL. */
-export const DOMAIN_ADD_ON_LINE_ITEM = `${DOMAIN_ADD_ON_LABEL}: ${STAGE_B_PRICE}` as const;
+/** Pilot and Launch each include setup on one domain. Each extra domain is $297. */
+export const SETUP_ON_ONE_DOMAIN =
+  'Pilot and Launch each include setup on one domain. Each extra domain is $297.' as const;
+/** Extra-domain list line. Not charged on the first domain. */
+export const EXTRA_DOMAIN_LINE =
+  'Each extra domain is $297 (Pilot, Launch and Owner Edition).' as const;
+/** Studio add-ons line from the locked master offer. */
+export const ADDONS_LINE =
+  'Adapter $2,497 (added to Pilot, Launch or Care; never sold alone). Each extra domain is $297 (Pilot, Launch and Owner Edition).' as const;
+/** Buyer line for an extra domain. */
+export const DOMAIN_ADD_ON_LINE_ITEM = EXTRA_DOMAIN_LINE;
 
 export const CARE_PRICE = '$1,997/mo' as const;
 
@@ -77,9 +85,9 @@ export const CONSULTATION = {
   id: 'consultation',
   name: 'Consultation',
   price: CONSULTATION_PRICE,
-  tagline: 'Get a clear next step.',
-  description: `Bring the system you want to review and the question you need answered. We will work through it in a focused session. ${CONSULTATION_DELIVERABLE}`,
-  includes: ['A focused review of your system', CONSULTATION_DELIVERABLE],
+  tagline: 'A paid first session, on Google Meet, to scope the work.',
+  description: 'A paid first session, on Google Meet, to scope the work.',
+  includes: ['A paid first session, on Google Meet, to scope the work.'],
   notIncluded: [
     'A free Pilot',
     'An Adapter sold alone',
@@ -92,20 +100,20 @@ export const CONSULTATION = {
 
 /** Locked Pilot credit sentence. Use this wherever the credit is described. */
 export const PILOT_CREDIT_LINE =
-  'Credits 100% to Launch if you start Launch within 45 days.' as const;
+  '100% of the Pilot price credits to Launch within 45 days.' as const;
 
 export const PILOT = {
   id: 'pilot',
   name: 'Pilot',
   price: PILOT_PRICE,
-  tagline: 'One site. One receipted action you operate.',
-  description: `One site. One receipted action you operate. Includes 1 Adapter (one tool category). The ${DOMAIN_ADD_ON_LABEL} is included. ${PILOT_CREDIT_LINE}`,
+  tagline: 'RevealUI set up on one domain, with 1 Adapter.',
+  description:
+    'RevealUI set up on one domain, with 1 Adapter. 100% of the Pilot price credits to Launch within 45 days. Add Owner Edition at Pilot checkout.',
   includes: [
-    'One site',
-    'One receipted action you operate',
-    '1 Adapter (one tool category)',
-    `${DOMAIN_ADD_ON_LABEL} included`,
+    'RevealUI set up on one domain',
+    '1 Adapter',
     PILOT_CREDIT_LINE,
+    'Add Owner Edition at Pilot checkout',
   ],
   notIncluded: [
     'A second site',
@@ -120,15 +128,14 @@ export const LAUNCH = {
   id: 'launch-package',
   name: 'Launch',
   price: LAUNCH_PRICE,
-  tagline: 'Put one business flow into production.',
-  description: `I design and implement one agreed business flow on your accounts. Includes up to 3 Adapters (one tool category each). Architecture work happens inside this offer. The ${DOMAIN_ADD_ON_LABEL} is included. You receive a runbook and 30 days of async stabilization.`,
+  tagline: 'Up to 3 Adapters, set up on one domain.',
+  description:
+    'Up to 3 Adapters, set up on one domain. Launch includes Owner Edition for your domain, with the first year of updates and support. You own the result.',
   includes: [
-    'One live flow on your accounts',
-    'Up to 3 Adapters (one tool category each)',
-    'Architecture work inside this offer',
-    `${DOMAIN_ADD_ON_LABEL} included`,
-    'Runbook',
-    '30-day async stabilization',
+    'Up to 3 Adapters',
+    'Set up on one domain',
+    'Owner Edition for your domain, with the first year of updates and support',
+    'You own the result',
   ],
   notIncluded: [
     `Care (${CARE_PRICE}), which is optional`,
@@ -152,17 +159,19 @@ export const ADAPTER_CARE_HELP =
 /** Preferred calculator label. One tool category, one custom integration. */
 export const ADAPTER_CALC_LABEL = 'Adapter: one tool category, one custom integration' as const;
 
+export const ADAPTER_DEFINITION =
+  'An Adapter is one custom integration between your RevealUI and one tool category, built by the Studio inside Pilot, Launch or Care. Your agents can call it, reads and writes are governed where scoped, every action gets a receipt, and you get a runbook.' as const;
+
 export const ADAPTER = {
   id: 'adapter',
   name: 'Adapter',
   price: ADAPTER_PRICE,
   tagline: 'One tool category on Pilot, Launch, or Care.',
-  description: `One custom integration to one tool category (${ADAPTER_CATEGORIES}). Governed read/write where scoped, the agent can act on it, a receipt proves the action, and a short runbook. Pilot includes 1. Launch includes up to 3. List price is for extras. ${ADAPTER_CARE_HELP} Not sold alone.`,
+  description: `${ADAPTER_DEFINITION} Pilot includes 1. Launch includes up to 3. List price is for extras. ${ADAPTER_CARE_HELP} Not sold alone.`,
 } as const;
 
 /** Adapter is how one tool category stays on Pilot, Launch, or Care. */
-export const ADAPTER_ROLE =
-  'Pilot and Launch connect how leads find you, pay you, and get delivered to. An Adapter keeps one tool category on that work. It is not sold alone.' as const;
+export const ADAPTER_ROLE = ADAPTER_DEFINITION;
 
 /**
  * Optional monthly care. Export is allowed. Do not add this to PUBLIC_OFFERS
@@ -173,9 +182,10 @@ export const CARE = {
   name: 'Care',
   price: CARE_PRICE,
   optional: true,
-  tagline: 'Optional monthly support after Pilot or Launch.',
-  description: `Optional monthly support after ${PILOT.name} or ${LAUNCH.name}. You can export and leave. Not required.`,
-  note: 'Optional monthly care. You can export and leave. Not required.',
+  tagline: 'Monitoring, incident help, and priority support during business hours.',
+  description:
+    'Monitoring, incident help, and priority support during business hours. Care includes Owner Edition updates and support.',
+  note: 'Monitoring, incident help, and priority support during business hours. Care includes Owner Edition updates and support.',
 } as const;
 
 /** Contact topic and calculator option. Price comes from CARE_PRICE. */

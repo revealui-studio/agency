@@ -1,17 +1,16 @@
 /**
  * Proof-gap checklist lead magnet. Soft ask. not a quote form.
  * H1 and gate copy locked 2026-09-18.
- * PROOF = receipted action. The price line includes Care and the Domain add-on.
+ * PROOF = receipted action. The price line includes Care and the extra-domain line.
  */
 
-import { DOMAIN_ADD_ON_LABEL } from '../lib/domain-pack.ts';
 import {
   CARE,
   CONSULTATION,
   CONSULTATION_DELIVERABLE,
   LAUNCH,
   PILOT,
-  STAGE_B_PRICE,
+  SETUP_ON_ONE_DOMAIN,
 } from '../lib/engagements.ts';
 
 export const PROOF_GAP_PATH = '/proof-gap' as const;
@@ -50,7 +49,7 @@ export const PROOF_GAP_BULLETS = [
 export const PROOF_GAP_THANKS_TITLE = 'Review request received' as const;
 
 export const PROOF_GAP_THANKS_LEAD =
-  'Your review request was received. We aim to respond within 1–2 business days. If you have not heard back, email founder@revealui.com.' as const;
+  'Your review request was received. We reply within 1 business day. If you have not heard back, email founder@revealui.com.' as const;
 
 export const PROOF_GAP_THANKS_BODY =
   'Review each section and count the checks marked No or Partial. Choose the gap that most affects your current workflow and address it first.' as const;
@@ -64,7 +63,7 @@ export const PROOF_GAP_THANKS_INTRO =
 export const PROOF_GAP_DOWNLOAD_LABEL = 'Download the PDF' as const;
 
 export const PROOF_GAP_LADDER =
-  `${CONSULTATION.name} ${CONSULTATION.price} · ${PILOT.name} ${PILOT.price} · ${LAUNCH.name} ${LAUNCH.price} · ${CARE.name} ${CARE.price} · ${DOMAIN_ADD_ON_LABEL} ${STAGE_B_PRICE}` as const;
+  `${CONSULTATION.name} ${CONSULTATION.price} · ${PILOT.name} ${PILOT.price} · ${LAUNCH.name} ${LAUNCH.price} · ${CARE.name} ${CARE.price}. ${SETUP_ON_ONE_DOMAIN}` as const;
 
 export const PROOF_GAP_REQUEST_TOPIC = 'general' as const;
 
@@ -239,7 +238,7 @@ export const PROOF_GAP_ONE_GAP_PROMPT = 'The one gap I’d fix this week:' as co
 export const PROOF_GAP_NEXT_STEPS = [
   'DIY: Fix that one gap on your stack. Re-run §3 until you can show one receipted action.',
   `Review with Studio: Consultation is $300 per hour. Bring your system. ${CONSULTATION_DELIVERABLE}`,
-  `Operate a slice: Pilot. $3,997. One site. One receipted action you operate. The ${DOMAIN_ADD_ON_LABEL} is included.`,
+  'Operate a slice: Pilot. $3,997. RevealUI set up on one domain, with 1 Adapter. 100% of the Pilot price credits to Launch within 45 days.',
 ] as const;
 
 export const PROOF_GAP_REFUSALS = [

@@ -5,7 +5,7 @@ Buyer path on Preview and test:
 1. `/consultation/book` lists weekday slots, 09:00–17:00 America/New_York, in 1-hour steps. A booking is 1 to 8 contiguous hours and must end by 17:00.
 2. `save_slot` creates a 40-minute hold. `create_checkout_session` opens Stripe Checkout only while that hold is live.
 3. `checkout.session.completed` runs `write_calendar_meet_on_pay`, then `notify_owner_paid` to founder@revealui.com, then `send_confirm_email` as a draft. The buyer invite is the Calendar event with Google Meet. Buyer mail stays unsent.
-4. The public Google Appointments URL (`INTRO_CALL_URL` in `app/lib/site.ts`) stays the free 30-minute intro only. It is not the Consultation booking path.
+4. The public Google Appointments URL (`INTRO_CALL_URL` in `app/lib/site.ts`) stays the 30-minute intro only. It is not the Consultation booking path.
 
 ## Env
 

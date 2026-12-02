@@ -231,7 +231,7 @@ describe('consultation action registry', () => {
     expect(params.get('line_items[1][price]')).toBeNull();
     expect(params.get('line_items[1][price_data][product_data][name]')).toBe('Domain add-on');
     expect(params.get('line_items[1][price_data][product_data][description]')).toBe(
-      'Custom domain setup, $297. Included at Pilot and Launch.',
+      'Each extra domain is $297. Pilot and Launch each include setup on one domain.',
     );
     expect(params.get('metadata[stage_b_fee]')).toBe('paid_addon');
     expect([...params.keys()].some((key) => key.startsWith('discounts'))).toBe(false);

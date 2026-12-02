@@ -88,7 +88,7 @@ export function ContactForm() {
     return (
       <Callout variant="success" title="Request received">
         <p className="text-sm">
-          We aim to respond within 1–2 business days. If you haven&apos;t heard back, email{' '}
+          We reply within 1 business day. If you haven&apos;t heard back, email{' '}
           <a
             href={`mailto:${CONTACT_EMAIL}`}
             className="font-semibold text-foreground hover:underline"
@@ -227,8 +227,7 @@ export function ContactForm() {
         {status === 'loading' ? 'Sending…' : 'Send message'}
       </Button>
       <p className="text-xs text-muted-foreground">
-        We aim to respond within 1–2 business days. We use these details to respond to your inquiry.
-        Read our{' '}
+        We reply within 1 business day. We use these details to respond to your inquiry. Read our{' '}
         <a href="/privacy" className="font-semibold text-muted-foreground hover:underline">
           Privacy Policy
         </a>
