@@ -8,20 +8,26 @@ import {
 import { DOMAIN_ADD_ON_LABEL } from '@/lib/domain-pack';
 import { ADAPTER, CARE, CONSULTATION, LAUNCH, PILOT, STAGE_B_PRICE } from '@/lib/engagements';
 import { HOME_DOCUMENT_TITLE, HOME_META_DESCRIPTION } from '@/lib/home-document';
-import { CONTACT_EMAIL, INTRO_CALL_URL } from '@/lib/site';
+import { CONSULTATION_BOOK_PATH, CONTACT_EMAIL } from '@/lib/site';
 
 export { HOME_DOCUMENT_TITLE, HOME_META_DESCRIPTION };
 
-/** Visible H1. Brand SEO wording, 2026-12-01. */
-export const HERO_HEADLINE = 'AI agents for startups, running on your own domain.' as const;
+/** Visible H1. Locked wording, 2026-12-07. */
+export const HERO_HEADLINE =
+  'AI agents that answer, book and follow up for your business, set up on your own domain.' as const;
 
 /** Visible benefit line under the H1. Care is named as optional, not included. */
 export const HERO_BENEFIT_LINE =
   'Set up for you. You own and run it, with Care if you want it maintained.' as const;
 
-/** Visible subline. Locked ICP wording, without the avoided runtime phrase. */
+/** Visible subline, first paragraph under the H1. Locked wording, 2026-12-07. */
 export const HERO_SUBLINE =
-  'For technical founders and small agencies who already run agents. We set up AI agent infrastructure on a domain you own and operate. Open source core (MIT), Pro under FSL.' as const;
+  'RevealUI Studio scopes one job with you, builds the agent inside the tools you already use, and hands it over with a runbook. Agent tool calls and tasks leave receipts you can check.' as const;
+
+/** Short CTA labels. Locked wording, 2026-12-07. */
+export const HERO_PRIMARY_CTA = 'Book a Consultation' as const;
+export const HERO_SECONDARY_CTA = 'See how a Pilot works' as const;
+export const HERO_SECONDARY_CTA_HREF = '/process' as const;
 
 /** Same text as HERO_SUBLINE. Rendered after the benefit line. */
 export const HERO_SHOP_LINE = HERO_SUBLINE;
@@ -45,16 +51,14 @@ export function Hero() {
           <h1 className="mt-4 text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
             {HERO_HEADLINE}
           </h1>
-          <p className="mt-6 text-lg leading-8 text-muted-foreground">{HERO_BENEFIT_LINE}</p>
           <p className="mt-6 text-lg leading-8 text-muted-foreground">{HERO_SHOP_LINE}</p>
+          <p className="mt-6 text-lg leading-8 text-muted-foreground">{HERO_BENEFIT_LINE}</p>
           <p className="mt-6 text-lg leading-8 text-muted-foreground">{HERO_RESULT}</p>
           <p className="mt-6 text-lg leading-8 text-muted-foreground">{HERO_PROOF}</p>
           <div className="mt-10 flex flex-wrap items-center gap-4">
-            <LinkButton href={INTRO_CALL_URL} external>
-              Book a 30-minute intro
-            </LinkButton>
-            <LinkButton href="/#calculator" appearance="outline" variant="neutral">
-              Find your starting point
+            <LinkButton href={CONSULTATION_BOOK_PATH}>{HERO_PRIMARY_CTA}</LinkButton>
+            <LinkButton href={HERO_SECONDARY_CTA_HREF} appearance="outline" variant="neutral">
+              {HERO_SECONDARY_CTA}
             </LinkButton>
           </div>
           <p className="mt-4 text-sm text-muted-foreground">

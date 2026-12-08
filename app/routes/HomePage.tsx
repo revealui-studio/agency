@@ -2,6 +2,7 @@ import { LinkButton } from '@revealui/presentation';
 import { useLocation } from '@revealui/router';
 import { useEffect } from 'react';
 import { Hero } from '@/components/agency/Hero';
+import { HomeSections } from '@/components/agency/HomeSections';
 import { QuoteCalculator } from '@/components/agency/QuoteCalculator';
 import { RevealFleet } from '@/components/agency/RevealFleet';
 import { TrustRoadmap } from '@/components/agency/TrustRoadmap';
@@ -19,6 +20,7 @@ export function HomePage() {
   return (
     <>
       <Hero />
+      <HomeSections />
       <WhoStudioIsFor />
       <RevealFleet />
       <QuoteCalculator />

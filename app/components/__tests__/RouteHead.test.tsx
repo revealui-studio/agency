@@ -32,17 +32,20 @@ function expectHead(head: StudioHead) {
   );
   expect(document.querySelector('meta[name="robots"]')?.getAttribute('content')).toBe(head.robots);
   expect(document.querySelector('meta[property="og:title"]')?.getAttribute('content')).toBe(
-    head.title,
+    head.ogTitle,
   );
   expect(document.querySelector('meta[property="og:description"]')?.getAttribute('content')).toBe(
-    head.description,
+    head.ogDescription,
   );
   expect(document.querySelector('meta[name="twitter:title"]')?.getAttribute('content')).toBe(
     head.title,
   );
   expect(document.querySelector('meta[name="twitter:description"]')?.getAttribute('content')).toBe(
-    head.description,
+    head.ogDescription,
   );
+  expect(
+    document.querySelector('meta[name="revealui:h1-variant"]')?.getAttribute('content') ?? null,
+  ).toBe(head.h1Variant);
   if (head.canonicalHref) {
     expect(document.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe(
       head.canonicalHref,
@@ -86,6 +89,8 @@ describe('RouteHead', () => {
     const head = headForPathname('/');
     expectHead(head);
     expect(head.title).toBe(HOME_DOCUMENT_TITLE);
+    expect(head.ogTitle).toBe('AI agents that answer, book and follow up for your business');
+    expect(head.h1Variant).toBe('h1-studio-outcome-20261207');
     expect(head.canonicalHref).toBe('https://revealuistudio.com/');
   });
 

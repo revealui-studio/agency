@@ -7,8 +7,8 @@ export function AboutPage() {
       <div className="mx-auto max-w-3xl px-6">
         <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl">About</h1>
         <p className="mt-6 text-lg text-muted-foreground">
-          RevealUI Studio is for startups, and for technical founders and small agencies who already
-          run agents. I ship RevealUI, the self-hosted AI agent runtime, and take paid studio work:{' '}
+          RevealUI Studio sets up AI agents for businesses and for teams whose own agents need an
+          owner. I ship RevealUI, a self-hosted AI agent runtime, and take paid studio work:{' '}
           {CONSULTATION.name}, {PILOT.name}, and {LAUNCH.name}. Remote first. Sitting down in{' '}
           {STUDIO_CITY} is available on the same calendar.
         </p>

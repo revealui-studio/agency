@@ -18,7 +18,13 @@ import { publishedCases } from '../data/cases/index.ts';
 import { publishedPress } from '../data/press/index.ts';
 import { STUDIO_BLOG_HOME_H1, STUDIO_BLOG_HOME_SUB } from './blog-copy.ts';
 import { CONSULTATION_CANCEL, CONSULTATION_SUCCESS } from './consultation-buyer.ts';
-import { HOME_DOCUMENT_TITLE, HOME_META_DESCRIPTION } from './home-document.ts';
+import {
+  HOME_DOCUMENT_TITLE,
+  HOME_H1_VARIANT,
+  HOME_META_DESCRIPTION,
+  HOME_OG_DESCRIPTION,
+  HOME_OG_TITLE,
+} from './home-document.ts';
 
 export const STUDIO_ORIGIN = 'https://revealuistudio.com';
 
@@ -35,6 +41,12 @@ export interface StudioHead {
   readonly description: string;
   readonly robots: string;
   readonly canonicalHref: string | null;
+  /** og:title. Defaults to the document title when absent. */
+  readonly ogTitle: string;
+  /** og:description and twitter:description. Defaults to the meta description. */
+  readonly ogDescription: string;
+  /** Analytics label for the live H1, or null when the route has none. */
+  readonly h1Variant: string | null;
   readonly ogType: 'website' | 'article';
   readonly feed: boolean;
   readonly jsonLd: boolean;
@@ -47,6 +59,9 @@ interface RouteSpec {
   readonly title: string;
   readonly description: string;
   readonly robots?: string;
+  readonly ogTitle?: string;
+  readonly ogDescription?: string;
+  readonly h1Variant?: string;
   readonly prerender?: boolean;
   readonly feed?: boolean;
   readonly jsonLd?: boolean;
@@ -64,6 +79,9 @@ function specHead(spec: RouteSpec): StudioHead {
     description: spec.description,
     robots: spec.robots ?? 'index,follow',
     canonicalHref: canonicalHrefFor(spec.path),
+    ogTitle: spec.ogTitle ?? spec.title,
+    ogDescription: spec.ogDescription ?? spec.description,
+    h1Variant: spec.h1Variant ?? null,
     ogType: 'website',
     feed: spec.feed ?? false,
     jsonLd: spec.jsonLd ?? false,
@@ -76,20 +94,23 @@ const ROUTE_SPECS: readonly RouteSpec[] = [
     path: '/',
     title: HOME_DOCUMENT_TITLE,
     description: HOME_META_DESCRIPTION,
+    ogTitle: HOME_OG_TITLE,
+    ogDescription: HOME_OG_DESCRIPTION,
+    h1Variant: HOME_H1_VARIANT,
     feed: true,
     jsonLd: true,
   },
   {
     path: '/services',
-    title: 'Offers | RevealUI Studio',
+    title: 'AI Consulting: Consultation, Pilot, Launch | RevealUI Studio',
     description:
-      'Consultation, Pilot, Launch and Care from RevealUI Studio. Your self-hosted AI agent runtime, set up on your own domain.',
+      'Consultation, Pilot and Launch on a self-hosted AI agent runtime you own. An AI consultant hands you a runbook and receipts you can check.',
   },
   {
     path: '/process',
-    title: 'How we work | RevealUI Studio',
+    title: 'How We Set Up AI Agents for Your Business | RevealUI Studio',
     description:
-      'How a RevealUI Studio engagement runs, from Consultation to Pilot to Launch. Book a 30-minute intro on Google Calendar.',
+      'Scope one job on Google Meet, pilot one agent on one domain, then launch on a self-hosted AI agent runtime you own, with receipts you can check.',
   },
   {
     path: '/blog',
@@ -99,9 +120,9 @@ const ROUTE_SPECS: readonly RouteSpec[] = [
   },
   {
     path: '/about',
-    title: 'About | RevealUI Studio',
+    title: 'Joshua Vaughn, Applied AI Engineer | RevealUI Studio',
     description:
-      'RevealUI Studio is for startups, and for technical founders and small agencies who already run agents. Joshua Vaughn runs it. Consultation, Pilot, and Launch. Adapter is an add-on and is not sold alone. Remote first. Consultation is paid when you book the slot.',
+      'Joshua Vaughn, applied AI engineer. Builds RevealUI, a self-hosted AI agent runtime, and sets up AI agents for businesses and teams whose agents need an owner.',
   },
   {
     path: '/consultation/book',
@@ -200,6 +221,9 @@ function notFoundHead(path: string): StudioHead {
     description: NOT_FOUND_DESCRIPTION,
     robots: 'noindex',
     canonicalHref: null,
+    ogTitle: NOT_FOUND_TITLE,
+    ogDescription: NOT_FOUND_DESCRIPTION,
+    h1Variant: null,
     ogType: 'website',
     feed: false,
     jsonLd: false,
@@ -225,6 +249,9 @@ function blogHead(path: string, slug: string): StudioHead {
     description: post.excerpt,
     robots: 'index,follow',
     canonicalHref: canonicalHrefFor(canonicalPath),
+    ogTitle: `${post.title} | RevealUI Studio`,
+    ogDescription: post.excerpt,
+    h1Variant: null,
     ogType: 'article',
     feed: true,
     jsonLd: false,
@@ -241,6 +268,9 @@ function caseHead(path: string, slug: string): StudioHead {
     description: study.summary,
     robots: 'index,follow',
     canonicalHref: canonicalHrefFor(path),
+    ogTitle: `${study.headline} | RevealUI Studio`,
+    ogDescription: study.summary,
+    h1Variant: null,
     ogType: 'article',
     feed: false,
     jsonLd: false,
@@ -257,6 +287,9 @@ function pressHead(path: string, slug: string): StudioHead {
     description: item.summary,
     robots: 'index,follow',
     canonicalHref: canonicalHrefFor(path),
+    ogTitle: `${item.title} | RevealUI Studio`,
+    ogDescription: item.summary,
+    h1Variant: null,
     ogType: 'article',
     feed: false,
     jsonLd: false,

@@ -27,6 +27,7 @@ import {
   PUBLIC_OFFERS,
   STAGE_B_PRICE,
 } from '@/lib/engagements';
+import { HOME_H1_VARIANT, HOME_OG_DESCRIPTION, HOME_OG_TITLE } from '@/lib/home-document';
 import {
   OG_CARD_BOOKING_LINE,
   OG_CARD_HEADLINE,
@@ -488,7 +489,9 @@ describe('public copy gates', () => {
     const bannedRaster =
       /written plan|local studio|one-person software studio|\bSpec\b|cal\.com|RevDev|RevForge|RevKit|Fleet Stamp/i;
 
-    expect(OG_CARD_HEADLINE).toBe('AI agents for startups, running on your own domain.');
+    expect(OG_CARD_HEADLINE).toBe(
+      'AI agents that answer, book and follow up for your business, set up on your own domain.',
+    );
     expect(OG_CARD_HEADLINE).toBe(HERO_HEADLINE);
     expect(OG_CARD_HEADLINE).not.toBe(HERO_SHOP_LINE);
     expect(OG_CARD_SKU_LINE).toBe(
@@ -631,17 +634,24 @@ describe('public copy gates', () => {
     expect(jsonLd).not.toContain('The agentic runtime startups operate on their own domain');
     expect(jsonLd).not.toContain('"name": "Knowledge Graph"');
     expect(jsonLd).not.toContain('"name": "Architecture Review"');
-    expect(HERO_HEADLINE).toBe('AI agents for startups, running on your own domain.');
-    expect(hero).toContain('AI agents for startups, running on your own domain.');
+    expect(HERO_HEADLINE).toBe(
+      'AI agents that answer, book and follow up for your business, set up on your own domain.',
+    );
+    expect(hero).toContain(
+      'AI agents that answer, book and follow up for your business, set up on your own domain.',
+    );
     expect(hero).not.toMatch(/HERO_HEADLINE = 'The agentic runtime startups/);
-    expect(hero).toContain('AI agent infrastructure on a domain you own and operate');
+    expect(hero).toContain('RevealUI Studio scopes one job with you');
+    expect(hero).toContain("HERO_PRIMARY_CTA = 'Book a Consultation'");
+    expect(hero).toContain("HERO_SECONDARY_CTA = 'See how a Pilot works'");
+    expect(hero).not.toMatch(/Book a free/i);
     expect(hero).toContain('RECEIPT_HERO_CAPTION');
     expect(hero).not.toContain('Powerful + safe');
     expect(hero).toContain(
       'Set up for you. You own and run it, with Care if you want it maintained.',
     );
     expect(hero).toContain(
-      'For technical founders and small agencies who already run agents. We set up AI agent infrastructure on a domain you own and operate. Open source core (MIT), Pro under FSL.',
+      'RevealUI Studio scopes one job with you, builds the agent inside the tools you already use, and hands it over with a runbook. Agent tool calls and tasks leave receipts you can check.',
     );
     expect(hero).toContain(
       'Work directly with Joshua Vaughn, the founder and builder of RevealUI.',
@@ -653,7 +663,7 @@ describe('public copy gates', () => {
     expect(hero).not.toMatch(/Fortune 500|SOC ?2 certified|SOC2 ready|Maryville/i);
     expect(findBannedToolNames(hero)).toEqual([]);
     expect(hero).not.toMatch(/Meet the Fleet/i);
-    expect(about).toContain('the self-hosted AI agent runtime');
+    expect(about).toContain('a self-hosted AI agent runtime');
     expect(about).not.toContain('agentic business runtime');
     expect(about).toMatch(/paid studio work:/);
     expect(about).toContain('{CONSULTATION.name}');
@@ -792,12 +802,19 @@ describe('public copy gates', () => {
     expect(heads).toContain('HOME_DOCUMENT_TITLE');
     expect(heads).toContain('HOME_META_DESCRIPTION');
     expect(app).toContain("routeMeta('/')");
-    expect(HOME_DOCUMENT_TITLE).toBe('AI Agents for Startups on Your Own Domain | RevealUI Studio');
-    expect(HOME_META_DESCRIPTION).toBe(
-      'AI agents for startups, set up on a domain you own and run. Start with a Pilot from RevealUI Studio. Open source core (MIT). Book a 30-minute intro.',
+    expect(HOME_DOCUMENT_TITLE).toBe(
+      'AI Agents for Your Business | AI Consultant | RevealUI Studio',
     );
-    expect(HOME_META_DESCRIPTION).toContain('Book a 30-minute intro');
-    expect(HOME_META_DESCRIPTION).not.toContain('free 30-minute intro');
+    expect(HOME_META_DESCRIPTION).toBe(
+      'An AI consultant who sets up agents that answer, book and follow up, on a self-hosted AI agent runtime on your domain. Receipts you can check.',
+    );
+    expect(HOME_META_DESCRIPTION).not.toMatch(/free|\$\d/i);
+    expect(HOME_OG_TITLE).toBe('AI agents that answer, book and follow up for your business');
+    expect(HOME_OG_DESCRIPTION).toBe(
+      'RevealUI Studio sets up one agent on one job on a self-hosted AI agent runtime on your domain. You own it. Agent tool calls and tasks leave receipts you can check.',
+    );
+    expect(HOME_OG_DESCRIPTION).not.toMatch(/free|\$\d/i);
+    expect(HOME_H1_VARIANT).toBe('h1-studio-outcome-20261207');
     expect(HOME_META_DESCRIPTION).not.toContain('Powerful + safe');
     expect(HOME_META_DESCRIPTION).not.toContain(HERO_SHOP_LINE);
     expect(HOME_DOCUMENT_TITLE).not.toContain('Tired of');

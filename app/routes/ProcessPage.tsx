@@ -1,4 +1,5 @@
 import { LinkButton } from '@revealui/presentation';
+import { AI_AGENT_SETUP_EYEBROW_CLASS, AI_AGENT_SETUP_LABEL } from '@/content/ai-agent-setup';
 import { GUARDRAIL_BODY, GUARDRAIL_HEADING } from '@/content/guardrail';
 import {
   ADAPTER,
@@ -50,6 +51,9 @@ export function ProcessPage() {
 
       <section className="bg-muted py-16 sm:py-24">
         <div className="mx-auto max-w-3xl px-6 space-y-16">
+          <p className={AI_AGENT_SETUP_EYEBROW_CLASS} data-slot="path-eyebrow">
+            {AI_AGENT_SETUP_LABEL}
+          </p>
           <article id={CONSULTATION.id}>
             <p className="text-xs font-semibold uppercase tracking-wider text-primary">
               {CONSULTATION.tagline}

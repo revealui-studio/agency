@@ -20,7 +20,10 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 
-const HEADLINE = 'AI agents for startups, running on your own domain.';
+const HEADLINE =
+  'AI agents that answer, book and follow up for your business, set up on your own domain.';
+const HEADLINE_ROW_1 = 'AI agents that answer, book and follow up for';
+const HEADLINE_ROW_2 = 'your business, set up on your own domain.';
 const SKU_LINE =
   'Consultation $300/hr, Pilot $3,997 (includes 1 Adapter), Launch $14,500 (up to 3 Adapters), Care $1,997/mo';
 const SKU_ROW_1 = 'Consultation $300/hr, Pilot $3,997 (includes 1 Adapter),';
@@ -36,6 +39,9 @@ function exportedStringConst(source, name) {
 }
 
 function assertLiveCopy() {
+  if (`${HEADLINE_ROW_1} ${HEADLINE_ROW_2}` !== HEADLINE) {
+    throw new Error('Headline rows drifted from the locked headline');
+  }
   const fixture = readFileSync(path.join(ROOT, 'app/lib/og-card.ts'), 'utf8');
   const hero = readFileSync(path.join(ROOT, 'app/components/agency/Hero.tsx'), 'utf8');
   if (!fixture.includes(HEADLINE)) {
@@ -126,8 +132,8 @@ async function main() {
   </defs>
   <rect width="1200" height="630" fill="url(#bg)"/>
   <rect x="72" y="248" width="96" height="6" rx="3" fill="${AMBER}"/>
-  <text x="72" y="318" fill="#ffffff" font-family="Inter, Liberation Sans, DejaVu Sans, sans-serif" font-size="40" font-weight="700">AI agents for startups,</text>
-  <text x="72" y="368" fill="#ffffff" font-family="Inter, Liberation Sans, DejaVu Sans, sans-serif" font-size="40" font-weight="700">running on your own domain.</text>
+  <text x="72" y="318" fill="#ffffff" font-family="Inter, Liberation Sans, DejaVu Sans, sans-serif" font-size="40" font-weight="700">${HEADLINE_ROW_1}</text>
+  <text x="72" y="368" fill="#ffffff" font-family="Inter, Liberation Sans, DejaVu Sans, sans-serif" font-size="40" font-weight="700">${HEADLINE_ROW_2}</text>
   <text x="72" y="462" fill="#c5d4e8" font-family="Inter, Liberation Sans, DejaVu Sans, sans-serif" font-size="20" font-weight="500">${SKU_ROW_1}</text>
   <text x="72" y="490" fill="#c5d4e8" font-family="Inter, Liberation Sans, DejaVu Sans, sans-serif" font-size="20" font-weight="500">${SKU_ROW_2}</text>
   <text x="72" y="528" fill="#c5d4e8" font-family="Inter, Liberation Sans, DejaVu Sans, sans-serif" font-size="22" font-weight="500">${BOOKING_LINE}</text>

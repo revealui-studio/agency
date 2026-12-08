@@ -15,6 +15,20 @@ import {
 import { CONTACT_EMAIL, INTRO_CALL_URL } from '@/lib/site';
 import { ProcessPage } from '@/routes/ProcessPage';
 
+describe('ProcessPage path eyebrow', () => {
+  it('shows AI Agent Setup once, above the Consultation, Pilot and Launch steps', () => {
+    const { container } = render(<ProcessPage />);
+    const eyebrows = screen.getAllByText('AI Agent Setup');
+    expect(eyebrows).toHaveLength(1);
+    const steps = container.querySelector(`#${CONSULTATION.id}`);
+    expect(eyebrows[0]?.nextElementSibling).toBe(steps);
+    expect(screen.getByRole('heading', { level: 1 }).textContent).not.toContain('AI Agent Setup');
+    expect(container.textContent ?? '').not.toMatch(
+      /done.for.you|managed|handed over on your accounts/i,
+    );
+  });
+});
+
 describe('ProcessPage', () => {
   it('walks each locked offer: what you send, what you get, how long, what next', () => {
     const { container } = render(<ProcessPage />);
