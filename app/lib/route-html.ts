@@ -71,13 +71,13 @@ export function applyRouteHead(html: string, head: StudioHead): string {
   next = replaceCaptured(
     next,
     /(<meta property="og:title" content=")[^"]*(")/,
-    head.title,
+    head.ogTitle,
     'og:title',
   );
   next = replaceCaptured(
     next,
     /(<meta property="og:description" content=")[^"]*(")/,
-    head.description,
+    head.ogDescription,
     'og:description',
   );
   next = replaceCaptured(
@@ -95,7 +95,7 @@ export function applyRouteHead(html: string, head: StudioHead): string {
   next = replaceCaptured(
     next,
     /(<meta name="twitter:description" content=")[^"]*(")/,
-    head.description,
+    head.ogDescription,
     'twitter:description',
   );
 
@@ -122,6 +122,17 @@ export function applyRouteHead(html: string, head: StudioHead): string {
     next = removeLine(next, /^[ \t]*<link rel="canonical" href="[^"]*"\s*\/>\r?\n?/m);
     next = removeLine(next, /^[ \t]*<meta property="og:url" content="[^"]*"\s*\/>\r?\n?/m);
     next = removeLine(next, /^[ \t]*<meta name="twitter:url" content="[^"]*"\s*\/>\r?\n?/m);
+  }
+
+  if (head.h1Variant) {
+    next = replaceCaptured(
+      next,
+      /(<meta name="revealui:h1-variant" content=")[^"]*(")/,
+      head.h1Variant,
+      'h1 variant',
+    );
+  } else {
+    next = removeLine(next, /^[ \t]*<meta name="revealui:h1-variant" content="[^"]*"\s*\/>\r?\n?/m);
   }
 
   if (!head.jsonLd) {
@@ -171,7 +182,8 @@ export function assertSitemapCanonicals(outDir: string): void {
     const title = readAttr(html, /<title>([^<]*)<\/title>/);
     const ogTitle = readAttr(html, /<meta property="og:title" content="([^"]*)"/);
     const twitterTitle = readAttr(html, /<meta name="twitter:title" content="([^"]*)"/);
-    if (!title || title !== ogTitle || title !== twitterTitle) {
+    const head = headForPathname(routePath);
+    if (!title || title !== head.title || title !== twitterTitle || ogTitle !== head.ogTitle) {
       throw new Error(`Title tags differ for ${loc}`);
     }
     if (routePath !== '/' && title === homeTitle) {

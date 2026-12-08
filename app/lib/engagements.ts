@@ -168,7 +168,7 @@ export const ADAPTER_CARE_HELP =
 export const ADAPTER_CALC_LABEL = 'Adapter: one tool category, one custom integration' as const;
 
 export const ADAPTER_DEFINITION =
-  'An Adapter is one custom integration between your RevealUI and one tool category, built by the Studio inside Pilot, Launch or Care. Your agents can call it, reads and writes are governed where scoped, every action gets a receipt, and you get a runbook.' as const;
+  'An Adapter is one custom integration between your RevealUI and one tool category, built by the Studio inside Pilot, Launch or Care. Your agents can call it, reads and writes are governed where scoped, agent tool calls and tasks leave receipts you can check, and you get a runbook.' as const;
 
 export const ADAPTER = {
   id: 'adapter',

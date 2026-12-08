@@ -56,14 +56,17 @@ describe('route documents', () => {
       expect(attr(html, /<meta property="og:url" content="([^"]*)"/), loc).toBe(loc);
       expect(attr(html, /<meta name="twitter:url" content="([^"]*)"/), loc).toBe(loc);
       expect(attr(html, /<title>([^<]*)<\/title>/), loc).toBe(head.title);
-      expect(attr(html, /<meta property="og:title" content="([^"]*)"/), loc).toBe(head.title);
+      expect(attr(html, /<meta property="og:title" content="([^"]*)"/), loc).toBe(head.ogTitle);
       expect(attr(html, /<meta name="twitter:title" content="([^"]*)"/), loc).toBe(head.title);
       expect(attr(html, /<meta name="description" content="([^"]*)"/), loc).toBe(head.description);
       expect(attr(html, /<meta property="og:description" content="([^"]*)"/), loc).toBe(
-        head.description,
+        head.ogDescription,
       );
       expect(attr(html, /<meta name="twitter:description" content="([^"]*)"/), loc).toBe(
-        head.description,
+        head.ogDescription,
+      );
+      expect(attr(html, /<meta name="revealui:h1-variant" content="([^"]*)"/), loc).toBe(
+        head.h1Variant,
       );
       if (routePath !== '/') {
         expect(head.title, loc).not.toBe(homeTitle);
@@ -73,6 +76,72 @@ describe('route documents', () => {
         expect(loc).toBe(`${STUDIO_ORIGIN}/`);
       }
     }
+  });
+
+  it('carries the locked Dec 7 titles and meta for home, services, process, and about', () => {
+    const expected = {
+      '/': {
+        title: 'AI Agents for Your Business | AI Consultant | RevealUI Studio',
+        description:
+          'An AI consultant who sets up agents that answer, book and follow up, on a self-hosted AI agent runtime on your domain. Receipts you can check.',
+      },
+      '/services': {
+        title: 'AI Consulting: Consultation, Pilot, Launch | RevealUI Studio',
+        description:
+          'Consultation, Pilot and Launch on a self-hosted AI agent runtime you own. An AI consultant hands you a runbook and receipts you can check.',
+      },
+      '/process': {
+        title: 'How We Set Up AI Agents for Your Business | RevealUI Studio',
+        description:
+          'Scope one job on Google Meet, pilot one agent on one domain, then launch on a self-hosted AI agent runtime you own, with receipts you can check.',
+      },
+      '/about': {
+        title: 'Joshua Vaughn, Applied AI Engineer | RevealUI Studio',
+        description:
+          'Joshua Vaughn, applied AI engineer. Builds RevealUI, a self-hosted AI agent runtime, and sets up AI agents for businesses and teams whose agents need an owner.',
+      },
+    } as const;
+    for (const [route, copy] of Object.entries(expected)) {
+      const head = headForPathname(route);
+      expect(head.title, route).toBe(copy.title);
+      expect(head.description, route).toBe(copy.description);
+      expect(head.title.toLowerCase(), route).not.toContain('self-hosted ai agent runtime');
+      expect(head.description.toLowerCase(), route).toContain('self-hosted ai agent runtime');
+      for (const text of [head.title, head.description, head.ogTitle, head.ogDescription]) {
+        expect(text, route).not.toMatch(/free|\$\d|\u2014|\u2013|\bMCP\b/i);
+      }
+    }
+    expect(headForPathname('/').title).toContain('AI Consultant');
+    expect(headForPathname('/').description).toContain('AI consultant');
+    expect(headForPathname('/process').ogTitle).toBe(headForPathname('/process').title);
+    expect(headForPathname('/process').ogDescription).toBe(headForPathname('/process').description);
+    expect(headForPathname('/services').ogTitle).toBe(headForPathname('/services').title);
+    expect(headForPathname('/services').ogDescription).toBe(
+      headForPathname('/services').description,
+    );
+    expect(headForPathname('/about').ogTitle).toBe(headForPathname('/about').title);
+    expect(headForPathname('/about').ogDescription).toBe(headForPathname('/about').description);
+    expect(headForPathname('/').h1Variant).toBe('h1-studio-outcome-20261207');
+    expect(headForPathname('/services').h1Variant).toBeNull();
+  });
+
+  it('keeps AI Agent Setup, done-for-you, and managed out of every title, meta, and og field', () => {
+    for (const head of prerenderHeads()) {
+      for (const text of [head.title, head.description, head.ogTitle, head.ogDescription]) {
+        expect(text, head.path).not.toMatch(/AI Agent Setup|Agent Setup|done.for.you|\bmanaged\b/i);
+      }
+    }
+    expect(shell).not.toMatch(/AI Agent Setup|done.for.you|handed over on your accounts/i);
+  });
+
+  it('keeps the H1 variant label on the home HTML only', () => {
+    const home = applyRouteHead(shell, headForPathname('/'));
+    expect(home).toContain(
+      '<meta name="revealui:h1-variant" content="h1-studio-outcome-20261207" />',
+    );
+    const services = applyRouteHead(shell, headForPathname('/services'));
+    expect(services).not.toContain('revealui:h1-variant');
+    expect(shell).not.toContain('h1-studio-consultant-20261207');
   });
 
   it('writes a noindex 404 document with no homepage canonical', () => {

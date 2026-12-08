@@ -21,9 +21,10 @@ import {
 
 /**
  * Raster headline on public/og-card.png. Matches the visible homepage H1.
- * Document title and OG title stay the Brand SEO title in index.html.
+ * Document title and OG title live in app/lib/home-document.ts and index.html.
  */
-export const OG_CARD_HEADLINE = 'AI agents for startups, running on your own domain.';
+export const OG_CARD_HEADLINE =
+  'AI agents that answer, book and follow up for your business, set up on your own domain.';
 
 /**
  * Locked public ladder painted on the card.

@@ -124,7 +124,7 @@ describe('public studio offers', () => {
     expect(ADAPTER_CALC_LABEL).toBe('Adapter: one tool category, one custom integration');
     expect(LAUNCH.notIncluded).toContain(`Care (${CARE_PRICE}), which is optional`);
     expect(ADAPTER_ROLE).toBe(
-      'An Adapter is one custom integration between your RevealUI and one tool category, built by the Studio inside Pilot, Launch or Care. Your agents can call it, reads and writes are governed where scoped, every action gets a receipt, and you get a runbook.',
+      'An Adapter is one custom integration between your RevealUI and one tool category, built by the Studio inside Pilot, Launch or Care. Your agents can call it, reads and writes are governed where scoped, agent tool calls and tasks leave receipts you can check, and you get a runbook.',
     );
     expect(ADAPTER_ROLE).not.toMatch(/MCP/i);
     expect(ADAPTER_ROLE).not.toMatch(/leak|lead desk/);
