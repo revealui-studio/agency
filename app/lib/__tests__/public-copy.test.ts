@@ -35,7 +35,6 @@ import {
   OG_CARD_SKU_LINE,
   OG_CARD_URL,
 } from '@/lib/og-card';
-import { INTRO_CALL_URL } from '@/lib/site';
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 const bannedBookingHost = new RegExp(`${'cal'}\\.com`, 'i');
@@ -224,9 +223,12 @@ describe('public copy gates', () => {
   it('never exposes the retired offer name on public surfaces', () => {
     expect(PUBLIC_OFFERS.map((offer) => offer.name)).toEqual(['Consultation', 'Pilot', 'Launch']);
   });
-  it('uses only the Google Calendar intro URL', () => {
-    expect(INTRO_CALL_URL).toContain('calendar.google.com');
-    expect(INTRO_CALL_URL).not.toMatch(bannedBookingHost);
+  it('keeps the 30-minute intro calendar URL out of the public app tree', () => {
+    const files = [...walk(path.join(repoRoot, 'app')), path.join(repoRoot, 'index.html')];
+    const hits = files
+      .filter((file) => /calendar\.google\.com|INTRO_CALL_URL/.test(readFileSync(file, 'utf8')))
+      .map((file) => path.relative(repoRoot, file));
+    expect(hits).toEqual([]);
   });
 
   it('has no third-party booking-host strings in the public tree', () => {
@@ -499,7 +501,7 @@ describe('public copy gates', () => {
     );
     expect(OG_CARD_SKU_LINE).toBe(OG_CARD_SKU_FROM_OFFERS);
     expect(OG_CARD_SKU_LINE).not.toContain('Proof Sprint');
-    expect(OG_CARD_BOOKING_LINE).toBe('Book a 30-minute intro.');
+    expect(OG_CARD_BOOKING_LINE).toBe('Book a Consultation.');
     expect(OG_CARD_URL).toBe('revealuistudio.com');
     expect(hero).toContain(HERO_HEADLINE);
     expect(fixture).toContain(OG_CARD_HEADLINE);
@@ -571,7 +573,7 @@ describe('public copy gates', () => {
     const fleet = readFileSync(
       path.join(repoRoot, 'app/components/agency/RevealFleet.tsx'),
       'utf8',
-    );
+    ).replace(/\s+/g, ' ');
     const facts = readFileSync(path.join(repoRoot, 'app/lib/fleet.ts'), 'utf8');
     expect(fleet).toContain('RevealFleet');
     expect(fleet).toContain('self-hosted runtime');
@@ -627,7 +629,7 @@ describe('public copy gates', () => {
     );
     expect(jsonLd).not.toContain('agentic business runtime');
     expect(jsonLd).toContain(
-      'AI agents for startups, running on your own domain. For technical founders and small agencies who already run agents. We set up AI agent infrastructure on a domain you own and operate. Open source core (MIT), Pro under FSL. Consultation, Pilot, or Launch. Remote first. Book a 30-minute intro.',
+      'AI agents for startups, running on your own domain. For technical founders and small agencies who already run agents. We set up AI agent infrastructure on a domain you own and operate. The 1.x line converts to the MIT license on April 8, 2028. Pro under FSL. Consultation, Pilot, or Launch. Remote first.',
     );
     expect(jsonLd).not.toContain('I help technical founders');
     expect(jsonLd).not.toContain('The intro is free');
@@ -691,7 +693,9 @@ describe('public copy gates', () => {
     expect(consultationOffer).toContain('"@type": "UnitPriceSpecification"');
     expect(consultationOffer).toContain('"unitCode": "HUR"');
     expect(consultationOffer).toContain('"unitText": "hour"');
-    expect(consultationOffer).toContain('A paid first session, on Google Meet, to scope the work.');
+    expect(consultationOffer).toContain(
+      'A paid session of 1 to 8 hours, on a video call, to scope your work.',
+    );
     expect(consultationOffer).toContain('$300 per hour');
     const pilotOffer = jsonLd.slice(
       jsonLd.indexOf('"name": "Pilot"'),
@@ -996,7 +1000,7 @@ describe('public copy gates', () => {
     expect(pdfText).toContain('Launch $14,500');
     expect(pdfText).not.toMatch(/Proof Sprint|\$0 gifts|Asset unlocked for Joshua/i);
     expect(pdfText).not.toMatch(/free 30-minute/i);
-    expect(pdfText).toContain('Book a 30-minute intro on revealuistudio.com.');
+    expect(pdfText).not.toMatch(/30-minute intro/i);
     expect(pdfText).not.toMatch(/HOLD public|Joshua OK|Media Manager|agency#204|publish OK/i);
     expect(pdfText).not.toContain('\\227');
     expect(pdfText).not.toContain('\u2014');

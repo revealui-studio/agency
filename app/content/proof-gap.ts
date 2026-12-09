@@ -57,9 +57,6 @@ export const PROOF_GAP_THANKS_BODY =
 export const PROOF_GAP_THANKS_CONSULT =
   'Want help reviewing the result? Book a Consultation at $300 per hour.' as const;
 
-export const PROOF_GAP_THANKS_INTRO =
-  "Optional 30-minute intro: you don't need an account. Open the Google Meet link → Join as guest." as const;
-
 export const PROOF_GAP_DOWNLOAD_LABEL = 'Download the PDF' as const;
 
 export const PROOF_GAP_LADDER =

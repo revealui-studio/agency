@@ -12,7 +12,7 @@ import {
   PILOT_CREDIT_LINE,
   PUBLIC_OFFERS,
 } from '@/lib/engagements';
-import { CONTACT_EMAIL, INTRO_CALL_URL } from '@/lib/site';
+import { CONSULTATION_BOOK_PATH, CONTACT_EMAIL } from '@/lib/site';
 import { ProcessPage } from '@/routes/ProcessPage';
 
 describe('ProcessPage path eyebrow', () => {
@@ -64,15 +64,15 @@ describe('ProcessPage', () => {
     expect(text).toContain(LAUNCH.payment);
   });
 
-  it('keeps the Google Calendar intro as the CTA', () => {
-    render(<ProcessPage />);
-    const intros = screen.getAllByRole('link', { name: 'Book a 30-minute intro' });
-    expect(intros.length).toBeGreaterThanOrEqual(1);
-    for (const intro of intros) {
-      expect(intro).toHaveAttribute('href', INTRO_CALL_URL);
-    }
+  it('keeps the 30-minute intro off the page and keeps the email and Consultation link', () => {
+    const { container } = render(<ProcessPage />);
+    expect(screen.queryByRole('link', { name: 'Book a 30-minute intro' })).not.toBeInTheDocument();
+    expect(container.textContent ?? '').not.toMatch(/30-minute intro/i);
     expect(screen.getAllByRole('link', { name: CONTACT_EMAIL }).length).toBeGreaterThan(0);
-    expect(screen.getByText(/Google Calendar plus Google Meet/)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Book a Consultation' })).toHaveAttribute(
+      'href',
+      CONSULTATION_BOOK_PATH,
+    );
   });
 
   it('does not invent proof, retired SKUs, or booking hosts', () => {

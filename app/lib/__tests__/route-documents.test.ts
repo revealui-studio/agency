@@ -93,7 +93,7 @@ describe('route documents', () => {
       '/process': {
         title: 'How We Set Up AI Agents for Your Business | RevealUI Studio',
         description:
-          'Scope one job on Google Meet, pilot one agent on one domain, then launch on a self-hosted AI agent runtime you own, with receipts you can check.',
+          'Consultation, Pilot and Launch are three separate services from RevealUI Studio, on a self-hosted AI agent runtime you own, with receipts you can check.',
       },
       '/about': {
         title: 'Joshua Vaughn, Applied AI Engineer | RevealUI Studio',

@@ -78,7 +78,7 @@ export const QUOTE_CALCULATOR_LEAD =
   `Choose who will implement the system, the outcome you need, and the number of sites. The result shows the relevant engagement and listed price. ${ADAPTER.name} ${ADAPTER.price}. ${CARE.name} ${CARE.price}. ${SETUP_ON_ONE_DOMAIN} Product licenses are separate.` as const;
 
 export const CONSULTATION_QUOTE_DETAIL =
-  'A paid first session, on Google Meet, to scope the work. Pay $300 when you book the hour.' as const;
+  'A paid session of 1 to 8 hours, on a video call, to scope your work. Pay $300 when you book the hour.' as const;
 
 export const PROOF_QUOTE_DETAIL =
   'RevealUI set up on one domain, with 1 Adapter. 100% of the Pilot price credits to Launch within 45 days. Add Owner Edition at Pilot checkout.' as const;
@@ -93,15 +93,14 @@ export const QUOTE_OWNERSHIP = [
   'Review the software licenses, service dependencies, and maintenance responsibilities before choosing your setup.',
 ] as const;
 
-export const QUOTE_INTRO_LINE =
-  'Want a human? Book a 30-minute intro (Google Calendar / Google Meet).' as const;
+export const QUOTE_INTRO_LINE = 'Want a human? Book a Consultation.' as const;
 
 export const SELF_HOST_HANDOFF = 'Self-host licenses are on revealui.com.' as const;
 
-export const INTRO_HEADING = 'More than one site: book an intro' as const;
+export const INTRO_HEADING = 'More than one site: book a Consultation' as const;
 
 export const INTRO_BODY =
-  'Multi-site is not a calculator quote. We scope it on a 30-minute intro.' as const;
+  'Multi-site is not a calculator quote. We scope it on a Consultation.' as const;
 
 export const STUDIO_QUOTE_BODY =
   `You run it, or we implement with you. Consultation is paid when you book the hour. Pilot and Launch are invoiced after we agree. ${ADAPTER_ROLE}` as const;

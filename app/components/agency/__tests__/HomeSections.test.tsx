@@ -34,7 +34,7 @@ describe('HomeSections', () => {
       'Answer new inquiries, book appointments, follow up on quotes. We pick one, scope it in writing, and build it on your accounts.',
       'Your agent works on a good day. We connect it to your real systems, handle the edge cases, and write the runbook so someone owns it.',
       'It runs on your domain and your accounts. A person approves anything that sends money or messages, and you can read what the agent did yesterday.',
-      'A paid Consultation on Google Meet ($300/hr) to scope it. A Pilot ($3,997) on one domain with one Adapter. Launch ($14,500) with up to 3 Adapters. Care ($1,997/mo) adds monitoring and incident help.',
+      'A paid Consultation on a video call ($300/hr) to scope it. A Pilot ($3,997) on one domain with one Adapter. Launch ($14,500) with up to 3 Adapters. Care ($1,997/mo) adds monitoring and incident help.',
     ]);
   });
 

@@ -24,7 +24,7 @@ import {
   QUOTE_INTRO_LINE,
   QUOTE_OWNERSHIP,
 } from '@/lib/quote';
-import { CONSULTATION_BOOK_PATH, INTRO_CALL_URL } from '@/lib/site';
+import { CONSULTATION_BOOK_PATH } from '@/lib/site';
 
 function ChoiceGroup<T extends string>({
   legend,
@@ -190,9 +190,9 @@ export function QuoteCalculator() {
             className="flex flex-col rounded-2xl border border-border bg-card p-6 shadow-sm sm:p-8"
             aria-live="polite"
           >
-            <p className="text-xs font-semibold uppercase tracking-wider text-primary">
-              {quote.stopQuoting ? 'Intro' : 'Quote'}
-            </p>
+            {quote.stopQuoting ? null : (
+              <p className="text-xs font-semibold uppercase tracking-wider text-primary">Quote</p>
+            )}
             <h3 className="mt-2 text-2xl font-bold tracking-tight text-foreground">
               {quote.heading}
             </h3>
@@ -245,17 +245,12 @@ export function QuoteCalculator() {
                   Book a Consultation
                 </LinkButton>
               )}
-              <LinkButton
-                href={INTRO_CALL_URL}
-                external
-                appearance={quote.productHandoffUrl || !quote.stopQuoting ? 'outline' : undefined}
-                variant={quote.productHandoffUrl || !quote.stopQuoting ? 'neutral' : undefined}
-                className="w-full justify-center"
-              >
-                {quote.kind === 'studio' && outcome !== 'consultation'
-                  ? `Discuss ${quote.heading} on a 30-minute intro`
-                  : 'Book a 30-minute intro'}
-              </LinkButton>
+              {quote.kind === 'self-host' ||
+              (!quote.stopQuoting && outcome === 'consultation') ? null : (
+                <LinkButton href={CONSULTATION_BOOK_PATH} className="w-full justify-center">
+                  Book a Consultation
+                </LinkButton>
+              )}
             </div>
           </aside>
         </div>

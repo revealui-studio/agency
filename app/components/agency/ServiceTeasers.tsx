@@ -7,7 +7,7 @@ import {
   PUBLIC_OFFERS,
   SETUP_ON_ONE_DOMAIN,
 } from '@/lib/engagements';
-import { CONSULTATION_BOOK_PATH, INTRO_CALL_URL } from '@/lib/site';
+import { CONSULTATION_BOOK_PATH } from '@/lib/site';
 
 export function ServiceTeasers() {
   return (
@@ -15,7 +15,7 @@ export function ServiceTeasers() {
       <div className="mx-auto max-w-6xl px-6">
         <div className="max-w-2xl">
           <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-            Choose the next step for your system.
+            Three ways to work with the Studio
           </h2>
           <p className="mt-4 text-base text-muted-foreground">
             Review the problem, test one action, or launch one business flow. Each engagement has a
@@ -57,23 +57,13 @@ export function ServiceTeasers() {
                   {offer.notIncluded.join('; ')}.
                 </p>
               </div>
-              <div className="mt-8 border-t border-border pt-6">
-                {offer.id === 'consultation' ? (
+              {offer.id === 'consultation' ? (
+                <div className="mt-8 border-t border-border pt-6">
                   <LinkButton href={CONSULTATION_BOOK_PATH} className="w-full justify-center">
                     Book a Consultation
                   </LinkButton>
-                ) : (
-                  <LinkButton
-                    href={INTRO_CALL_URL}
-                    external
-                    appearance="outline"
-                    variant="neutral"
-                    className="w-full justify-center"
-                  >
-                    Book a 30-minute intro
-                  </LinkButton>
-                )}
-              </div>
+                </div>
+              ) : null}
             </article>
           ))}
           <article

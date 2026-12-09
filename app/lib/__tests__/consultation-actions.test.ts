@@ -311,7 +311,7 @@ describe('consultation action registry', () => {
     expect(first.value.confirm?.channel).toBe('calendar_meet_invite');
     expect(first.value.booking.meet_link).toContain('meet.google.com');
     expect(drafts).toHaveLength(1);
-    expect(drafts[0]).toContain('Google Meet:');
+    expect(drafts[0]).toContain('Video call:');
     expect(drafts[0]).not.toMatch(/(^|\n)Meet:/);
     expect(drafts[0]).not.toContain('The Meet link');
     expect(drafts[0]).not.toContain('\u2014');

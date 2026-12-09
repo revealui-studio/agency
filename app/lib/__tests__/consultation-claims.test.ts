@@ -74,10 +74,10 @@ describe('consultation public claims', () => {
       'Pilot and Launch each include setup on one domain. Each extra domain is $297.',
     );
     expect(CONSULTATION_AFTER_PAY).toBe(
-      'After payment, the Google Meet link is in the confirmation email and on the calendar invite.',
+      'After payment, the video call link is in the confirmation email and on the calendar invite.',
     );
     expect(CONSULTATION_SUCCESS).toBe(
-      'Payment received. The Google Meet link is in your confirmation email and on the calendar invite.',
+      'Payment received. The video call link is in your confirmation email and on the calendar invite.',
     );
     expect(CONSULTATION_CANCEL).toBe(
       'Checkout canceled. An unpaid reservation is released after Checkout expires.',

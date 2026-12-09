@@ -21,7 +21,7 @@ import {
 import { CONTACT_EMAIL } from './site.ts';
 
 export const CONSULTATION_BOOK_INTRO =
-  'Weekday slots in Eastern Time, 9:00 AM to 5:00 PM. $300 per hour. The 30-minute intro stays a separate booking.';
+  'Weekday slots in Eastern Time, 9:00 AM to 5:00 PM. $300 per hour.';
 
 export const STAGE_B_ADDON = SETUP_ON_ONE_DOMAIN;
 
@@ -43,12 +43,12 @@ export const CONSULTATION_HOLD_NOTE =
 export const NETWORK_LINK_USED = 'This network Consultation link has already been used.';
 
 export const CONSULTATION_AFTER_PAY =
-  'After payment, the Google Meet link is in the confirmation email and on the calendar invite.';
+  'After payment, the video call link is in the confirmation email and on the calendar invite.';
 
 export const CONSULTATION_SUCCESS =
-  'Payment received. The Google Meet link is in your confirmation email and on the calendar invite.';
+  'Payment received. The video call link is in your confirmation email and on the calendar invite.';
 
-export const CONSULTATION_MEET_FALLBACK = 'The Google Meet link is on the calendar invite.';
+export const CONSULTATION_MEET_FALLBACK = 'The video call link is on the calendar invite.';
 
 export const CONSULTATION_PREP_BODY =
   'Send the system you want to look at and the question you want answered. A link is usually enough.';
@@ -223,7 +223,7 @@ export function confirmationText(booking: {
     '',
     consultationWhenLine(booking.start, booking.end),
     consultationRateLine(booking.hours),
-    `Google Meet: ${meet}`,
+    `Video call: ${meet}`,
   ];
   if (booking.company) lines.push(`Company: ${booking.company}`);
   lines.push(

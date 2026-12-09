@@ -1,4 +1,3 @@
-import { LinkButton } from '@revealui/presentation';
 import { AI_AGENT_SETUP_EYEBROW_CLASS, AI_AGENT_SETUP_LABEL } from '@/content/ai-agent-setup';
 import { GUARDRAIL_BODY, GUARDRAIL_HEADING } from '@/content/guardrail';
 import {
@@ -10,7 +9,7 @@ import {
   LAUNCH,
   PILOT,
 } from '@/lib/engagements';
-import { CONSULTATION_BOOK_PATH, CONTACT_EMAIL, INTRO_CALL_URL, STUDIO_CITY } from '@/lib/site';
+import { CONSULTATION_BOOK_PATH, CONTACT_EMAIL, STUDIO_CITY } from '@/lib/site';
 
 export function ProcessPage() {
   return (
@@ -30,15 +29,6 @@ export function ProcessPage() {
             long it takes, and what happens next. Product licenses live on revealui.com, not here.
           </p>
           <p className="mt-4 text-base text-muted-foreground">
-            <a
-              href={INTRO_CALL_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-foreground hover:underline"
-            >
-              Book a 30-minute intro
-            </a>
-            {' · '}
             <a
               href={`mailto:${CONTACT_EMAIL}`}
               className="font-semibold text-foreground hover:underline"
@@ -130,8 +120,8 @@ export function ProcessPage() {
               <div>
                 <h3 className="text-lg font-semibold text-foreground">How long</h3>
                 <p className="mt-2 text-muted-foreground">
-                  We agree when the site lands on the intro. I start after the invoice. Duration is
-                  that window, not a standing retainer.
+                  We set the delivery window during the Consultation. I start after the invoice.
+                  Duration is that window, not a standing retainer.
                 </p>
               </div>
               <div>
@@ -155,9 +145,9 @@ export function ProcessPage() {
               <div>
                 <h3 className="text-lg font-semibold text-foreground">What you send</h3>
                 <p className="mt-2 text-muted-foreground">
-                  Access to the accounts the work will live on. We lock the scope on the intro call:
-                  one live flow on your accounts. Architecture work (schema, primitives, review)
-                  happens inside this offer.
+                  Access to the accounts the work will live on. We lock the scope on the
+                  Consultation: one live flow on your accounts. Architecture work (schema,
+                  primitives, review) happens inside this offer.
                 </p>
               </div>
               <div>
@@ -170,9 +160,9 @@ export function ProcessPage() {
               <div>
                 <h3 className="text-lg font-semibold text-foreground">How long</h3>
                 <p className="mt-2 text-muted-foreground">
-                  Scope is locked on the intro. This is not a multi-month platform. I start after
-                  the first half of the invoice. Calendar time is the scoped piece, not an open
-                  retainer.
+                  Scope is locked on the Consultation. This is not a multi-month platform. I start
+                  after the first half of the invoice. Calendar time is the scoped piece, not an
+                  open retainer.
                 </p>
               </div>
               <div>
@@ -231,29 +221,6 @@ export function ProcessPage() {
             <h3 className="text-lg font-semibold text-foreground">{GUARDRAIL_HEADING}</h3>
             <p className="mt-2 text-base leading-7 text-muted-foreground">{GUARDRAIL_BODY}</p>
           </aside>
-        </div>
-      </section>
-
-      <section className="bg-background py-16 sm:py-24">
-        <div className="mx-auto max-w-3xl px-6">
-          <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-            Book a 30-minute intro
-          </h2>
-          <p className="mt-4 text-base text-muted-foreground">
-            Google Calendar plus Google Meet, or sit down. No account. No payment to book. If we are
-            not the right fit, I will say so on the call.
-          </p>
-          <div className="mt-10 flex flex-wrap items-center gap-4">
-            <LinkButton href={INTRO_CALL_URL} external>
-              Book a 30-minute intro
-            </LinkButton>
-            <a
-              href={`mailto:${CONTACT_EMAIL}`}
-              className="text-sm font-semibold text-foreground hover:underline"
-            >
-              {CONTACT_EMAIL}
-            </a>
-          </div>
         </div>
       </section>
     </>

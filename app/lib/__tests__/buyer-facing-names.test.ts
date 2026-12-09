@@ -104,13 +104,13 @@ describe('buyer-facing tool names', () => {
     const process = read('app/routes/ProcessPage.tsx');
     expect(process).toContain('hosting provider project');
     expect(process).toContain('AI model provider key');
-    expect(process).toContain('Google Calendar');
-    expect(process).toContain('Google Meet');
+    const offers = read('app/lib/engagements.ts');
+    expect(offers).toContain('on a video call');
+    expect(offers).not.toContain('Google Meet');
 
     const gap = read('app/content/proof-gap.ts');
     expect(gap).toContain('payments processor / DNS / source host / database');
     expect(gap).toContain('email provider / team chat');
-    expect(gap).toContain('Google Meet');
   });
 
   it('keeps the public ladder and adapter categories', () => {
@@ -271,7 +271,9 @@ describe('buyer-facing tool names', () => {
     });
     expect(hits).toEqual([]);
 
-    expect(servicesText).toContain('A paid first session, on Google Meet, to scope the work.');
+    expect(servicesText).toContain(
+      'A paid session of 1 to 8 hours, on a video call, to scope your work.',
+    );
     expect(servicesText).toContain(CARE.name);
     expect(servicesText).toContain(CARE.price);
     expect(contactText).toContain(CARE_PUBLIC_LABEL);

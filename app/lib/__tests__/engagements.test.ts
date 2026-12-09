@@ -34,7 +34,7 @@ describe('public studio offers', () => {
     expect(CONSULTATION.name).toBe('Consultation');
     expect(CONSULTATION.price).toBe('$300');
     expect(CONSULTATION.includes).toEqual([
-      'A paid first session, on Google Meet, to scope the work.',
+      'A paid session of 1 to 8 hours, on a video call, to scope your work.',
     ]);
     expect(PILOT.name).toBe('Pilot');
     expect(PILOT.price).toBe('$3,997');
