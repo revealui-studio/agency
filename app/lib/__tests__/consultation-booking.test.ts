@@ -282,7 +282,7 @@ describe('buildConfirmationEmail', () => {
     expect(email.text).toContain('Payment received');
     expect(email.text).toContain('When: Wed, Jan 7 · 9:00 AM–10:00 AM ET');
     expect(email.text).toContain('1 hour at $300 per hour.');
-    expect(email.text).toContain('Google Meet: https://meet.google.com/lookup/book_1');
+    expect(email.text).toContain('Video call: https://meet.google.com/lookup/book_1');
     expect(email.text).not.toMatch(/(^|\n)Meet:/);
     expect(email.text).not.toContain('The Meet link');
     expect(email.text).not.toContain('\u2014');

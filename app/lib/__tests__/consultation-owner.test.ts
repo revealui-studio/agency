@@ -36,7 +36,7 @@ const booking: Booking = {
 describe('consultation mail copy', () => {
   it('keeps the session deliverable distinct from the optional domain pack', () => {
     expect(CONSULTATION.description).toBe(
-      'A paid first session, on Google Meet, to scope the work.',
+      'A paid session of 1 to 8 hours, on a video call, to scope your work.',
     );
     expect(CONSULTATION.description).not.toContain(CONSULTATION_DELIVERABLE);
     expect(CONSULTATION.includes).not.toContain(CONSULTATION_DELIVERABLE);
@@ -61,13 +61,15 @@ describe('consultation mail copy', () => {
     const subject = confirmationSubject(booking.start, booking.end);
     const text = confirmationText(booking);
     expect(subject).toContain('RevealUI Studio');
-    expect(text).toContain(`Google Meet: ${CONSULTATION_MEET_FALLBACK}`);
+    expect(text).toContain(`Video call: ${CONSULTATION_MEET_FALLBACK}`);
+    expect(text).not.toContain('Google Meet');
     expect(text).not.toContain('The Meet link');
     expect(`${subject}\n${text}`).not.toContain('\u2014');
     const notice = buildOwnerPaidNotice(booking, null);
     expect(notice.subject).toContain('RevealUI Studio');
     expect(notice.text).toContain('1 hour at $300 per hour.');
-    expect(notice.text).toContain(`Google Meet: ${CONSULTATION_MEET_FALLBACK}`);
+    // The founder notice keeps its own Google Meet label and fallback text.
+    expect(notice.text).toContain('Google Meet: The Google Meet link is on the calendar invite.');
     expect(notice.text).toContain('Domain add-on: no');
     expect(notice.text).not.toContain('Stage B:');
     expect(notice.text).not.toContain('\u2014');

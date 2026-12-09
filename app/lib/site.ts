@@ -15,13 +15,6 @@ export function isConsultationBookPath(pathname: string): boolean {
   return pathname === CONSULTATION_BOOK_PATH || pathname.startsWith(`${CONSULTATION_BOOK_PATH}/`);
 }
 
-/** Public 30-minute intro. No account. No payment on the calendar. Meet or sit down. */
-export const INTRO_CALL_URL =
-  'https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ21UZVcuYp7yO32rZmhyUvZFDJcvles81E9edGNFwSUP8SHEVzGvq0gKgNFo7q04YS5i-12ZE5P';
-
-/** @deprecated Use INTRO_CALL_URL. Kept so older imports keep compiling. */
-export const DISCOVERY_CALL_URL = INTRO_CALL_URL;
-
 /** Studio inbox — contact-form relay target + the direct-email / mailto fallback. */
 export const CONTACT_EMAIL = 'founder@revealui.com';
 

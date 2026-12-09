@@ -9,7 +9,7 @@ import {
   PILOT,
   SETUP_ON_ONE_DOMAIN,
 } from '@/lib/engagements';
-import { CONSULTATION_BOOK_PATH, CONTACT_EMAIL, INTRO_CALL_URL } from '@/lib/site';
+import { CONSULTATION_BOOK_PATH, CONTACT_EMAIL } from '@/lib/site';
 
 /** Lead sentence under the H1. Locked wording, 2026-12-07. */
 export const SERVICES_LEAD =
@@ -44,15 +44,6 @@ export function ServicesPage() {
             </a>
             {' · '}
             <a
-              href={INTRO_CALL_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-foreground hover:underline"
-            >
-              Book a 30-minute intro
-            </a>
-            {' · '}
-            <a
               href={`mailto:${CONTACT_EMAIL}`}
               className="font-semibold text-foreground hover:underline"
             >
@@ -68,8 +59,8 @@ export function ServicesPage() {
             Not sure which offer?{' '}
             <Link to="/contact" className="font-semibold text-foreground hover:underline">
               Send a note
-            </Link>{' '}
-            or book the intro. If I am not the right fit, I will say so.
+            </Link>
+            . If I am not the right fit, I will say so.
           </p>
         </div>
       </section>

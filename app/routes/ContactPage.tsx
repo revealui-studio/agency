@@ -1,7 +1,7 @@
 import { LinkButton } from '@revealui/presentation';
 import { ContactForm } from '@/components/agency/ContactForm';
 import { CONSULTATION_BOOK_INTRO, STAGE_B_ADDON } from '@/lib/consultation-buyer';
-import { CONSULTATION_BOOK_PATH, CONTACT_EMAIL, INTRO_CALL_URL } from '@/lib/site';
+import { CONSULTATION_BOOK_PATH, CONTACT_EMAIL } from '@/lib/site';
 
 export function ContactPage() {
   return (
@@ -12,7 +12,7 @@ export function ContactPage() {
         </h1>
         <p className="mt-6 text-lg text-muted-foreground">
           Share your current system, the problem you want to solve, and whether you need a review or
-          implementation. You can also book a 30-minute intro. An Adapter is not sold alone.
+          implementation. You can also book a Consultation. An Adapter is not sold alone.
         </p>
 
         <div className="mt-12 grid grid-cols-1 gap-6">
@@ -25,16 +25,7 @@ export function ContactPage() {
               Book a Consultation
             </LinkButton>
           </div>
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-            <div className="rounded-2xl border border-border bg-muted p-6">
-              <h2 className="text-lg font-semibold text-foreground">30-minute intro</h2>
-              <p className="mt-2 text-sm text-muted-foreground">
-                No account. No payment. If I am not the right fit, I will say so.
-              </p>
-              <LinkButton href={INTRO_CALL_URL} external className="mt-4">
-                Book a 30-minute intro
-              </LinkButton>
-            </div>
+          <div className="grid grid-cols-1 gap-6">
             <div className="rounded-2xl border border-border bg-muted p-6">
               <h2 className="text-lg font-semibold text-foreground">Email</h2>
               <p className="mt-2 text-sm text-muted-foreground">

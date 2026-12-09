@@ -13,7 +13,7 @@ import { useEffect, useRef, useState } from 'react';
 import { publishedCases } from '@/data/cases';
 import { publishedPress } from '@/data/press';
 import { BLOG_NAV_LABEL, DOCS_NAV_LABEL } from '@/lib/blog-copy';
-import { DOCS_URL, INTRO_CALL_URL } from '@/lib/site';
+import { CONSULTATION_BOOK_PATH, DOCS_URL } from '@/lib/site';
 
 const navLinks = [
   { href: '/#calculator', label: 'Quote', external: false },
@@ -121,9 +121,7 @@ export function NavBar() {
         <div className="flex items-center gap-3">
           {/* Desktop CTA (md+) */}
           <div className="hidden md:block">
-            <LinkButton href={INTRO_CALL_URL} external>
-              Book a 30-minute intro
-            </LinkButton>
+            <LinkButton href={CONSULTATION_BOOK_PATH}>Book a Consultation</LinkButton>
           </div>
 
           {/* Hamburger (<md). 44x44 tap target via presentation size=icon. */}
@@ -186,8 +184,8 @@ export function NavBar() {
             )}
           </div>
           <div className="mt-4 border-t border-border pt-4">
-            <LinkButton href={INTRO_CALL_URL} external onClick={close} className="w-full">
-              Book a 30-minute intro
+            <LinkButton href={CONSULTATION_BOOK_PATH} onClick={close} className="w-full">
+              Book a Consultation
             </LinkButton>
           </div>
         </div>

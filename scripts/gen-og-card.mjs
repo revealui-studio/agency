@@ -28,7 +28,7 @@ const SKU_LINE =
   'Consultation $300/hr, Pilot $3,997 (includes 1 Adapter), Launch $14,500 (up to 3 Adapters), Care $1,997/mo';
 const SKU_ROW_1 = 'Consultation $300/hr, Pilot $3,997 (includes 1 Adapter),';
 const SKU_ROW_2 = 'Launch $14,500 (up to 3 Adapters), Care $1,997/mo';
-const BOOKING_LINE = 'Book a 30-minute intro.';
+const BOOKING_LINE = 'Book a Consultation.';
 const URL_LINE = 'revealuistudio.com';
 const PLATE = '#060d1a';
 const AMBER = '#eeb300';

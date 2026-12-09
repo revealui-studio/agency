@@ -110,7 +110,7 @@ const ROUTE_SPECS: readonly RouteSpec[] = [
     path: '/process',
     title: 'How We Set Up AI Agents for Your Business | RevealUI Studio',
     description:
-      'Scope one job on Google Meet, pilot one agent on one domain, then launch on a self-hosted AI agent runtime you own, with receipts you can check.',
+      'Consultation, Pilot and Launch are three separate services from RevealUI Studio, on a self-hosted AI agent runtime you own, with receipts you can check.',
   },
   {
     path: '/blog',
@@ -128,7 +128,7 @@ const ROUTE_SPECS: readonly RouteSpec[] = [
     path: '/consultation/book',
     title: 'Book a Consultation | RevealUI Studio',
     description:
-      'Book a paid Consultation with RevealUI Studio, on Google Meet, to scope the work.',
+      'Book a paid Consultation with RevealUI Studio, on a video call, to scope the work.',
   },
   {
     path: '/consultation/book/success',
@@ -145,8 +145,7 @@ const ROUTE_SPECS: readonly RouteSpec[] = [
   {
     path: '/contact',
     title: 'Contact | RevealUI Studio',
-    description:
-      'Book a Consultation or a 30-minute intro, or email founder@revealui.com. No payment to book the intro.',
+    description: 'Book a Consultation, or email founder@revealui.com.',
   },
   {
     path: PROOF_GAP_PATH,

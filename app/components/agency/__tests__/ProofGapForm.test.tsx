@@ -10,7 +10,7 @@ import {
   PROOF_GAP_THANKS_TITLE,
 } from '@/content/proof-gap';
 import { submitContact } from '@/lib/api';
-import { CONTACT_EMAIL, INTRO_CALL_URL } from '@/lib/site';
+import { CONSULTATION_BOOK_PATH, CONTACT_EMAIL } from '@/lib/site';
 
 vi.mock('@/lib/api', () => ({
   submitContact: vi.fn(),
@@ -84,9 +84,10 @@ describe('ProofGapForm', () => {
       'href',
       PROOF_GAP_PDF_HREF,
     );
-    expect(screen.getByRole('link', { name: 'Book a 30-minute intro' })).toHaveAttribute(
+    expect(screen.queryByRole('link', { name: 'Book a 30-minute intro' })).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Book a Consultation' })).toHaveAttribute(
       'href',
-      INTRO_CALL_URL,
+      CONSULTATION_BOOK_PATH,
     );
     expect(screen.getByRole('link', { name: CONTACT_EMAIL })).toHaveAttribute(
       'href',

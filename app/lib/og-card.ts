@@ -37,7 +37,7 @@ export const OG_CARD_SKU_LINE =
 /** Catalog composition the SKU line must stay equal to. */
 export const OG_CARD_SKU_FROM_OFFERS = `${CONSULTATION.name} ${CONSULTATION.price}/hr, ${PILOT.name} ${PILOT.price} (includes ${ADAPTER_INCLUDED_ON_PILOT} Adapter), ${LAUNCH.name} ${LAUNCH.price} (up to ${ADAPTER_INCLUDED_ON_LAUNCH} Adapters), ${CARE.name} ${CARE.price}`;
 
-export const OG_CARD_BOOKING_LINE = 'Book a 30-minute intro.';
+export const OG_CARD_BOOKING_LINE = 'Book a Consultation.';
 
 export const OG_CARD_URL = 'revealuistudio.com';
 

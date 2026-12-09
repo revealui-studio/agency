@@ -24,7 +24,7 @@ export const HOME_SECTIONS = [
   {
     id: 'offers',
     heading: `${CONSULTATION.name}, ${PILOT.name}, ${LAUNCH.name}`,
-    body: `A paid ${CONSULTATION.name} on Google Meet (${CONSULTATION.price}/hr) to scope it. A ${PILOT.name} (${PILOT.price}) on one domain with one Adapter. ${LAUNCH.name} (${LAUNCH.price}) with up to ${ADAPTER_INCLUDED_ON_LAUNCH} Adapters. ${CARE.name} (${CARE.price}) adds monitoring and incident help.`,
+    body: `A paid ${CONSULTATION.name} on a video call (${CONSULTATION.price}/hr) to scope it. A ${PILOT.name} (${PILOT.price}) on one domain with one Adapter. ${LAUNCH.name} (${LAUNCH.price}) with up to ${ADAPTER_INCLUDED_ON_LAUNCH} Adapters. ${CARE.name} (${CARE.price}) adds monitoring and incident help.`,
   },
 ] as const;
 

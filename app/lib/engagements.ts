@@ -85,9 +85,9 @@ export const CONSULTATION = {
   id: 'consultation',
   name: 'Consultation',
   price: CONSULTATION_PRICE,
-  tagline: 'A paid first session, on Google Meet, to scope the work.',
-  description: 'A paid first session, on Google Meet, to scope the work.',
-  includes: ['A paid first session, on Google Meet, to scope the work.'],
+  tagline: 'A paid session of 1 to 8 hours, on a video call, to scope your work.',
+  description: 'A paid session of 1 to 8 hours, on a video call, to scope your work.',
+  includes: ['A paid session of 1 to 8 hours, on a video call, to scope your work.'],
   notIncluded: [
     'A free Pilot',
     'An Adapter sold alone',

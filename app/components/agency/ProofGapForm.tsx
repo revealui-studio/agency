@@ -10,12 +10,11 @@ import {
   PROOF_GAP_REQUEST_TOPIC,
   PROOF_GAP_THANKS_BODY,
   PROOF_GAP_THANKS_CONSULT,
-  PROOF_GAP_THANKS_INTRO,
   PROOF_GAP_THANKS_LEAD,
   PROOF_GAP_THANKS_TITLE,
 } from '@/content/proof-gap';
 import { submitContact } from '@/lib/api';
-import { CONTACT_EMAIL, INTRO_CALL_URL } from '@/lib/site';
+import { CONSULTATION_BOOK_PATH, CONTACT_EMAIL } from '@/lib/site';
 
 interface FieldErrors {
   name?: string;
@@ -81,14 +80,13 @@ export function ProofGapForm({ onSuccess }: { onSuccess?: () => void }) {
           <p className="text-sm">{PROOF_GAP_THANKS_LEAD}</p>
           <p className="mt-3 text-sm">{PROOF_GAP_THANKS_BODY}</p>
           <p className="mt-3 text-sm">{PROOF_GAP_THANKS_CONSULT}</p>
-          <p className="mt-3 text-sm">{PROOF_GAP_THANKS_INTRO}</p>
         </Callout>
         <div className="flex flex-wrap items-center gap-4">
           <LinkButton href={PROOF_GAP_PDF_HREF} external download>
             {PROOF_GAP_DOWNLOAD_LABEL}
           </LinkButton>
-          <LinkButton href={INTRO_CALL_URL} external appearance="outline" variant="neutral">
-            Book a 30-minute intro
+          <LinkButton href={CONSULTATION_BOOK_PATH} appearance="outline" variant="neutral">
+            Book a Consultation
           </LinkButton>
         </div>
         <p className="text-xs text-muted-foreground">

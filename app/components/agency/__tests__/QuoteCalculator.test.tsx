@@ -11,7 +11,7 @@ import {
   QUOTE_OWNERSHIP,
   SELF_HOST_HANDOFF,
 } from '@/lib/quote';
-import { CONSULTATION_BOOK_PATH, INTRO_CALL_URL, PRODUCT_SITE_URL } from '@/lib/site';
+import { CONSULTATION_BOOK_PATH, PRODUCT_SITE_URL } from '@/lib/site';
 
 describe('QuoteCalculator', () => {
   it('defaults to Pilot and hides unrelated purchase controls', () => {
@@ -25,21 +25,21 @@ describe('QuoteCalculator', () => {
         name: 'Each extra domain is $297 (Pilot, Launch and Owner Edition).',
       }),
     ).not.toBeChecked();
-    expect(screen.queryByRole('link', { name: 'Book a Consultation' })).not.toBeInTheDocument();
-    expect(
-      screen.getByRole('link', { name: 'Discuss Pilot on a 30-minute intro' }),
-    ).toHaveAttribute('href', INTRO_CALL_URL);
+    expect(screen.getByRole('link', { name: 'Book a Consultation' })).toHaveAttribute(
+      'href',
+      CONSULTATION_BOOK_PATH,
+    );
+    expect(screen.queryByRole('link', { name: /30-minute intro/ })).not.toBeInTheDocument();
   });
 
-  it('keeps ownership lines and the Google Calendar intro on the quote card', () => {
+  it('keeps ownership lines and the Consultation CTA on the quote card', () => {
     render(<QuoteCalculator />);
     for (const line of QUOTE_OWNERSHIP) {
       expect(screen.getByText(line)).toBeInTheDocument();
     }
-    const intro = screen.getByRole('link', { name: 'Discuss Pilot on a 30-minute intro' });
-    expect(intro).toHaveAttribute('href', INTRO_CALL_URL);
-    expect(intro).toHaveAttribute('href', expect.stringContaining('calendar.google.com'));
-    expect(screen.queryByRole('link', { name: 'Book a Consultation' })).not.toBeInTheDocument();
+    const consultation = screen.getByRole('link', { name: 'Book a Consultation' });
+    expect(consultation).toHaveAttribute('href', CONSULTATION_BOOK_PATH);
+    expect(screen.queryByRole('link', { name: /30-minute intro/ })).not.toBeInTheDocument();
   });
 
   it('stops quoting when they pick more than one site', () => {
@@ -47,11 +47,11 @@ describe('QuoteCalculator', () => {
     fireEvent.click(screen.getByRole('radio', { name: /More than one/ }));
     expect(screen.getByText(INTRO_HEADING)).toBeInTheDocument();
     expect(screen.queryByText(LAUNCH.price)).not.toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Book a 30-minute intro' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'Book a Consultation' })).toHaveAttribute(
       'href',
-      INTRO_CALL_URL,
+      CONSULTATION_BOOK_PATH,
     );
-    expect(screen.queryByRole('link', { name: 'Book a Consultation' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /30-minute intro/ })).not.toBeInTheDocument();
   });
 
   it('sends self-host visitors to the product site instead of quoting product SKUs', () => {
@@ -68,10 +68,7 @@ describe('QuoteCalculator', () => {
     expect(container.textContent ?? '').not.toMatch(/\$99/);
     expect(container.textContent ?? '').not.toMatch(/\$299/);
     expect(container.textContent ?? '').not.toMatch(/Enterprise/);
-    expect(screen.getByRole('link', { name: 'Book a 30-minute intro' })).toHaveAttribute(
-      'href',
-      INTRO_CALL_URL,
-    );
+    expect(screen.queryByRole('link', { name: /30-minute intro/ })).not.toBeInTheDocument();
     expect(screen.queryByRole('link', { name: 'Book a Consultation' })).not.toBeInTheDocument();
   });
 

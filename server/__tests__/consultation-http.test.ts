@@ -500,7 +500,7 @@ describe('consultation http', () => {
     expect(emails[0]?.text).toContain('1 hour at $300 per hour.');
     expect(emails[0]?.text).toContain('Company: Example Co');
     expect(emails[0]?.text).not.toContain('sheet writer');
-    expect(emails[0]?.text).toContain('Google Meet:');
+    expect(emails[0]?.text).toContain('Video call:');
     expect(emails[0]?.text).not.toContain('The Meet link');
     expect(emails[0]?.subject).toContain('RevealUI Studio');
     expect(emails[0]?.text).toContain(paid?.meet_link);

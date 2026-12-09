@@ -3,6 +3,7 @@ import { Router, RouterProvider } from '@revealui/router';
 import { cleanup, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { RootLayout } from '@/layouts/RootLayout';
+import { CONSULTATION_BOOK_PATH } from '@/lib/site';
 
 afterEach(cleanup);
 
@@ -26,9 +27,13 @@ function renderAt(path: string) {
 }
 
 describe('consultation book chrome', () => {
-  it('keeps the marketing intro CTA on the rest of the site', () => {
+  it('keeps the marketing Consultation CTA on the rest of the site', () => {
     renderAt('/');
-    expect(screen.getByRole('link', { name: 'Book a 30-minute intro' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Book a Consultation' })).toHaveAttribute(
+      'href',
+      CONSULTATION_BOOK_PATH,
+    );
+    expect(screen.queryByRole('link', { name: 'Book a 30-minute intro' })).not.toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Process' })).toBeInTheDocument();
     expect(screen.queryByText('Consultation')).not.toBeInTheDocument();
   });

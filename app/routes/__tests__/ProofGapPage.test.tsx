@@ -15,7 +15,7 @@ import {
 } from '@/content/proof-gap';
 import { submitContact } from '@/lib/api';
 import { findBannedToolNames } from '@/lib/buyer-facing-names';
-import { INTRO_CALL_URL } from '@/lib/site';
+import { CONSULTATION_BOOK_PATH } from '@/lib/site';
 import { ProofGapPage } from '@/routes/ProofGapPage';
 
 vi.mock('@/lib/api', () => ({
@@ -84,11 +84,11 @@ describe('ProofGapPage', () => {
     expect(await screen.findByText(PROOF_GAP_THANKS_TITLE)).toBeInTheDocument();
     const pdf = screen.getByRole('link', { name: 'Download the PDF' });
     expect(pdf).toHaveAttribute('href', PROOF_GAP_PDF_HREF);
-    expect(screen.getByRole('link', { name: 'Book a 30-minute intro' })).toHaveAttribute(
+    expect(screen.queryByRole('link', { name: 'Book a 30-minute intro' })).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Book a Consultation' })).toHaveAttribute(
       'href',
-      INTRO_CALL_URL,
+      CONSULTATION_BOOK_PATH,
     );
-    expect(screen.getByText(/Open the Google Meet link/i)).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: PROOF_GAP_OFFER_NAME })).toBeInTheDocument();
     expect(screen.getByText('1) Accounts and ownership')).toBeInTheDocument();
     expect(screen.getByText('3) Action records')).toBeInTheDocument();

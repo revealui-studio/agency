@@ -6,7 +6,7 @@ import { HERO_HEADLINE, HERO_PROOF, HERO_RESULT, HERO_SHOP_LINE } from '@/compon
 import { STUDIO_FOR_TITLE } from '@/components/agency/WhoStudioIsFor';
 import { findBannedToolNames } from '@/lib/buyer-facing-names';
 import { FLEET_NAME } from '@/lib/fleet';
-import { CONTACT_EMAIL, INTRO_CALL_URL, PRODUCT_SITE_URL } from '@/lib/site';
+import { CONSULTATION_BOOK_PATH, CONTACT_EMAIL, PRODUCT_SITE_URL } from '@/lib/site';
 import { HomePage } from '@/routes/HomePage';
 
 function renderHome() {
@@ -21,7 +21,7 @@ function renderHome() {
 }
 
 describe('HomePage', () => {
-  it('keeps one startups headline, the calculator, and the intro', () => {
+  it('keeps one startups headline, the calculator, and the Consultation CTA', () => {
     renderHome();
     expect(
       screen.getByRole('heading', {
@@ -37,10 +37,13 @@ describe('HomePage', () => {
     expect(document.getElementById('trust')).not.toBeNull();
     expect(document.getElementById('calculator')).not.toBeNull();
     expect(screen.getByRole('radio', { name: 'Studio implements with me' })).toBeChecked();
-    const intros = screen.getAllByRole('link', { name: 'Book a 30-minute intro' });
-    expect(intros.length).toBeGreaterThanOrEqual(1);
-    for (const intro of intros) {
-      expect(intro).toHaveAttribute('href', INTRO_CALL_URL);
+    expect(screen.queryByRole('link', { name: 'Book a 30-minute intro' })).not.toBeInTheDocument();
+    const consultations = screen.getAllByRole('link', { name: 'Book a Consultation' });
+    expect(consultations.length).toBeGreaterThanOrEqual(1);
+    for (const consultation of consultations) {
+      expect(consultation.getAttribute('href') ?? '').toMatch(
+        new RegExp(`^${CONSULTATION_BOOK_PATH}`),
+      );
     }
     expect(screen.getAllByRole('link', { name: CONTACT_EMAIL }).length).toBeGreaterThan(0);
   });
@@ -105,8 +108,8 @@ describe('HomePage', () => {
     expect(text).toMatch(/RevealFleet/);
     expect(text).not.toMatch(/RevForge|RevKit|RevDev|Agency Perpetual/);
     expect(text).toContain('More than one site');
-    expect(text).toContain('Google Calendar plus Google Meet');
-    expect(text).toContain('Google Calendar / Google Meet');
+    expect(text).not.toMatch(/intro/i);
+    expect(text).not.toMatch(/Google Calendar/);
     expect(text).toContain('Product licenses are separate');
     expect(text).not.toMatch(/proof of work/i);
     expect(text).not.toContain('\u2014');
