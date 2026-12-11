@@ -115,6 +115,11 @@
       "permanent": true
     },
     {
+      "source": "/book",
+      "destination": "/consultation/book",
+      "permanent": false
+    },
+    {
       "source": "/pricing",
       "destination": "/#calculator",
       "permanent": true
