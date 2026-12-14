@@ -78,7 +78,7 @@ export const QUOTE_CALCULATOR_LEAD =
   `Choose who will implement the system, the outcome you need, and the number of sites. The result shows the relevant engagement and listed price. ${ADAPTER.name} ${ADAPTER.price}. ${CARE.name} ${CARE.price}. ${SETUP_ON_ONE_DOMAIN} Product licenses are separate.` as const;
 
 export const CONSULTATION_QUOTE_DETAIL =
-  'A paid session of 1 to 8 hours, on a video call, to scope your work. Pay $300 when you book the hour.' as const;
+  'A paid session of 1 to 8 hours, on a video call, to scope your work. Pay $300 per hour when you book the slot.' as const;
 
 export const PROOF_QUOTE_DETAIL =
   'RevealUI set up on one domain, with 1 Adapter. 100% of the Pilot price credits to Launch within 45 days. Add Owner Edition at Pilot checkout.' as const;
@@ -175,7 +175,7 @@ export function consultationQuoteDetail(hours: number): string {
   if (count === 1) return CONSULTATION_QUOTE_DETAIL;
   const price = formatUsdFromCents(consultationDueCents(count));
   return CONSULTATION_QUOTE_DETAIL.replace(
-    'Pay $300 when you book the hour',
+    'Pay $300 per hour when you book the slot',
     `Pay ${price} when you book the hours`,
   );
 }
