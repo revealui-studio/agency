@@ -1,8 +1,13 @@
 name: Claim gates
 
 # Marketing-site claim honesty against the agency tree.
-# Builds @revealui/claim-gates from RevealUIStudio/revealui@test (same engines
-# as monorepo validate:claims; no full-copy scanner in this repo).
+# Builds @revealui/claim-gates from RevealUIStudio/revealui pinned to
+# 36cca469362a9264cf83ba8eb41a81dff7b24ec2 (revealui test head 2026-12-13),
+# so this check no longer follows whatever revealui test resolves at run time.
+# Re-pin cadence: bump the pin on purpose whenever packages/claim-gates or
+# packages/contracts/src/marketing-voice changes on revealui test, and check
+# the pin is current before a test-to-main promotion.
+# (same engines as monorepo validate:claims; no full-copy scanner in this repo).
 #
 # Requires claim-gates multi-root profiles on revealui test
 # (revealui PR that lands marketing-site profile, or later).
@@ -40,7 +45,7 @@ jobs:
         uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
         with:
           repository: RevealUIStudio/revealui
-          ref: test
+          ref: 36cca469362a9264cf83ba8eb41a81dff7b24ec2 # revealui test 2026-12-13
           path: revealui
           persist-credentials: false
 
