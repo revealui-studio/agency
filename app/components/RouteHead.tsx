@@ -16,6 +16,9 @@ import { clientSlugFromHost } from '@/lib/share-host';
  * tags. This effect covers in-app navigations, including a missing blog slug.
  */
 
+/** Analytics hook. The home H1 label, present in the first HTML and on client navigation. */
+const H1_VARIANT_META = 'revealui:h1-variant';
+
 function upsertMeta(attr: 'name' | 'property', key: string, content: string | null): void {
   const existing = document.querySelector(`meta[${attr}="${key}"]`);
   if (!content) {
@@ -67,11 +70,12 @@ function applyHead(head: StudioHead): void {
   upsertMeta('name', 'description', head.description);
   upsertMeta('name', 'robots', head.robots);
   upsertMeta('property', 'og:type', head.ogType);
-  upsertMeta('property', 'og:title', head.title);
-  upsertMeta('property', 'og:description', head.description);
+  upsertMeta('property', 'og:title', head.ogTitle);
+  upsertMeta('property', 'og:description', head.ogDescription);
   upsertMeta('property', 'og:image:alt', head.title);
   upsertMeta('name', 'twitter:title', head.title);
-  upsertMeta('name', 'twitter:description', head.description);
+  upsertMeta('name', 'twitter:description', head.ogDescription);
+  upsertMeta('name', H1_VARIANT_META, head.h1Variant);
   upsertCanonical(head.canonicalHref);
   upsertMeta('property', 'og:url', head.canonicalHref);
   upsertMeta('name', 'twitter:url', head.canonicalHref);

@@ -56,7 +56,7 @@ describe('consultationCheckoutLines', () => {
     expect(domain.priceData.unitAmount).toBe(29_700);
     expect(domain.priceData.productData).toEqual({
       name: 'Domain add-on',
-      description: 'Custom domain setup, $297. Included at Pilot and Launch.',
+      description: 'Each extra domain is $297. Pilot and Launch each include setup on one domain.',
     });
     expect(domainAddOnCheckoutDescription()).toBe(domain.priceData.productData.description);
 
@@ -87,7 +87,7 @@ describe('consultationCheckoutLines', () => {
     expect(params.get('line_items[1][price_data][unit_amount]')).toBe('29700');
     expect(params.get('line_items[1][price_data][product_data][name]')).toBe('Domain add-on');
     expect(params.get('line_items[1][price_data][product_data][description]')).toBe(
-      'Custom domain setup, $297. Included at Pilot and Launch.',
+      'Each extra domain is $297. Pilot and Launch each include setup on one domain.',
     );
     expect(params.toString()).not.toMatch(RETIRED_CHECKOUT_COPY);
     const plainParams = new URLSearchParams(
@@ -250,7 +250,7 @@ describe('encodeCheckoutForm', () => {
     expect(params.get('line_items[1][price]')).toBeNull();
     expect(params.get('line_items[1][price_data][product_data][name]')).toBe('Domain add-on');
     expect(params.get('line_items[1][price_data][product_data][description]')).toBe(
-      'Custom domain setup, $297. Included at Pilot and Launch.',
+      'Each extra domain is $297. Pilot and Launch each include setup on one domain.',
     );
     expect(params.get('line_items[1][quantity]')).toBe('1');
     expect(params.get('metadata[booking_id]')).toBe('book_stage');

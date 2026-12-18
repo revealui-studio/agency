@@ -4,7 +4,7 @@
  * not query DNS, call Vercel, or edit registrar records.
  */
 
-import { clientSlugFromHost, STUDIO_APEX_HOST } from './share-host';
+import { clientSlugFromHost, STUDIO_APEX_HOST } from './share-host.ts';
 
 export const CUSTOM_DOMAIN_CNAME_TARGET = 'cname.vercel-dns.com' as const;
 
@@ -155,6 +155,6 @@ export function shareChrome(slug: string, level: ChromeLevel = 'studio'): ShareC
     level: 'studio',
     showStudioMark: true,
     showStudioName: true,
-    subtitle: `${label} · Stage A · ${slug}.revealuistudio.com`,
+    subtitle: `${label} · Share URL · ${slug}.revealuistudio.com`,
   };
 }

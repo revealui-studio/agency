@@ -3,19 +3,18 @@
  * matches the path slug. They are not files under `public/`.
  */
 
-import { STAGE_B_ADDON, STAGE_B_DETAIL } from '../app/lib/consultation-buyer';
+import { STAGE_B_ADDON, STAGE_B_DETAIL } from '../app/lib/consultation-buyer.ts';
 import {
   DOMAIN_ADD_ON_LABEL,
   DOMAIN_PACK_PAGES,
   type DomainPackPageId,
   domainPackLines,
-} from '../app/lib/domain-pack';
-import { STAGE_B_PRICE } from '../app/lib/engagements';
+} from '../app/lib/domain-pack.ts';
 
 function exampleNote(route: string, lines: readonly string[]): string {
   return [
     'EXAMPLE',
-    'RevealUI Studio · Demo · Stage A',
+    'RevealUI Studio · Demo · Share URL',
     'Circuit-R chrome. Client slug: demo.',
     'Host: demo.revealuistudio.com',
     `Route: ${route}`,
@@ -35,9 +34,9 @@ const domainPackFiles = Object.fromEntries(
 export const SHARE_SEED: Readonly<Record<string, Readonly<Record<string, string>>>> = {
   demo: {
     'home.txt': exampleNote('/', [
-      'Stage A shell for demo.revealuistudio.com.',
+      'Share page for demo.revealuistudio.com.',
       `${STAGE_B_ADDON} ${STAGE_B_DETAIL}`,
-      `The ${DOMAIN_ADD_ON_LABEL} is ${STAGE_B_PRICE} on its own after Consultation, or included with Pilot and Launch.`,
+      'Pilot and Launch each include setup on one domain. Each extra domain is $297.',
       'The studio attaches the DNS.',
     ]),
     ...domainPackFiles,

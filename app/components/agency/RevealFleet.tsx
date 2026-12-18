@@ -19,9 +19,9 @@ export function RevealFleet() {
           self-hosted runtime. You can inspect the source before choosing a license.
         </p>
         <p className="mt-4 text-base text-muted-foreground">
-          Studio helps you apply that foundation to an agreed workflow on your accounts. Start with
-          a focused {CONSULTATION.name}, test one action with a {PILOT.name}, or implement a
-          business flow with {LAUNCH.name}. Product licenses are separate.
+          Studio helps you apply that foundation to an agreed workflow on your accounts. Three ways
+          to work with the Studio: {CONSULTATION.name}, {PILOT.name}, or {LAUNCH.name}. Product
+          licenses are separate.
         </p>
         <div className="mt-10">
           <LinkButton href={PRODUCT_SITE_URL} external>

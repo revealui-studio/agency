@@ -27,6 +27,7 @@ import {
   PUBLIC_OFFERS,
   STAGE_B_PRICE,
 } from '@/lib/engagements';
+import { HOME_H1_VARIANT, HOME_OG_DESCRIPTION, HOME_OG_TITLE } from '@/lib/home-document';
 import {
   OG_CARD_BOOKING_LINE,
   OG_CARD_HEADLINE,
@@ -34,7 +35,6 @@ import {
   OG_CARD_SKU_LINE,
   OG_CARD_URL,
 } from '@/lib/og-card';
-import { INTRO_CALL_URL } from '@/lib/site';
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 const bannedBookingHost = new RegExp(`${'cal'}\\.com`, 'i');
@@ -223,9 +223,12 @@ describe('public copy gates', () => {
   it('never exposes the retired offer name on public surfaces', () => {
     expect(PUBLIC_OFFERS.map((offer) => offer.name)).toEqual(['Consultation', 'Pilot', 'Launch']);
   });
-  it('uses only the Google Calendar intro URL', () => {
-    expect(INTRO_CALL_URL).toContain('calendar.google.com');
-    expect(INTRO_CALL_URL).not.toMatch(bannedBookingHost);
+  it('keeps the 30-minute intro calendar URL out of the public app tree', () => {
+    const files = [...walk(path.join(repoRoot, 'app')), path.join(repoRoot, 'index.html')];
+    const hits = files
+      .filter((file) => /calendar\.google\.com|INTRO_CALL_URL/.test(readFileSync(file, 'utf8')))
+      .map((file) => path.relative(repoRoot, file));
+    expect(hits).toEqual([]);
   });
 
   it('has no third-party booking-host strings in the public tree', () => {
@@ -488,7 +491,9 @@ describe('public copy gates', () => {
     const bannedRaster =
       /written plan|local studio|one-person software studio|\bSpec\b|cal\.com|RevDev|RevForge|RevKit|Fleet Stamp/i;
 
-    expect(OG_CARD_HEADLINE).toBe('Build a business workflow your team can operate.');
+    expect(OG_CARD_HEADLINE).toBe(
+      'AI agents that answer, book and follow up for your business, set up on your own domain.',
+    );
     expect(OG_CARD_HEADLINE).toBe(HERO_HEADLINE);
     expect(OG_CARD_HEADLINE).not.toBe(HERO_SHOP_LINE);
     expect(OG_CARD_SKU_LINE).toBe(
@@ -496,7 +501,7 @@ describe('public copy gates', () => {
     );
     expect(OG_CARD_SKU_LINE).toBe(OG_CARD_SKU_FROM_OFFERS);
     expect(OG_CARD_SKU_LINE).not.toContain('Proof Sprint');
-    expect(OG_CARD_BOOKING_LINE).toBe('Book a free 30-minute intro.');
+    expect(OG_CARD_BOOKING_LINE).toBe('Book a Consultation.');
     expect(OG_CARD_URL).toBe('revealuistudio.com');
     expect(hero).toContain(HERO_HEADLINE);
     expect(fixture).toContain(OG_CARD_HEADLINE);
@@ -568,7 +573,7 @@ describe('public copy gates', () => {
     const fleet = readFileSync(
       path.join(repoRoot, 'app/components/agency/RevealFleet.tsx'),
       'utf8',
-    );
+    ).replace(/\s+/g, ' ');
     const facts = readFileSync(path.join(repoRoot, 'app/lib/fleet.ts'), 'utf8');
     expect(fleet).toContain('RevealFleet');
     expect(fleet).toContain('self-hosted runtime');
@@ -619,17 +624,36 @@ describe('public copy gates', () => {
     expect(jsonLd).toContain(HOME_DOCUMENT_TITLE);
     expect(jsonLd).toContain(HOME_META_DESCRIPTION);
     expect(jsonLd).toContain(HOME_META_DESCRIPTION);
+    expect(jsonLd).toContain(
+      'RevealUI Studio, AI agents for startups, AI agent infrastructure, open source AI agents, AI agent consulting, Consultation, Pilot, Launch',
+    );
+    expect(jsonLd).not.toContain('agentic business runtime');
+    expect(jsonLd).toContain(
+      'AI agents for startups, running on your own domain. For technical founders and small agencies who already run agents. We set up AI agent infrastructure on a domain you own and operate. The 1.x line converts to the MIT license on April 8, 2028. Pro under FSL. Consultation, Pilot, or Launch. Remote first.',
+    );
+    expect(jsonLd).not.toContain('I help technical founders');
+    expect(jsonLd).not.toContain('The intro is free');
     expect(jsonLd).not.toContain('The agentic runtime startups operate on their own domain');
     expect(jsonLd).not.toContain('"name": "Knowledge Graph"');
     expect(jsonLd).not.toContain('"name": "Architecture Review"');
-    expect(HERO_HEADLINE).toBe('Build a business workflow your team can operate.');
-    expect(hero).toContain('Build a business workflow your team can operate.');
+    expect(HERO_HEADLINE).toBe(
+      'AI agents that answer, book and follow up for your business, set up on your own domain.',
+    );
+    expect(hero).toContain(
+      'AI agents that answer, book and follow up for your business, set up on your own domain.',
+    );
     expect(hero).not.toMatch(/HERO_HEADLINE = 'The agentic runtime startups/);
-    expect(hero).toContain('RevealUI workflows on their own accounts');
+    expect(hero).toContain('RevealUI Studio scopes one job with you');
+    expect(hero).toContain("HERO_PRIMARY_CTA = 'Book a Consultation'");
+    expect(hero).toContain("HERO_SECONDARY_CTA = 'See how a Pilot works'");
+    expect(hero).not.toMatch(/Book a free/i);
     expect(hero).toContain('RECEIPT_HERO_CAPTION');
     expect(hero).not.toContain('Powerful + safe');
     expect(hero).toContain(
-      'I help technical founders and small agencies review, test, and launch RevealUI workflows on their own accounts.',
+      'Set up for you. You own and run it, with Care if you want it maintained.',
+    );
+    expect(hero).toContain(
+      'RevealUI Studio scopes one job with you, builds the agent inside the tools you already use, and hands it over with a runbook. Agent tool calls and tasks leave receipts you can check.',
     );
     expect(hero).toContain(
       'Work directly with Joshua Vaughn, the founder and builder of RevealUI.',
@@ -641,7 +665,8 @@ describe('public copy gates', () => {
     expect(hero).not.toMatch(/Fortune 500|SOC ?2 certified|SOC2 ready|Maryville/i);
     expect(findBannedToolNames(hero)).toEqual([]);
     expect(hero).not.toMatch(/Meet the Fleet/i);
-    expect(about).toContain('the agentic business runtime');
+    expect(about).toContain('a self-hosted AI agent runtime');
+    expect(about).not.toContain('agentic business runtime');
     expect(about).toMatch(/paid studio work:/);
     expect(about).toContain('{CONSULTATION.name}');
     expect(about).toContain('PILOT.name');
@@ -668,29 +693,26 @@ describe('public copy gates', () => {
     expect(consultationOffer).toContain('"@type": "UnitPriceSpecification"');
     expect(consultationOffer).toContain('"unitCode": "HUR"');
     expect(consultationOffer).toContain('"unitText": "hour"');
-    expect(consultationOffer).toContain(CONSULTATION_DELIVERABLE);
+    expect(consultationOffer).toContain(
+      'A paid session of 1 to 8 hours, on a video call, to scope your work.',
+    );
     expect(consultationOffer).toContain('$300 per hour');
     const pilotOffer = jsonLd.slice(
       jsonLd.indexOf('"name": "Pilot"'),
       jsonLd.indexOf('"name": "Launch"'),
     );
-    expect(pilotOffer).toContain('One receipted action you operate.');
-    expect(pilotOffer).toContain('The Domain add-on is included.');
+    expect(pilotOffer).toContain('RevealUI set up on one domain, with 1 Adapter.');
     expect(pilotOffer).toContain(PILOT_CREDIT_LINE);
     const launchOffer = jsonLd.slice(
       jsonLd.indexOf('"name": "Launch"'),
       jsonLd.indexOf('"name": "Adapter"'),
     );
-    expect(launchOffer).toContain('The Domain add-on is included.');
-    expect(launchOffer).toContain('30 days of async stabilization');
+    expect(launchOffer).toContain('Up to 3 Adapters, set up on one domain.');
+    expect(launchOffer).toContain('You own the result.');
     expect(quote).toContain("DEFAULT_OUTCOME: Outcome = 'plan'");
     expect(quote).toContain("label: 'Consultation: $300/hr'");
-    expect(quote).toContain(
-      "label: 'Pilot: one site, one receipted action you operate (includes 1 Adapter)'",
-    );
-    expect(quote).toContain(
-      "label: 'Launch: money path live on your accounts (includes up to 3 Adapters)'",
-    );
+    expect(quote).toContain("label: 'Pilot: RevealUI set up on one domain, with 1 Adapter'");
+    expect(quote).toContain("label: 'Launch: up to 3 Adapters, set up on one domain'");
     expect(quote).toContain('Product licenses are separate');
     expect(quote).not.toContain('outcome validation or proof of work. Licenses');
     expect(quote).not.toMatch(/free website/i);
@@ -785,12 +807,18 @@ describe('public copy gates', () => {
     expect(heads).toContain('HOME_META_DESCRIPTION');
     expect(app).toContain("routeMeta('/')");
     expect(HOME_DOCUMENT_TITLE).toBe(
-      'RevealUI Studio | Build a business workflow your team can operate',
+      'AI Agents for Your Business | AI Consultant | RevealUI Studio',
     );
-    expect(HOME_META_DESCRIPTION).toContain('RevealUI business flow');
-    expect(HOME_META_DESCRIPTION).toContain('Joshua Vaughn');
-    expect(HOME_META_DESCRIPTION).toContain('review, test, or launch');
-    expect(HOME_META_DESCRIPTION).toContain('free 30-minute intro');
+    expect(HOME_META_DESCRIPTION).toBe(
+      'An AI consultant who sets up agents that answer, book and follow up, on a self-hosted AI agent runtime on your domain. Receipts you can check.',
+    );
+    expect(HOME_META_DESCRIPTION).not.toMatch(/free|\$\d/i);
+    expect(HOME_OG_TITLE).toBe('AI agents that answer, book and follow up for your business');
+    expect(HOME_OG_DESCRIPTION).toBe(
+      'RevealUI Studio sets up one agent on one job on a self-hosted AI agent runtime on your domain. You own it. Agent tool calls and tasks leave receipts you can check.',
+    );
+    expect(HOME_OG_DESCRIPTION).not.toMatch(/free|\$\d/i);
+    expect(HOME_H1_VARIANT).toBe('h1-studio-outcome-20261207');
     expect(HOME_META_DESCRIPTION).not.toContain('Powerful + safe');
     expect(HOME_META_DESCRIPTION).not.toContain(HERO_SHOP_LINE);
     expect(HOME_DOCUMENT_TITLE).not.toContain('Tired of');
@@ -822,7 +850,7 @@ describe('public copy gates', () => {
     expect(hero).not.toMatch(/SOC ?2|certified|ISO 27001/i);
     expect(hero).not.toMatch(/Fortune 500/);
 
-    expect(offers).toContain("tagline: 'One site. One receipted action you operate.'");
+    expect(offers).toContain("tagline: 'RevealUI set up on one domain, with 1 Adapter.'");
   });
 
   it('lists the process page in the public sitemap', () => {
@@ -880,15 +908,11 @@ describe('public copy gates', () => {
     expect(offers).toContain("name: 'Pilot'");
     expect(offers).toContain("name: 'Launch'");
     expect(offers).not.toMatch(/name: 'Knowledge Graph'/);
-    expect(offers).toContain('30 days of async stabilization');
+    expect(offers).toContain('Up to 3 Adapters, set up on one domain');
     expect(PUBLIC_OFFERS).toHaveLength(3);
     expect(quote).toContain("label: 'Consultation: $300/hr'");
-    expect(quote).toContain(
-      "label: 'Pilot: one site, one receipted action you operate (includes 1 Adapter)'",
-    );
-    expect(quote).toContain(
-      "label: 'Launch: money path live on your accounts (includes up to 3 Adapters)'",
-    );
+    expect(quote).toContain("label: 'Pilot: RevealUI set up on one domain, with 1 Adapter'");
+    expect(quote).toContain("label: 'Launch: up to 3 Adapters, set up on one domain'");
     expect(quote).not.toMatch(/Knowledge Graph/);
     expect(quote).not.toMatch(/RevMind/);
     expect(jsonLd).not.toContain('"name": "Knowledge Graph"');
@@ -975,6 +999,8 @@ describe('public copy gates', () => {
     expect(pdfText).toContain('Pilot $3,997');
     expect(pdfText).toContain('Launch $14,500');
     expect(pdfText).not.toMatch(/Proof Sprint|\$0 gifts|Asset unlocked for Joshua/i);
+    expect(pdfText).not.toMatch(/free 30-minute/i);
+    expect(pdfText).not.toMatch(/30-minute intro/i);
     expect(pdfText).not.toMatch(/HOLD public|Joshua OK|Media Manager|agency#204|publish OK/i);
     expect(pdfText).not.toContain('\\227');
     expect(pdfText).not.toContain('\u2014');

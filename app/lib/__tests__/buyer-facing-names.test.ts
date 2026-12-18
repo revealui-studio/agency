@@ -104,13 +104,13 @@ describe('buyer-facing tool names', () => {
     const process = read('app/routes/ProcessPage.tsx');
     expect(process).toContain('hosting provider project');
     expect(process).toContain('AI model provider key');
-    expect(process).toContain('Google Calendar');
-    expect(process).toContain('Google Meet');
+    const offers = read('app/lib/engagements.ts');
+    expect(offers).toContain('on a video call');
+    expect(offers).not.toContain('Google Meet');
 
     const gap = read('app/content/proof-gap.ts');
     expect(gap).toContain('payments processor / DNS / source host / database');
     expect(gap).toContain('email provider / team chat');
-    expect(gap).toContain('Google Meet');
   });
 
   it('keeps the public ladder and adapter categories', () => {
@@ -189,8 +189,12 @@ describe('buyer-facing tool names', () => {
       ...guestInvoice.lines.map((line) => line.label),
       ...ownerInvoice.lines.map((line) => line.label),
     );
-    expect(guestInvoice.lines.map((line) => line.label)).toEqual(['Domain add-on: $297']);
-    expect(DOMAIN_ADD_ON_LINE_ITEM).toBe('Domain add-on: $297');
+    expect(guestInvoice.lines.map((line) => line.label)).toEqual([
+      'Each extra domain is $297 (Pilot, Launch and Owner Edition).',
+    ]);
+    expect(DOMAIN_ADD_ON_LINE_ITEM).toBe(
+      'Each extra domain is $297 (Pilot, Launch and Owner Edition).',
+    );
     expect(STAGE_B_CHECKBOX).toBe(DOMAIN_ADD_ON_LINE_ITEM);
 
     const paid = {
@@ -267,7 +271,9 @@ describe('buyer-facing tool names', () => {
     });
     expect(hits).toEqual([]);
 
-    expect(servicesText).toContain('Four paid offers');
+    expect(servicesText).toContain(
+      'A paid session of 1 to 8 hours, on a video call, to scope your work.',
+    );
     expect(servicesText).toContain(CARE.name);
     expect(servicesText).toContain(CARE.price);
     expect(contactText).toContain(CARE_PUBLIC_LABEL);

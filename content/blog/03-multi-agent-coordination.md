@@ -90,7 +90,7 @@ Every agent gets a stable identity across restarts.
 
 ## File Ownership
 
-The conflict-prevention mechanism is file claiming. When an agent starts editing a set of files, it stamps its row in the workboard:
+The conflict-prevention mechanism is file claiming. When an agent starts editing a set of files, it writes its row in the workboard:
 
 ```
 | editor-a | ... | apps/server/src/routes/marketplace.ts, packages/db/src/schema/ | ... |
@@ -106,11 +106,11 @@ This is the right level of enforcement. Hard locks create deadlocks. Advisory ow
 
 ## The PostToolUse Hook
 
-File ownership stamps update automatically via a PostToolUse hook that fires after every file write:
+File ownership records update automatically via a PostToolUse hook that fires after every file write:
 
 ```javascript
 // code editor hooks directory / post-tool-use.js
-// Fires after Write/Edit tool calls. Stamps the workboard with edited files
+// Fires after Write/Edit tool calls. Updates the workboard with edited files
 
 const TOOL_EVENTS_THAT_WRITE = new Set(['Write', 'Edit', 'NotebookEdit'])
 

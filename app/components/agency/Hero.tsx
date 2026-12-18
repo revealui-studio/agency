@@ -8,20 +8,29 @@ import {
 import { DOMAIN_ADD_ON_LABEL } from '@/lib/domain-pack';
 import { ADAPTER, CARE, CONSULTATION, LAUNCH, PILOT, STAGE_B_PRICE } from '@/lib/engagements';
 import { HOME_DOCUMENT_TITLE, HOME_META_DESCRIPTION } from '@/lib/home-document';
-import { CONTACT_EMAIL, INTRO_CALL_URL } from '@/lib/site';
+import { CONSULTATION_BOOK_PATH, CONTACT_EMAIL } from '@/lib/site';
 
 export { HOME_DOCUMENT_TITLE, HOME_META_DESCRIPTION };
 
-/** Visible H1. Known-for lock: agentic business runtime they operate on their domain. */
-export const HERO_HEADLINE = 'Build a business workflow your team can operate.' as const;
+/** Visible H1. Locked wording, 2026-12-07. */
+export const HERO_HEADLINE =
+  'AI agents that answer, book and follow up for your business, set up on your own domain.' as const;
 
-/** Meta-only known-for proof line. Visible hero breath is pain → result → menu → PROOF. */
+/** Visible benefit line under the H1. Care is named as optional, not included. */
+export const HERO_BENEFIT_LINE =
+  'Set up for you. You own and run it, with Care if you want it maintained.' as const;
+
+/** Visible subline, first paragraph under the H1. Locked wording, 2026-12-07. */
 export const HERO_SUBLINE =
-  'I help technical founders and small agencies review, test, and launch RevealUI workflows on their own accounts.' as const;
+  'RevealUI Studio scopes one job with you, builds the agent inside the tools you already use, and hands it over with a runbook. Agent tool calls and tasks leave receipts you can check.' as const;
 
-/** Pain. Promoted above prices. Not the H1. */
-export const HERO_SHOP_LINE =
-  'I help technical founders and small agencies review, test, and launch RevealUI workflows on their own accounts.' as const;
+/** Short CTA labels. Locked wording, 2026-12-07. */
+export const HERO_PRIMARY_CTA = 'Book a Consultation' as const;
+export const HERO_SECONDARY_CTA = 'See how a Pilot works' as const;
+export const HERO_SECONDARY_CTA_HREF = '/process' as const;
+
+/** Same text as HERO_SUBLINE. Rendered after the benefit line. */
+export const HERO_SHOP_LINE = HERO_SUBLINE;
 
 export const HERO_RESULT =
   'Work directly with Joshua Vaughn, the founder and builder of RevealUI. We agree on scope, deliverables, and maintenance responsibilities before work starts.' as const;
@@ -43,19 +52,18 @@ export function Hero() {
             {HERO_HEADLINE}
           </h1>
           <p className="mt-6 text-lg leading-8 text-muted-foreground">{HERO_SHOP_LINE}</p>
+          <p className="mt-6 text-lg leading-8 text-muted-foreground">{HERO_BENEFIT_LINE}</p>
           <p className="mt-6 text-lg leading-8 text-muted-foreground">{HERO_RESULT}</p>
           <p className="mt-6 text-lg leading-8 text-muted-foreground">{HERO_PROOF}</p>
           <div className="mt-10 flex flex-wrap items-center gap-4">
-            <LinkButton href={INTRO_CALL_URL} external>
-              Book a free 30-minute intro
-            </LinkButton>
-            <LinkButton href="/#calculator" appearance="outline" variant="neutral">
-              Find your starting point
+            <LinkButton href={CONSULTATION_BOOK_PATH}>{HERO_PRIMARY_CTA}</LinkButton>
+            <LinkButton href={HERO_SECONDARY_CTA_HREF} appearance="outline" variant="neutral">
+              {HERO_SECONDARY_CTA}
             </LinkButton>
           </div>
           <p className="mt-4 text-sm text-muted-foreground">
-            The intro is free. Consultation is paid when you book. Pilot and Launch are invoiced
-            after we agree on scope.{' '}
+            Consultation is paid when you book. Pilot and Launch are invoiced after we agree on
+            scope.{' '}
             <a
               href={`mailto:${CONTACT_EMAIL}`}
               className="font-semibold text-foreground hover:underline"

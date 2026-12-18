@@ -1,11 +1,21 @@
 /**
- * Home document title and meta description.
- * The visible H1 lives on the hero. This title is the same known-for sentence
- * without the period. Pain is not the document title.
+ * Home document title, meta description, and social card copy.
+ * The visible H1 lives on the hero. Title, meta, and OG wording are the
+ * locked Dec 7, 2026 copy (SITE-CHANGES).
  */
 
 export const HOME_DOCUMENT_TITLE =
-  'RevealUI Studio | Build a business workflow your team can operate' as const;
+  'AI Agents for Your Business | AI Consultant | RevealUI Studio' as const;
 
 export const HOME_META_DESCRIPTION =
-  'Work with Joshua Vaughn to review, test, or launch a RevealUI business flow on your accounts. Book a free 30-minute intro with RevealUI Studio.' as const;
+  'An AI consultant who sets up agents that answer, book and follow up, on a self-hosted AI agent runtime on your domain. Receipts you can check.' as const;
+
+/** og:title for the home page. Differs from the document title on purpose. */
+export const HOME_OG_TITLE = 'AI agents that answer, book and follow up for your business' as const;
+
+/** og:description and twitter:description for the home page. */
+export const HOME_OG_DESCRIPTION =
+  'RevealUI Studio sets up one agent on one job on a self-hosted AI agent runtime on your domain. You own it. Agent tool calls and tasks leave receipts you can check.' as const;
+
+/** Stable analytics label for the H1 that is live on the home page. */
+export const HOME_H1_VARIANT = 'h1-studio-outcome-20261207' as const;

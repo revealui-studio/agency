@@ -2,33 +2,33 @@
  * Buyer-facing Consultation copy. The book page, the confirmation draft,
  * and the calendar invite share these sentences.
  *
- * Do not describe the Domain add-on as waived, free, or credited.
- * The book helper may say the Domain add-on is included with Pilot or Launch.
+ * Do not describe a fee as waived or free.
+ * Pilot and Launch each include setup on one domain. Each extra domain is $297.
  * The Stripe SKU stays stage-b. The buyer invite is the calendar event.
  */
 
-import { consultationDueCents, consultationHourCount } from './consultation-hours';
-import { formatConsultationRange } from './consultation-slots';
-import { DOMAIN_ADD_ON_LABEL } from './domain-pack';
+import { consultationDueCents, consultationHourCount } from './consultation-hours.ts';
+import { formatConsultationRange } from './consultation-slots.ts';
+import { DOMAIN_ADD_ON_LABEL } from './domain-pack.ts';
 import {
   CONSULTATION_DELIVERABLE,
   CONSULTATION_PRICE,
   DOMAIN_ADD_ON_LINE_ITEM,
+  SETUP_ON_ONE_DOMAIN,
   STAGE_B_CENTS,
   STAGE_B_PRICE,
-} from './engagements';
-import { CONTACT_EMAIL } from './site';
+} from './engagements.ts';
+import { CONTACT_EMAIL } from './site.ts';
 
 export const CONSULTATION_BOOK_INTRO =
-  'Weekday slots in Eastern Time, 9:00 AM to 5:00 PM. $300 per hour. The 30-minute intro stays a separate booking.';
+  'Weekday slots in Eastern Time, 9:00 AM to 5:00 PM. $300 per hour.';
 
-export const STAGE_B_ADDON = `${DOMAIN_ADD_ON_LABEL}: optional, ${STAGE_B_PRICE} after a Consultation alone.`;
+export const STAGE_B_ADDON = SETUP_ON_ONE_DOMAIN;
 
 export const STAGE_B_CHECKBOX = DOMAIN_ADD_ON_LINE_ITEM;
 
-/** Book-page checkbox helper. Included with Pilot or Launch. Not a waiver. */
-export const STAGE_B_HELPER =
-  'Attach your own domain to the share host. Optional at Consultation; included with Pilot or Launch.';
+/** Book-page helper. First domain setup is included in Pilot and Launch. */
+export const STAGE_B_HELPER = SETUP_ON_ONE_DOMAIN;
 
 /** Network book link. The pack is on the order. Do not say the fee was removed. */
 export const STAGE_B_ON_ORDER = `${DOMAIN_ADD_ON_LABEL} is on this order.`;
@@ -36,23 +36,25 @@ export const STAGE_B_ON_ORDER = `${DOMAIN_ADD_ON_LABEL} is on this order.`;
 export const STAGE_B_DETAIL =
   'Optional. Your share opens on a domain you already own, with the path note, proof-gap map, stack sketch, onboarding page, and a short walkthrough. We attach the DNS.';
 
-export const CONSULTATION_HOLD_NOTE = 'Continuing to payment holds the slot for 20 minutes.';
+export const CONSULTATION_HOLD_NOTE =
+  'Checkout is available for up to 40 minutes. Your slot stays reserved while payment is processing.';
 
 /** Second use of a network Consultation link after a Checkout Session exists. */
 export const NETWORK_LINK_USED = 'This network Consultation link has already been used.';
 
 export const CONSULTATION_AFTER_PAY =
-  'After payment, the Google Meet link is in the confirmation email and on the calendar invite.';
+  'After payment, the video call link is in the confirmation email and on the calendar invite.';
 
 export const CONSULTATION_SUCCESS =
-  'Payment received. The Google Meet link is in your confirmation email and on the calendar invite.';
+  'Payment received. The video call link is in your confirmation email and on the calendar invite.';
 
-export const CONSULTATION_MEET_FALLBACK = 'The Google Meet link is on the calendar invite.';
+export const CONSULTATION_MEET_FALLBACK = 'The video call link is on the calendar invite.';
 
 export const CONSULTATION_PREP_BODY =
   'Send the system you want to look at and the question you want answered. A link is usually enough.';
 
-export const CONSULTATION_CANCEL = 'No charge. The hold ends within 20 minutes.';
+export const CONSULTATION_CANCEL =
+  'Checkout canceled. An unpaid reservation is released after Checkout expires.';
 
 export const CONSULTATION_CHANGE_POLICY = [
   'At least 24 hours before the scheduled start: choose a full refund of Consultation time or a free reschedule.',
@@ -221,7 +223,7 @@ export function confirmationText(booking: {
     '',
     consultationWhenLine(booking.start, booking.end),
     consultationRateLine(booking.hours),
-    `Google Meet: ${meet}`,
+    `Video call: ${meet}`,
   ];
   if (booking.company) lines.push(`Company: ${booking.company}`);
   lines.push(

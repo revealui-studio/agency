@@ -2,7 +2,6 @@ import type { ReactNode } from 'react';
 import { ShareFrame } from '@/components/share/ShareFrame';
 import { STAGE_B_ADDON, STAGE_B_DETAIL } from '@/lib/consultation-buyer';
 import { DOMAIN_ADD_ON_LABEL, type DomainPackPageId, domainPackLines } from '@/lib/domain-pack';
-import { STAGE_B_PRICE } from '@/lib/engagements';
 import { isShareSeed } from '@/lib/share-host';
 
 function Frame({ slug, title, children }: { slug: string; title: string; children: ReactNode }) {
@@ -29,8 +28,8 @@ export function shareHome(slug: string) {
           {STAGE_B_ADDON} {STAGE_B_DETAIL}
         </p>
         <p>
-          The {DOMAIN_ADD_ON_LABEL} is {STAGE_B_PRICE} on its own after Consultation, or included
-          with Pilot and Launch. The studio attaches the DNS.
+          Pilot and Launch each include setup on one domain. Each extra domain is $297. The studio
+          attaches the DNS.
         </p>
       </Frame>
     );
@@ -125,7 +124,7 @@ export function shareRouteTable(slug: string) {
       component: shareHome(slug),
       meta: {
         title: `${slug} share | RevealUI Studio`,
-        description: `Stage A share shell for ${host}.`,
+        description: `Share page for ${host}.`,
         ...SHARE_META,
       },
     },

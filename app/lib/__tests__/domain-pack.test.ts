@@ -27,10 +27,13 @@ const BUYER_COPY = [
 
 describe('domain add-on offer', () => {
   it('names the add-on Domain add-on and keeps the public book copy free of a credit', () => {
-    expect(STAGE_B_ADDON).toBe('Domain add-on: optional, $297 after a Consultation alone.');
-    expect(STAGE_B_ADDON.match(/add-on/gi)).toHaveLength(1);
+    expect(STAGE_B_ADDON).toBe(
+      'Pilot and Launch each include setup on one domain. Each extra domain is $297.',
+    );
     expect(STAGE_B_CHECKBOX).toBe(DOMAIN_ADD_ON_LINE_ITEM);
-    expect(DOMAIN_ADD_ON_LINE_ITEM).toBe('Domain add-on: $297');
+    expect(DOMAIN_ADD_ON_LINE_ITEM).toBe(
+      'Each extra domain is $297 (Pilot, Launch and Owner Edition).',
+    );
     expect(STAGE_B_DETAIL).toContain('path note');
     expect(STAGE_B_DETAIL).toContain('proof-gap map');
     expect(STAGE_B_DETAIL).toContain('stack sketch');
