@@ -41,7 +41,7 @@
     "vitest": "^4.1.12"
   },
   "engines": {
-    "node": ">=24.13.0"
+    "node": ">=26.15.0"
   },
   "scripts": {
     "build": "vite build",
@@ -59,20 +59,5 @@
     "test:coverage": "vitest run --coverage --coverage.reporter=json-summary --coverage.reporter=html --coverage.reporter=text",
     "typecheck": "tsc --noEmit"
   },
-  "pnpm": {
-    "overrides": {
-      "@hono/node-server": ">=2.1.6",
-      "hono": "4.13.16",
-      "vitest": ">=4.1.12 <5",
-      "@vitest/mocker": ">=4.1.12 <5",
-      "@vitest/coverage-v8": ">=4.1.12 <5",
-      "postcss": "8.5.25",
-      "source-map-js": "1.2.2",
-      "nanoid@<3.3.18": "3.3.18",
-      "undici": "7.30.1",
-      "vite": "8.2.4",
-      "typescript": "7.0.2"
-    }
-  },
-  "packageManager": "pnpm@10.28.2"
+  "packageManager": "pnpm@12.29.0"
 }
