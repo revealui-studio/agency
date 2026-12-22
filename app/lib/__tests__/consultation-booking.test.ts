@@ -34,11 +34,11 @@ describe('consultation receipt', () => {
     rememberConsultationReceipt('', { label: 'hidden', stageB: false });
     expect(sessionStorage.getItem('consultation-receipt')).toBeNull();
     rememberConsultationReceipt('book_ux', {
-      label: 'Wed, Jan 7 · 9:00 AM–10:00 AM ET',
+      label: 'Wed, Jan 7 · 9:00 AM to 10:00 AM ET',
       stageB: true,
     });
     expect(readConsultationReceipt('book_ux')).toEqual({
-      label: 'Wed, Jan 7 · 9:00 AM–10:00 AM ET',
+      label: 'Wed, Jan 7 · 9:00 AM to 10:00 AM ET',
       stageB: true,
     });
     expect(readConsultationReceipt('other')).toBeNull();
@@ -276,11 +276,11 @@ describe('buildConfirmationEmail', () => {
       meet_link: 'https://meet.google.com/lookup/book_1',
       stripe_session_id: 'cs_1',
     });
-    expect(email.subject).toBe('RevealUI Studio Consultation, Wed, Jan 7 · 9:00 AM–10:00 AM ET');
+    expect(email.subject).toBe('RevealUI Studio Consultation, Wed, Jan 7 · 9:00 AM to 10:00 AM ET');
     expect(email.subject).toContain('RevealUI Studio');
     expect(email.subject).not.toContain('\u2014');
     expect(email.text).toContain('Payment received');
-    expect(email.text).toContain('When: Wed, Jan 7 · 9:00 AM–10:00 AM ET');
+    expect(email.text).toContain('When: Wed, Jan 7 · 9:00 AM to 10:00 AM ET');
     expect(email.text).toContain('1 hour at $300 per hour.');
     expect(email.text).toContain('Video call: https://meet.google.com/lookup/book_1');
     expect(email.text).not.toMatch(/(^|\n)Meet:/);
@@ -301,7 +301,7 @@ describe('buildConfirmationEmail', () => {
       company: 'Example Co',
       stage_b: true,
     });
-    expect(invite).toContain('When: Wed, Jan 7 · 9:00 AM–10:00 AM ET');
+    expect(invite).toContain('When: Wed, Jan 7 · 9:00 AM to 10:00 AM ET');
     expect(invite).toContain('1 hour at $300 per hour.');
     expect(consultationCalendarSummary({ mode: 'hold', hours: 2, name: 'Ada Buyer' })).toBe(
       'Hold, RevealUI Studio Consultation, 2 hours',

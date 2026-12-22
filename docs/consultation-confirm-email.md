@@ -6,7 +6,7 @@ A draft sink failure must not roll back the calendar event. The same sentences a
 
 Subject: `RevealUI Studio Consultation, {Eastern Time range}`
 
-Example range: `Wed, Jan 7 · 9:00 AM–10:00 AM ET`
+Example range: `Wed, Jan 7 · 9:00 AM to 10:00 AM ET`
 
 ```
 Payment received for your RevealUI Studio Consultation.
@@ -28,7 +28,7 @@ The hour line is the same sentence as the book pay bar and the calendar invite: 
 
 Do not describe the Domain add-on as free, included, waived, or credited. The add-on is either on the Checkout Session or absent. A network order still uses these sentences: the add-on line stays "The Domain add-on ($297) is on this payment." Do not add a line that the fee was removed. Do not put internal desk notes in the email draft or the calendar invite. The Stripe SKU stays stage-b.
 
-The subject contains `RevealUI Studio`. The body says Google Meet. Do not shorten that label to Meet. Do not use an em dash (U+2014). Time ranges keep the en dash from `formatConsultationRange`.
+The subject contains `RevealUI Studio`. The body says Google Meet. Do not shorten that label to Meet. Do not use an em dash (U+2014) or an en dash (U+2013). Time ranges use "to" between the start and end time, as in "9:00 AM to 10:00 AM ET".
 
 ## Studio header
 
