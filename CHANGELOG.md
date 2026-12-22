@@ -1,5 +1,11 @@
 # @revealui-studio/agency
 
+## 0.3.7
+
+### Patch Changes
+
+- ecc3e36: Protect Checkout-backed reservations during delayed payments, use conditional Calendar transitions, persist owner-notice delivery, and enforce current telemetry consent with URL redaction. Add shared consultation quota checks and documented hosted acceptance requirements.
+
 ## 0.3.6
 
 ### Patch Changes

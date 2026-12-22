@@ -19,7 +19,7 @@ Set these on the Preview project. Do not commit them.
 - `GOOGLE_CALENDAR_ID` — founder calendar id
 - `GOOGLE_OAUTH_CLIENT_ID`
 - `GOOGLE_OAUTH_CLIENT_SECRET`
-- `GOOGLE_OAUTH_REFRESH_TOKEN` — preferred. Google Meet creation on a consumer calendar needs this. Owner notify also needs `gmail.modify` on that token. A calendar-only token cannot deliver the founder notice.
+- `GOOGLE_OAUTH_REFRESH_TOKEN`: preferred. Google Meet creation on a consumer calendar needs this. Owner notify also needs `gmail.modify` on that token. A calendar-only token cannot deliver the founder notice.
 - `GOOGLE_CLIENT_EMAIL` and `GOOGLE_PRIVATE_KEY` — service-account fallback when the refresh token is unset. The value is PKCS#8 material; escaped newlines are accepted
 - `GOOGLE_IMPERSONATE_SUBJECT` — optional Workspace user for domain-wide delegation. Studio sets `founder@revealui.com`. The service-account JWT includes `sub` only when this is non-empty. It is never copied from `GOOGLE_CALENDAR_ID`. The OAuth trio still wins when all three OAuth vars are set
 - Confirmation after pay is a draft (`send_confirm_email`, gate `draft_only`). The buyer invite is the Calendar event with Google Meet. This repo does not send that draft. Template: `docs/consultation-confirm-email.md`. Action table: `docs/consultation-actions.md`

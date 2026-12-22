@@ -1,6 +1,6 @@
 {
   "name": "@revealui-studio/agency",
-  "version": "0.3.6",
+  "version": "0.3.7",
   "description": "RevealUI Studio agency site \u2014 services, case studies, hire-us. Hosted at revealuistudio.com.",
   "private": true,
   "type": "module",
