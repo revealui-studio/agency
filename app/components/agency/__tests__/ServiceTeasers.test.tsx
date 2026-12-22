@@ -3,7 +3,7 @@ import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { ServiceTeasers } from '@/components/agency/ServiceTeasers';
 import { CARE, CONSULTATION, LAUNCH, PILOT } from '@/lib/engagements';
-import { CONSULTATION_BOOK_PATH, INTRO_CALL_URL } from '@/lib/site';
+import { CONSULTATION_BOOK_PATH } from '@/lib/site';
 
 describe('ServiceTeasers', () => {
   it('renders the three homepage offers plus Care', () => {
@@ -38,10 +38,9 @@ describe('ServiceTeasers', () => {
       'href',
       CONSULTATION_BOOK_PATH,
     );
-    const ctas = screen.getAllByRole('link', { name: 'Book a 30-minute intro' });
-    expect(ctas.length).toBe(2);
-    for (const cta of ctas) {
-      expect(cta).toHaveAttribute('href', INTRO_CALL_URL);
-    }
+    expect(screen.queryByRole('link', { name: 'Book a 30-minute intro' })).not.toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 2, name: 'Three ways to work with the Studio' }),
+    ).toBeInTheDocument();
   });
 });

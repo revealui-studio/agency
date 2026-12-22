@@ -83,7 +83,8 @@ describe('stage B share pack', () => {
     expect(new Set(models.map((model) => model.subtitle)).size).toBe(3);
     expect(studio.showStudioMark).toBe(true);
     expect(studio.showStudioName).toBe(true);
-    expect(studio.subtitle).toContain('Stage A');
+    expect(studio.subtitle).toContain('Share URL');
+    expect(studio.subtitle).not.toContain('Stage A');
     expect(cobrand.showStudioMark).toBe(true);
     expect(cobrand.showStudioName).toBe(true);
     expect(cobrand.subtitle).toContain('Co-brand');
@@ -93,7 +94,7 @@ describe('stage B share pack', () => {
     expect(white.subtitle).not.toMatch(/RevealUI/);
   });
 
-  it('prices Stage B as an optional Consultation add-on and includes it on Pilot and Launch', () => {
+  it('does not charge a Domain add-on on Consultation and prices only extra domains on Pilot and Launch', () => {
     const off = buildQuote({
       hoster: 'studio',
       outcome: 'consultation',
@@ -107,10 +108,20 @@ describe('stage B share pack', () => {
       places: 'one',
       stageB: true,
     });
-    expect(on.lines.find((line) => line.id === 'stage-b-list')?.price).toBe('$297');
-    expect(on.lines.some((line) => line.id === 'stage-b')).toBe(false);
+    expect(on.lines.some((line) => line.id.startsWith('stage-b'))).toBe(false);
 
     for (const outcome of ['plan', 'launch'] as const) {
+      const included = buildQuote({
+        hoster: 'studio',
+        outcome,
+        places: 'one',
+      });
+      const includedStage = included.lines.filter((line) => line.id.startsWith('stage-b'));
+      expect(includedStage.map((line) => line.price)).toEqual(['Included']);
+      expect(includedStage.some((line) => line.id === 'stage-b-list')).toBe(false);
+      expect(JSON.stringify(includedStage)).not.toMatch(/\bwaived\b/i);
+      expect(JSON.stringify(includedStage)).not.toMatch(/\bfree\b/i);
+
       const quote = buildQuote({
         hoster: 'studio',
         outcome,
@@ -118,8 +129,7 @@ describe('stage B share pack', () => {
         stageB: true,
       });
       const stage = quote.lines.filter((line) => line.id.startsWith('stage-b'));
-      expect(stage.map((line) => line.price)).toEqual(['Included']);
-      expect(JSON.stringify(stage)).not.toContain('$297');
+      expect(stage.map((line) => line.price)).toEqual(['Included', '$297']);
       expect(JSON.stringify(stage)).not.toMatch(/\bwaived\b/i);
       expect(JSON.stringify(stage)).not.toMatch(/\bfree\b/i);
     }

@@ -39,7 +39,7 @@ describe('demo share shell', () => {
     renderShare('/');
     expect(screen.getByRole('heading', { level: 1, name: 'demo share' })).toBeInTheDocument();
     expect(screen.getByText('RevealUI Studio')).toBeInTheDocument();
-    expect(screen.getByText(/Demo · Stage A · demo.revealuistudio.com/)).toBeInTheDocument();
+    expect(screen.getByText(/Demo · Share URL · demo.revealuistudio.com/)).toBeInTheDocument();
     expect(document.querySelector('[data-circuit-r-chrome] img')).toHaveAttribute(
       'src',
       '/revealui-mark.svg',
@@ -91,7 +91,7 @@ describe('share chrome levels', () => {
   it('renders studio, co-brand, and white label differently', () => {
     const studio = renderFrame('studio');
     expect(studio.getByText('RevealUI Studio')).toBeInTheDocument();
-    expect(studio.getByText('Demo · Stage A · demo.revealuistudio.com')).toBeInTheDocument();
+    expect(studio.getByText('Demo · Share URL · demo.revealuistudio.com')).toBeInTheDocument();
     expect(studio.container.querySelector('[data-circuit-r-chrome]')).not.toBeNull();
     const studioText = studio.container.querySelector('[data-chrome-level]')?.textContent ?? '';
     studio.unmount();

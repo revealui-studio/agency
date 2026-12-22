@@ -13,7 +13,7 @@ export const RECEIPT_HERO_LINES: readonly AuditEvent[] = [
     ts: '09:00:12',
     actor: 'calendar',
     action: 'booked',
-    object: 'a 30-minute intro',
+    object: 'a Consultation',
   },
   {
     ts: '09:42:08',

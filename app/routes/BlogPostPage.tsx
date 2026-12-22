@@ -2,7 +2,7 @@ import { Link, useParams } from '@revealui/router';
 import { BlogDocsBoundary } from '@/components/BlogDocsBoundary';
 import { findPublishedBlogPost, formatBlogDate } from '@/data/blog';
 import { BlogMarkdown } from '@/lib/blog-markdown';
-import { INTRO_CALL_URL } from '@/lib/site';
+import { CONSULTATION_BOOK_PATH } from '@/lib/site';
 import { NotFoundPage } from './NotFoundPage';
 
 export function BlogPostPage() {
@@ -38,14 +38,12 @@ export function BlogPostPage() {
           <div className="mt-16 border-t border-border pt-8">
             <p className="text-base text-muted-foreground">
               <BlogDocsBoundary />{' '}
-              <a
-                href={INTRO_CALL_URL}
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                to={CONSULTATION_BOOK_PATH}
                 className="font-semibold text-foreground hover:underline"
               >
-                Book a 30-minute intro
-              </a>
+                Book a Consultation
+              </Link>
               .
             </p>
           </div>

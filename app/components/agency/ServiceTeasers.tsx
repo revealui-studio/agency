@@ -1,7 +1,13 @@
 import { IconCheck, LinkButton } from '@revealui/presentation';
-import { DOMAIN_ADD_ON_LABEL } from '@/lib/domain-pack';
-import { ADAPTER, ADAPTER_ROLE, CARE, PUBLIC_OFFERS, STAGE_B_PRICE } from '@/lib/engagements';
-import { CONSULTATION_BOOK_PATH, INTRO_CALL_URL } from '@/lib/site';
+import {
+  ADAPTER,
+  ADAPTER_ROLE,
+  ADDONS_LINE,
+  CARE,
+  PUBLIC_OFFERS,
+  SETUP_ON_ONE_DOMAIN,
+} from '@/lib/engagements';
+import { CONSULTATION_BOOK_PATH } from '@/lib/site';
 
 export function ServiceTeasers() {
   return (
@@ -9,14 +15,13 @@ export function ServiceTeasers() {
       <div className="mx-auto max-w-6xl px-6">
         <div className="max-w-2xl">
           <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-            Choose the next step for your system.
+            Three ways to work with the Studio
           </h2>
           <p className="mt-4 text-base text-muted-foreground">
             Review the problem, test one action, or launch one business flow. Each engagement has a
             defined deliverable and payment terms. Consultation is paid when booking. Pilot and
-            Launch are invoiced after we agree on scope. {ADAPTER_ROLE} An extra {ADAPTER.name} is{' '}
-            {ADAPTER.price}. {DOMAIN_ADD_ON_LABEL} is {STAGE_B_PRICE} after Consultation alone, and
-            included at Pilot and Launch.
+            Launch are invoiced after we agree on scope. {ADAPTER_ROLE} {ADDONS_LINE}{' '}
+            {SETUP_ON_ONE_DOMAIN}
           </p>
         </div>
         <div className="mt-16 grid grid-cols-1 gap-6 sm:grid-cols-2">
@@ -52,23 +57,13 @@ export function ServiceTeasers() {
                   {offer.notIncluded.join('; ')}.
                 </p>
               </div>
-              <div className="mt-8 border-t border-border pt-6">
-                {offer.id === 'consultation' ? (
+              {offer.id === 'consultation' ? (
+                <div className="mt-8 border-t border-border pt-6">
                   <LinkButton href={CONSULTATION_BOOK_PATH} className="w-full justify-center">
                     Book a Consultation
                   </LinkButton>
-                ) : (
-                  <LinkButton
-                    href={INTRO_CALL_URL}
-                    external
-                    appearance="outline"
-                    variant="neutral"
-                    className="w-full justify-center"
-                  >
-                    Book a 30-minute intro
-                  </LinkButton>
-                )}
-              </div>
+                </div>
+              ) : null}
             </article>
           ))}
           <article

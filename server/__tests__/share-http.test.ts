@@ -302,7 +302,7 @@ describe('share server', () => {
     );
     expect(pathWins.response.status).toBe(200);
     expect(pathWins.raw).toContain('no completed Consultation or client material');
-    expect(pathWins.raw).not.toContain('Stage A shell');
+    expect(pathWins.raw).not.toContain('Stage A');
 
     const traversal = await call(
       'https://demo.revealuistudio.com/api/share?slug=demo&file=..%2Fhome.txt',

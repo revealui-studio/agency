@@ -12,8 +12,22 @@ import {
   PILOT_CREDIT_LINE,
   PUBLIC_OFFERS,
 } from '@/lib/engagements';
-import { CONTACT_EMAIL, INTRO_CALL_URL } from '@/lib/site';
+import { CONSULTATION_BOOK_PATH, CONTACT_EMAIL } from '@/lib/site';
 import { ProcessPage } from '@/routes/ProcessPage';
+
+describe('ProcessPage path eyebrow', () => {
+  it('shows AI Agent Setup once, above the Consultation, Pilot and Launch steps', () => {
+    const { container } = render(<ProcessPage />);
+    const eyebrows = screen.getAllByText('AI Agent Setup');
+    expect(eyebrows).toHaveLength(1);
+    const steps = container.querySelector(`#${CONSULTATION.id}`);
+    expect(eyebrows[0]?.nextElementSibling).toBe(steps);
+    expect(screen.getByRole('heading', { level: 1 }).textContent).not.toContain('AI Agent Setup');
+    expect(container.textContent ?? '').not.toMatch(
+      /done.for.you|managed|handed over on your accounts/i,
+    );
+  });
+});
 
 describe('ProcessPage', () => {
   it('walks each locked offer: what you send, what you get, how long, what next', () => {
@@ -41,7 +55,7 @@ describe('ProcessPage', () => {
 
     expect(text).toContain(CONSULTATION_DELIVERABLE);
     expect(text).toContain('Implementation and ongoing support are separate engagements');
-    expect(text).toContain('One receipted action you operate');
+    expect(text).toContain('RevealUI set up on one domain, with 1 Adapter');
     expect(text).toContain(PILOT_CREDIT_LINE);
     expect(text).toContain(CARE.price);
     expect(document.getElementById(CARE.id)).not.toBeNull();
@@ -50,15 +64,15 @@ describe('ProcessPage', () => {
     expect(text).toContain(LAUNCH.payment);
   });
 
-  it('keeps the Google Calendar intro as the CTA', () => {
-    render(<ProcessPage />);
-    const intros = screen.getAllByRole('link', { name: 'Book a 30-minute intro' });
-    expect(intros.length).toBeGreaterThanOrEqual(1);
-    for (const intro of intros) {
-      expect(intro).toHaveAttribute('href', INTRO_CALL_URL);
-    }
+  it('keeps the 30-minute intro off the page and keeps the email and Consultation link', () => {
+    const { container } = render(<ProcessPage />);
+    expect(screen.queryByRole('link', { name: 'Book a 30-minute intro' })).not.toBeInTheDocument();
+    expect(container.textContent ?? '').not.toMatch(/30-minute intro/i);
     expect(screen.getAllByRole('link', { name: CONTACT_EMAIL }).length).toBeGreaterThan(0);
-    expect(screen.getByText(/Google Calendar plus Google Meet/)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Book a Consultation' })).toHaveAttribute(
+      'href',
+      CONSULTATION_BOOK_PATH,
+    );
   });
 
   it('does not invent proof, retired SKUs, or booking hosts', () => {

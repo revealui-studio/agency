@@ -1,6 +1,5 @@
-import { LinkButton } from '@revealui/presentation';
+import { AI_AGENT_SETUP_EYEBROW_CLASS, AI_AGENT_SETUP_LABEL } from '@/content/ai-agent-setup';
 import { GUARDRAIL_BODY, GUARDRAIL_HEADING } from '@/content/guardrail';
-import { DOMAIN_ADD_ON_LABEL } from '@/lib/domain-pack';
 import {
   ADAPTER,
   ADAPTER_ROLE,
@@ -10,7 +9,7 @@ import {
   LAUNCH,
   PILOT,
 } from '@/lib/engagements';
-import { CONSULTATION_BOOK_PATH, CONTACT_EMAIL, INTRO_CALL_URL, STUDIO_CITY } from '@/lib/site';
+import { CONSULTATION_BOOK_PATH, CONTACT_EMAIL, STUDIO_CITY } from '@/lib/site';
 
 export function ProcessPage() {
   return (
@@ -22,24 +21,14 @@ export function ProcessPage() {
           </h1>
           <p className="mt-6 text-lg text-muted-foreground">
             We agree on the problem, the deliverable, and the payment terms before starting. Here is
-            what you bring and what each engagement leaves you with. The 30-minute intro is free.
-            Consultation is paid when booking; Pilot and Launch are invoiced after scope is agreed.{' '}
-            {ADAPTER_ROLE}
+            what you bring and what each engagement leaves you with. Consultation is paid when
+            booking; Pilot and Launch are invoiced after scope is agreed. {ADAPTER_ROLE}
           </p>
           <p className="mt-4 text-base text-muted-foreground">
             This page is how each offer actually runs: what you send, what you get back, roughly how
             long it takes, and what happens next. Product licenses live on revealui.com, not here.
           </p>
           <p className="mt-4 text-base text-muted-foreground">
-            <a
-              href={INTRO_CALL_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-foreground hover:underline"
-            >
-              Book a 30-minute intro
-            </a>
-            {' · '}
             <a
               href={`mailto:${CONTACT_EMAIL}`}
               className="font-semibold text-foreground hover:underline"
@@ -52,6 +41,9 @@ export function ProcessPage() {
 
       <section className="bg-muted py-16 sm:py-24">
         <div className="mx-auto max-w-3xl px-6 space-y-16">
+          <p className={AI_AGENT_SETUP_EYEBROW_CLASS} data-slot="path-eyebrow">
+            {AI_AGENT_SETUP_LABEL}
+          </p>
           <article id={CONSULTATION.id}>
             <p className="text-xs font-semibold uppercase tracking-wider text-primary">
               {CONSULTATION.tagline}
@@ -120,16 +112,16 @@ export function ProcessPage() {
               <div>
                 <h3 className="text-lg font-semibold text-foreground">What you get</h3>
                 <p className="mt-2 text-muted-foreground">
-                  One site. One receipted action you operate. The {DOMAIN_ADD_ON_LABEL} is included.
-                  Your hosting provider, your AI model provider key. Not hosted chatbot SaaS.
-                  Product licenses live on revealui.com.
+                  RevealUI set up on one domain, with 1 Adapter. Pilot and Launch each include setup
+                  on one domain. Each extra domain is $297. Your hosting provider, your AI model
+                  provider key. Not hosted chatbot SaaS. Product licenses live on revealui.com.
                 </p>
               </div>
               <div>
                 <h3 className="text-lg font-semibold text-foreground">How long</h3>
                 <p className="mt-2 text-muted-foreground">
-                  We agree when the site lands on the intro. I start after the invoice. Duration is
-                  that window, not a standing retainer.
+                  We set the delivery window during the Consultation. I start after the invoice.
+                  Duration is that window, not a standing retainer.
                 </p>
               </div>
               <div>
@@ -153,25 +145,24 @@ export function ProcessPage() {
               <div>
                 <h3 className="text-lg font-semibold text-foreground">What you send</h3>
                 <p className="mt-2 text-muted-foreground">
-                  Access to the accounts the work will live on. We lock the scope on the intro call:
-                  one live flow on your accounts. Architecture work (schema, primitives, review)
-                  happens inside this offer.
+                  Access to the accounts the work will live on. We lock the scope on the
+                  Consultation: one live flow on your accounts. Architecture work (schema,
+                  primitives, review) happens inside this offer.
                 </p>
               </div>
               <div>
                 <h3 className="text-lg font-semibold text-foreground">What you get</h3>
                 <p className="mt-2 text-muted-foreground">
-                  A live flow on your accounts, with the {DOMAIN_ADD_ON_LABEL}, a runbook, and 30
-                  days of async stabilization. You keep the code, accounts, and data. Work outside
-                  the agreed flow is scoped separately.
+                  Up to 3 Adapters, set up on one domain. Each extra domain is $297. You keep the
+                  code, accounts, and data. Work outside the agreed flow is scoped separately.
                 </p>
               </div>
               <div>
                 <h3 className="text-lg font-semibold text-foreground">How long</h3>
                 <p className="mt-2 text-muted-foreground">
-                  Scope is locked on the intro. This is not a multi-month platform. I start after
-                  the first half of the invoice. Calendar time is the scoped piece, not an open
-                  retainer.
+                  Scope is locked on the Consultation. This is not a multi-month platform. I start
+                  after the first half of the invoice. Calendar time is the scoped piece, not an
+                  open retainer.
                 </p>
               </div>
               <div>
@@ -230,29 +221,6 @@ export function ProcessPage() {
             <h3 className="text-lg font-semibold text-foreground">{GUARDRAIL_HEADING}</h3>
             <p className="mt-2 text-base leading-7 text-muted-foreground">{GUARDRAIL_BODY}</p>
           </aside>
-        </div>
-      </section>
-
-      <section className="bg-background py-16 sm:py-24">
-        <div className="mx-auto max-w-3xl px-6">
-          <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-            Book a 30-minute intro
-          </h2>
-          <p className="mt-4 text-base text-muted-foreground">
-            Google Calendar plus Google Meet, or sit down. No account. No payment to book. If we are
-            not the right fit, I will say so on the call.
-          </p>
-          <div className="mt-10 flex flex-wrap items-center gap-4">
-            <LinkButton href={INTRO_CALL_URL} external>
-              Book a 30-minute intro
-            </LinkButton>
-            <a
-              href={`mailto:${CONTACT_EMAIL}`}
-              className="text-sm font-semibold text-foreground hover:underline"
-            >
-              {CONTACT_EMAIL}
-            </a>
-          </div>
         </div>
       </section>
     </>

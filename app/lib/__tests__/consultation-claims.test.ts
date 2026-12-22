@@ -64,22 +64,24 @@ describe('consultation public claims', () => {
     expect(source).not.toContain('INTRO_CALL_URL');
     expect(source).not.toContain('calendar.google.com');
     expect(source).not.toContain('price_');
-    expect(source).toContain('STAGE_B_CHECKBOX');
+    expect(source).not.toContain('STAGE_B_CHECKBOX');
     expect(source).toContain('STAGE_B_HELPER');
     expect(source).not.toContain('STAGE_B_DETAIL');
     expect(source).not.toContain('Add the domain pack');
     expect(source).toContain('CONSULTATION_SUCCESS');
-    expect(STAGE_B_CHECKBOX).toBe('Domain add-on: $297');
+    expect(STAGE_B_CHECKBOX).toBe('Each extra domain is $297 (Pilot, Launch and Owner Edition).');
     expect(STAGE_B_HELPER).toBe(
-      'Attach your own domain to the share host. Optional at Consultation; included with Pilot or Launch.',
+      'Pilot and Launch each include setup on one domain. Each extra domain is $297.',
     );
     expect(CONSULTATION_AFTER_PAY).toBe(
-      'After payment, the Google Meet link is in the confirmation email and on the calendar invite.',
+      'After payment, the video call link is in the confirmation email and on the calendar invite.',
     );
     expect(CONSULTATION_SUCCESS).toBe(
-      'Payment received. The Google Meet link is in your confirmation email and on the calendar invite.',
+      'Payment received. The video call link is in your confirmation email and on the calendar invite.',
     );
-    expect(CONSULTATION_CANCEL).toBe('No charge. The hold ends within 20 minutes.');
+    expect(CONSULTATION_CANCEL).toBe(
+      'Checkout canceled. An unpaid reservation is released after Checkout expires.',
+    );
     for (const line of [
       STAGE_B_CHECKBOX,
       STAGE_B_HELPER,
