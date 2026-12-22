@@ -493,10 +493,10 @@ describe('consultation http', () => {
     expect(desk()).toBe('no-desk-writer');
     expect(emails).toHaveLength(1);
     expect(emails[0]?.subject).toBe(
-      'RevealUI Studio Consultation, Wed, Jan 7 · 9:00 AM–10:00 AM ET',
+      'RevealUI Studio Consultation, Wed, Jan 7 · 9:00 AM to 10:00 AM ET',
     );
     expect(emails[0]?.text).toContain('Payment received');
-    expect(emails[0]?.text).toContain('When: Wed, Jan 7 · 9:00 AM–10:00 AM ET');
+    expect(emails[0]?.text).toContain('When: Wed, Jan 7 · 9:00 AM to 10:00 AM ET');
     expect(emails[0]?.text).toContain('1 hour at $300 per hour.');
     expect(emails[0]?.text).toContain('Company: Example Co');
     expect(emails[0]?.text).not.toContain('sheet writer');
@@ -508,7 +508,7 @@ describe('consultation http', () => {
     expect(owners[0]?.to).toBe('founder@revealui.com');
     expect(owners[0]?.text).toContain('Buyer: Ada Buyer');
     expect(owners[0]?.text).toContain('Email: ada@example.com');
-    expect(owners[0]?.text).toContain('When: Wed, Jan 7 · 9:00 AM–10:00 AM ET');
+    expect(owners[0]?.text).toContain('When: Wed, Jan 7 · 9:00 AM to 10:00 AM ET');
     expect(owners[0]?.text).toContain('1 hour at $300 per hour.');
     expect(owners[0]?.text).toContain('Amount: $300');
     expect(owners[0]?.text).toContain(`Google Meet: ${paid?.meet_link}`);
@@ -664,7 +664,7 @@ describe('consultation http', () => {
     expect(message).toContain('Subject: RevealUI Studio Consultation paid');
     expect(message).toContain('Buyer: Ada Buyer');
     expect(message).toContain('Email: ada@example.com');
-    expect(message).toContain('When: Wed, Jan 7 · 9:00 AM–10:00 AM ET');
+    expect(message).toContain('When: Wed, Jan 7 · 9:00 AM to 10:00 AM ET');
     expect(message).toContain('Amount: $300');
     expect(message).toContain('Google Meet: https://meet.google.com/lookup/book_1');
     expect(message).toContain(`Booking: ${saved.booking_id}`);

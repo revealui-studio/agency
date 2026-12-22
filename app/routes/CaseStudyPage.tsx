@@ -1,6 +1,7 @@
 import { LinkButton } from '@revealui/presentation';
 import { useParams } from '@revealui/router';
 import { engagementLabels, findCaseBySlug } from '@/data/cases';
+import { CONSULTATION_BOOK_PATH } from '@/lib/site';
 import { NotFoundPage } from './NotFoundPage';
 
 export function CaseStudyPage() {
@@ -95,12 +96,11 @@ export function CaseStudyPage() {
               Want a similar engagement?
             </h2>
             <p className="mt-2 text-base text-muted-foreground">
-              Every engagement starts with a 30-minute discovery call. If we're the right fit, we
-              scope with a fixed-bid statement of work. If we're not, we'll point you somewhere that
-              is.
+              Every engagement starts with a Consultation. A paid session of 1 to 8 hours, on a
+              video call, to scope your work.
             </p>
             <div className="mt-6">
-              <LinkButton href="/contact">Schedule discovery</LinkButton>
+              <LinkButton href={CONSULTATION_BOOK_PATH}>Book a Consultation.</LinkButton>
             </div>
           </section>
         </div>

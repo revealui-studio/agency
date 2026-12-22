@@ -9,7 +9,7 @@ This is the customer-facing site for the **agency arm** of RevealUI Studio (serv
 | Site | Repo | Audience | Role |
 |---|---|---|---|
 | revealui.com | `RevealUIStudio/revealui` (`apps/marketing`) | Engineers evaluating the OSS platform | Drive install + adoption |
-| revealuistudio.com | **this repo** | Teams evaluating the product studio | Book a 30-minute intro, Consultation, Pilot, Launch, optional Care, and the studio blog |
+| revealuistudio.com | **this repo** | Teams evaluating the product studio | Consultation, Pilot, Launch, optional Care, and the studio blog |
 | docs.revealui.com | `RevealUIStudio/revealui` (`apps/docs`) | Existing platform users | Product reference only. Blog is on Studio. Docs are product reference. |
 
 ## Stack
