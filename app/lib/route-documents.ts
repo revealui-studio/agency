@@ -104,13 +104,13 @@ const ROUTE_SPECS: readonly RouteSpec[] = [
     path: '/services',
     title: 'AI Consulting: Consultation, Pilot, Launch | RevealUI Studio',
     description:
-      'Consultation, Pilot and Launch on a self-hosted AI agent runtime you own. An AI consultant hands you a runbook and receipts you can check.',
+      'Consultation, Pilot and Launch on a self-hosted AI agent runtime you own. An AI consultant hands you a runbook and a local action log.',
   },
   {
     path: '/process',
     title: 'How We Set Up AI Agents for Your Business | RevealUI Studio',
     description:
-      'Consultation, Pilot and Launch are three separate services from RevealUI Studio, on a self-hosted AI agent runtime you own, with receipts you can check.',
+      'Consultation, Pilot and Launch are three separate services from RevealUI Studio, on a self-hosted AI agent runtime you own, with a runbook and a local action log.',
   },
   {
     path: '/blog',

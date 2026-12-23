@@ -18,7 +18,7 @@ export const HOME_SECTIONS = [
   },
   {
     id: 'you-own-it',
-    heading: 'You own it. Agent tool calls and tasks leave receipts you can check.',
+    heading: 'You own it. You get a runbook and a local action log.',
     body: 'It runs on your domain and your accounts. A person approves anything that sends money or messages, and you can read what the agent did yesterday.',
   },
   {
