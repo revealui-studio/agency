@@ -66,7 +66,7 @@ describe('ConsultationBookPage', () => {
                 {
                   start: '2026-01-07T14:00:00.000Z',
                   end: '2026-01-07T15:00:00.000Z',
-                  label: 'Wed, Jan 7 · 9:00 AM–10:00 AM ET',
+                  label: 'Wed, Jan 7 · 9:00 AM to 10:00 AM ET',
                 },
               ],
             }),
@@ -141,7 +141,7 @@ describe('ConsultationBookPage', () => {
                 {
                   start: '2026-10-25T13:00:00.000Z',
                   end: '2026-10-25T14:00:00.000Z',
-                  label: 'Sun, Oct 25 · 9:00 AM–10:00 AM ET',
+                  label: 'Sun, Oct 25 · 9:00 AM to 10:00 AM ET',
                 },
               ],
             }),
@@ -196,7 +196,7 @@ describe('ConsultationBookPage', () => {
                 {
                   start: '2026-01-07T14:00:00.000Z',
                   end: '2026-01-07T15:00:00.000Z',
-                  label: 'Wed, Jan 7 · 9:00 AM–10:00 AM ET',
+                  label: 'Wed, Jan 7 · 9:00 AM to 10:00 AM ET',
                 },
               ],
             }),
@@ -460,7 +460,7 @@ describe('ConsultationBookPage', () => {
                 {
                   start: '2026-01-07T14:00:00.000Z',
                   end: '2026-01-07T15:00:00.000Z',
-                  label: 'Wed, Jan 7 · 9:00 AM–10:00 AM ET',
+                  label: 'Wed, Jan 7 · 9:00 AM to 10:00 AM ET',
                 },
               ],
             }),

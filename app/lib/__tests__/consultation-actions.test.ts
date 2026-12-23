@@ -326,7 +326,7 @@ describe('consultation action registry', () => {
     expect(notice?.subject).not.toContain('\u2014');
     expect(notice?.text).toContain('Buyer: Ada Buyer');
     expect(notice?.text).toContain('Email: ada@example.com');
-    expect(notice?.text).toContain('When: Wed, Jan 7 · 9:00 AM–10:00 AM ET');
+    expect(notice?.text).toContain('When: Wed, Jan 7 · 9:00 AM to 10:00 AM ET');
     expect(notice?.text).toContain('Amount: $300');
     expect(notice?.text).toContain('Google Meet: https://meet.google.com/lookup/book_pay');
     expect(notice?.text).toContain('Booking: book_pay');

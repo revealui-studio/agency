@@ -133,7 +133,7 @@ export function formatConsultationRange(start: Date, end: Date): string {
     hour: 'numeric',
     minute: '2-digit',
   });
-  return `${date} · ${time.format(start)}–${time.format(end)} ET`;
+  return `${date} · ${time.format(start)} to ${time.format(end)} ET`;
 }
 
 export function generateConsultationSlots(input: {

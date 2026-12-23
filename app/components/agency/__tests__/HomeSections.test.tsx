@@ -12,7 +12,7 @@ describe('HomeSections', () => {
     expect(headings).toEqual([
       'Start with one job',
       'Built it yourself? We take it to production.',
-      'You own it. Agent tool calls and tasks leave receipts you can check.',
+      'You own it. You get a runbook and a local action log.',
       'Consultation, Pilot, Launch',
     ]);
   });

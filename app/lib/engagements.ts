@@ -116,7 +116,7 @@ export const PILOT = {
   price: PILOT_PRICE,
   tagline: 'RevealUI set up on one domain, with 1 Adapter.',
   description:
-    'RevealUI set up on one domain, with 1 Adapter. 100% of the Pilot price credits to Launch within 45 days. Add Owner Edition at Pilot checkout.',
+    'RevealUI set up on one domain, with 1 Adapter: REST access for your assistant, a runbook and a local action log. 100% of the Pilot price credits to Launch within 45 days. Add Owner Edition, a one-time license for your domain, at Pilot checkout.',
   includes: [
     'RevealUI set up on one domain',
     '1 Adapter',
@@ -168,7 +168,7 @@ export const ADAPTER_CARE_HELP =
 export const ADAPTER_CALC_LABEL = 'Adapter: one tool category, one custom integration' as const;
 
 export const ADAPTER_DEFINITION =
-  'An Adapter is one custom integration between your RevealUI and one tool category, built by the Studio inside Pilot, Launch or Care. Your agents can call it, reads and writes are governed where scoped, agent tool calls and tasks leave receipts you can check, and you get a runbook.' as const;
+  'An Adapter is one custom integration between your RevealUI and one tool category, built by the Studio inside Pilot, Launch or Care. Your assistant reaches it through the REST API with a token you can revoke, and you get a runbook and a local action log.' as const;
 
 export const ADAPTER = {
   id: 'adapter',
