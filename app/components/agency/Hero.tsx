@@ -22,7 +22,7 @@ export const HERO_BENEFIT_LINE =
 
 /** Visible subline, first paragraph under the H1. Locked wording, 2026-12-07. */
 export const HERO_SUBLINE =
-  'RevealUI Studio scopes one job with you, builds the agent inside the tools you already use, and hands it over with a runbook. Agent tool calls and tasks leave receipts you can check.' as const;
+  'RevealUI Studio scopes one job with you, builds the agent inside the tools you already use, and hands it over with a runbook and a local action log.' as const;
 
 /** Short CTA labels. Locked wording, 2026-12-07. */
 export const HERO_PRIMARY_CTA = 'Book a Consultation' as const;

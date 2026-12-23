@@ -83,17 +83,17 @@ describe('route documents', () => {
       '/': {
         title: 'AI Agents for Your Business | AI Consultant | RevealUI Studio',
         description:
-          'An AI consultant who sets up agents that answer, book and follow up, on a self-hosted AI agent runtime on your domain. Receipts you can check.',
+          'An AI consultant who sets up agents that answer, book and follow up, on a self-hosted AI agent runtime on your domain. A runbook and a local action log.',
       },
       '/services': {
         title: 'AI Consulting: Consultation, Pilot, Launch | RevealUI Studio',
         description:
-          'Consultation, Pilot and Launch on a self-hosted AI agent runtime you own. An AI consultant hands you a runbook and receipts you can check.',
+          'Consultation, Pilot and Launch on a self-hosted AI agent runtime you own. An AI consultant hands you a runbook and a local action log.',
       },
       '/process': {
         title: 'How We Set Up AI Agents for Your Business | RevealUI Studio',
         description:
-          'Consultation, Pilot and Launch are three separate services from RevealUI Studio, on a self-hosted AI agent runtime you own, with receipts you can check.',
+          'Consultation, Pilot and Launch are three separate services from RevealUI Studio, on a self-hosted AI agent runtime you own, with a runbook and a local action log.',
       },
       '/about': {
         title: 'Joshua Vaughn, Applied AI Engineer | RevealUI Studio',

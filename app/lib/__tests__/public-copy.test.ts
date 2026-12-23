@@ -653,7 +653,7 @@ describe('public copy gates', () => {
       'Set up for you. You own and run it, with Care if you want it maintained.',
     );
     expect(hero).toContain(
-      'RevealUI Studio scopes one job with you, builds the agent inside the tools you already use, and hands it over with a runbook. Agent tool calls and tasks leave receipts you can check.',
+      'RevealUI Studio scopes one job with you, builds the agent inside the tools you already use, and hands it over with a runbook and a local action log.',
     );
     expect(hero).toContain(
       'Work directly with Joshua Vaughn, the founder and builder of RevealUI.',
@@ -810,12 +810,12 @@ describe('public copy gates', () => {
       'AI Agents for Your Business | AI Consultant | RevealUI Studio',
     );
     expect(HOME_META_DESCRIPTION).toBe(
-      'An AI consultant who sets up agents that answer, book and follow up, on a self-hosted AI agent runtime on your domain. Receipts you can check.',
+      'An AI consultant who sets up agents that answer, book and follow up, on a self-hosted AI agent runtime on your domain. A runbook and a local action log.',
     );
     expect(HOME_META_DESCRIPTION).not.toMatch(/free|\$\d/i);
     expect(HOME_OG_TITLE).toBe('AI agents that answer, book and follow up for your business');
     expect(HOME_OG_DESCRIPTION).toBe(
-      'RevealUI Studio sets up one agent on one job on a self-hosted AI agent runtime on your domain. You own it. Agent tool calls and tasks leave receipts you can check.',
+      'RevealUI Studio sets up one agent on one job on a self-hosted AI agent runtime on your domain. You own it. You get a runbook and a local action log.',
     );
     expect(HOME_OG_DESCRIPTION).not.toMatch(/free|\$\d/i);
     expect(HOME_H1_VARIANT).toBe('h1-studio-outcome-20261207');
