@@ -701,7 +701,9 @@ describe('public copy gates', () => {
       jsonLd.indexOf('"name": "Pilot"'),
       jsonLd.indexOf('"name": "Launch"'),
     );
-    expect(pilotOffer).toContain('RevealUI set up on one domain, with 1 Adapter.');
+    expect(pilotOffer).toContain(
+      'RevealUI set up on one domain, with 1 Adapter: REST access for your assistant, a runbook and a local action log.',
+    );
     expect(pilotOffer).toContain(PILOT_CREDIT_LINE);
     const launchOffer = jsonLd.slice(
       jsonLd.indexOf('"name": "Launch"'),

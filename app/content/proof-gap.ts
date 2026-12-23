@@ -235,7 +235,7 @@ export const PROOF_GAP_ONE_GAP_PROMPT = 'The one gap I’d fix this week:' as co
 export const PROOF_GAP_NEXT_STEPS = [
   'DIY: Fix that one gap on your stack. Re-run §3 until you can show one receipted action.',
   `Review with Studio: Consultation is $300 per hour. Bring your system. ${CONSULTATION_DELIVERABLE}`,
-  'Operate a slice: Pilot. $3,997. RevealUI set up on one domain, with 1 Adapter. 100% of the Pilot price credits to Launch within 45 days.',
+  'Operate a slice: Pilot. $3,997. RevealUI set up on one domain, with 1 Adapter: REST access for your assistant, a runbook and a local action log. 100% of the Pilot price credits to Launch within 45 days.',
 ] as const;
 
 export const PROOF_GAP_REFUSALS = [
