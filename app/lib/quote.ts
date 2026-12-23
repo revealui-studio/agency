@@ -81,7 +81,7 @@ export const CONSULTATION_QUOTE_DETAIL =
   'A paid session of 1 to 8 hours, on a video call, to scope your work. Pay $300 per hour when you book the slot.' as const;
 
 export const PROOF_QUOTE_DETAIL =
-  'RevealUI set up on one domain, with 1 Adapter. 100% of the Pilot price credits to Launch within 45 days. Add Owner Edition at Pilot checkout.' as const;
+  'RevealUI set up on one domain, with 1 Adapter: REST access for your assistant, a runbook and a local action log. 100% of the Pilot price credits to Launch within 45 days. Add Owner Edition, a one-time license for your domain, at Pilot checkout.' as const;
 
 export const CARE_QUOTE_DETAIL = CARE.description;
 

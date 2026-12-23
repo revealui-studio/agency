@@ -8,7 +8,7 @@ export const TRUST_TITLE = 'A system your team can own and operate.' as const;
 
 export const TRUST_SHORT = [
   'The delivered system lives on your accounts. Your team can take over the code, data, and operating notes.',
-  'Choose a defined scope: Consultation gives you session notes and a next step. Pilot sets up RevealUI on one domain, with 1 Adapter, a runbook and a local action log.',
+  'Choose a defined scope: Consultation gives you session notes and a next step. Pilot sets up RevealUI on one domain, with 1 Adapter: REST access for your assistant, a runbook and a local action log.',
   'Inspect RevealUI source and documentation before choosing a product license. Studio services help you apply that foundation to your workflow.',
 ] as const;
 

@@ -116,7 +116,7 @@ export const PILOT = {
   price: PILOT_PRICE,
   tagline: 'RevealUI set up on one domain, with 1 Adapter.',
   description:
-    'RevealUI set up on one domain, with 1 Adapter. 100% of the Pilot price credits to Launch within 45 days. Add Owner Edition at Pilot checkout.',
+    'RevealUI set up on one domain, with 1 Adapter: REST access for your assistant, a runbook and a local action log. 100% of the Pilot price credits to Launch within 45 days. Add Owner Edition, a one-time license for your domain, at Pilot checkout.',
   includes: [
     'RevealUI set up on one domain',
     '1 Adapter',
