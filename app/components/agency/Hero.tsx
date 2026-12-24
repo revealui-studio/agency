@@ -12,9 +12,8 @@ import { CONSULTATION_BOOK_PATH, CONTACT_EMAIL } from '@/lib/site';
 
 export { HOME_DOCUMENT_TITLE, HOME_META_DESCRIPTION };
 
-/** Visible H1. Locked wording, 2026-12-07. */
-export const HERO_HEADLINE =
-  'AI agents that answer, book and follow up for your business, set up on your own domain.' as const;
+/** Visible H1. Locked wording, 2026-12-23 (One-liner B). */
+export const HERO_HEADLINE = 'Your self-hosted AI agent runtime, on your own domain.' as const;
 
 /** Visible benefit line under the H1. Care is named as optional, not included. */
 export const HERO_BENEFIT_LINE =
