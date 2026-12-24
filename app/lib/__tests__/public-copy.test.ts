@@ -491,9 +491,7 @@ describe('public copy gates', () => {
     const bannedRaster =
       /written plan|local studio|one-person software studio|\bSpec\b|cal\.com|RevDev|RevForge|RevKit|Fleet Stamp/i;
 
-    expect(OG_CARD_HEADLINE).toBe(
-      'AI agents that answer, book and follow up for your business, set up on your own domain.',
-    );
+    expect(OG_CARD_HEADLINE).toBe('Your self-hosted AI agent runtime, on your own domain.');
     expect(OG_CARD_HEADLINE).toBe(HERO_HEADLINE);
     expect(OG_CARD_HEADLINE).not.toBe(HERO_SHOP_LINE);
     expect(OG_CARD_SKU_LINE).toBe(
@@ -636,12 +634,8 @@ describe('public copy gates', () => {
     expect(jsonLd).not.toContain('The agentic runtime startups operate on their own domain');
     expect(jsonLd).not.toContain('"name": "Knowledge Graph"');
     expect(jsonLd).not.toContain('"name": "Architecture Review"');
-    expect(HERO_HEADLINE).toBe(
-      'AI agents that answer, book and follow up for your business, set up on your own domain.',
-    );
-    expect(hero).toContain(
-      'AI agents that answer, book and follow up for your business, set up on your own domain.',
-    );
+    expect(HERO_HEADLINE).toBe('Your self-hosted AI agent runtime, on your own domain.');
+    expect(hero).toContain('Your self-hosted AI agent runtime, on your own domain.');
     expect(hero).not.toMatch(/HERO_HEADLINE = 'The agentic runtime startups/);
     expect(hero).toContain('RevealUI Studio scopes one job with you');
     expect(hero).toContain("HERO_PRIMARY_CTA = 'Book a Consultation'");

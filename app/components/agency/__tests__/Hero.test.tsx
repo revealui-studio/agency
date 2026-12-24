@@ -25,9 +25,7 @@ describe('Studio hero', () => {
     expect(screen.getByText(HERO_RESULT)).toBeInTheDocument();
     expect(screen.queryByText(HERO_MENU)).not.toBeInTheDocument();
     expect(container).not.toHaveTextContent(/Proof Sprint|Powerful \+ safe|PROOF|\u2014|\u2013/);
-    expect(HERO_HEADLINE).toBe(
-      'AI agents that answer, book and follow up for your business, set up on your own domain.',
-    );
+    expect(HERO_HEADLINE).toBe('Your self-hosted AI agent runtime, on your own domain.');
   });
 
   it('links the intro and quote to their supported destinations', () => {
