@@ -56,7 +56,7 @@ Here's what that looks like in practice.
 ### Getting started
 
 ```bash
-npx create-revealui@latest my-app
+pnpm dlx create-revealui@latest my-app
 ```
 
 The CLI walks you through database setup, storage, payment configuration, and dev environment preferences. A few minutes later, you have a running application with auth, content management, a REST API, and (if you provided a payments processor key) a fully wired billing system.
@@ -217,7 +217,7 @@ RevealUI's business primitives (auth, content, collections, the REST API, the ad
 
 The business model is straightforward: the Pro tier (AI agents, the memory system, the MCP framework, open-model orchestration) funds ongoing development. The things that make RevealUI useful for most use cases are free forever. The things teams need for AI capabilities are commercially licensed but source-available.
 
-To be precise about the split: 26 of the 33 packages are MIT, forever. The five Pro packages (`@revealui/ai`, `@revealui/engines`, `@revealui/harnesses`, `@revealui/mcp`, and `@revealui/services`) are Fair Source under FSL-1.1-MIT: source-visible, commercially usable, and they convert to MIT two years after each release. Two workspace packages carry no public license: internal build tooling and an actor scaffold. MCP integration is a Pro capability today, not a free add-on. I'd rather be honest about where the line sits than blur it. You can read every line of the Pro code on npm; the license key unlocks the features, it doesn't hide the source.
+To be precise about the split: 26 of the 33 packages are MIT, forever. The five Pro packages (`@revealui/ai`, `@revealui/engines`, `@revealui/harnesses`, `@revealui/mcp`, and `@revealui/services`) are Fair Source under FSL-1.1-MIT: source-visible, commercially usable, and they convert to MIT two years after each release. Two workspace packages carry no public license: internal build tooling and an actor scaffold. MCP integration is a Pro capability today, not a free add-on. I'd rather be honest about where the line sits than blur it. You can read every line of the Pro code on the package registry; the license key unlocks the features, it doesn't hide the source.
 
 ## What makes RevealUI different
 
@@ -251,7 +251,7 @@ I want to be honest about where RevealUI is and isn't the right choice.
 
 ## What's next
 
-The repository is public. The docs site is live at [docs.revealui.com](https://docs.revealui.com). The `create-revealui` CLI is on npm. You can stand up a full RevealUI instance today.
+The repository is public. The docs site is live at [docs.revealui.com](https://docs.revealui.com). The `create-revealui` CLI is on the package registry. You can stand up a full RevealUI instance today.
 
 RevDev Studio (Tauri + React) is the native AI experience for agent coordination, local inference management, and a visual dashboard. A terminal client (Go + Bubble Tea) gives you a TUI for API access and license lookups.
 
@@ -263,6 +263,6 @@ Build your business, not your boilerplate.
 
 ---
 
-*RevealUI is MIT licensed (Pro packages are Fair Source, FSL-1.1-MIT) and available in [the repository](https://github.com/RevealUIStudio/revealui). Get started with `npx create-revealui`.*
+*RevealUI is MIT licensed (Pro packages are Fair Source, FSL-1.1-MIT) and available in [the repository](https://github.com/RevealUIStudio/revealui). Get started with `pnpm dlx create-revealui`.*
 
 *If you have questions, find a bug, or want to contribute, open an issue or reach out at founder@revealui.com.*

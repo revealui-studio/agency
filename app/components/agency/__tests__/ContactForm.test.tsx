@@ -39,19 +39,17 @@ describe('ContactForm', () => {
     expect(screen.getByLabelText(/Topic/)).toBeInTheDocument();
     expect(screen.getByLabelText(/Message/)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Send message' })).toBeInTheDocument();
-    expect(
-      screen.getByRole('option', { name: "I'm not sure which engagement fits" }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole('option', { name: 'General question' })).toBeInTheDocument();
     expect(screen.getByLabelText(/Topic/)).toHaveValue('general');
     expect(
       screen.getByText(/leave out passwords, API keys, and sensitive customer data/i),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole('option', { name: `${CONSULTATION.name} (${CONSULTATION.price})` }),
-    ).toBeInTheDocument();
+      screen.queryByRole('option', { name: new RegExp(`^${CONSULTATION.name}`) }),
+    ).not.toBeInTheDocument();
     expect(
       screen.getByRole('option', {
-        name: `${PILOT.name} (${PILOT.price}, includes 1 Adapter)`,
+        name: `${PILOT.name} (${PILOT.price})`,
       }),
     ).toBeInTheDocument();
     expect(
@@ -115,7 +113,7 @@ describe('ContactForm', () => {
       website: '',
     });
 
-    expect(await screen.findByText('Request received')).toBeInTheDocument();
+    expect(await screen.findByText('Message received')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: CONTACT_EMAIL })).toHaveAttribute(
       'href',
       `mailto:${CONTACT_EMAIL}`,
@@ -131,7 +129,7 @@ describe('ContactForm', () => {
 
     expect(await screen.findByText('Inbox is temporarily unavailable.')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Send message' })).toBeInTheDocument();
-    expect(screen.queryByText('Request received')).not.toBeInTheDocument();
+    expect(screen.queryByText('Message received')).not.toBeInTheDocument();
   });
 
   it('sends the honeypot to the endpoint and waits for its acceptance', async () => {
@@ -144,7 +142,7 @@ describe('ContactForm', () => {
     });
     fireEvent.click(screen.getByRole('button', { name: 'Send message' }));
 
-    expect(await screen.findByText('Request received')).toBeInTheDocument();
+    expect(await screen.findByText('Message received')).toBeInTheDocument();
     expect(mockSubmit).toHaveBeenCalledWith(
       expect.objectContaining({ website: 'https://spam.example' }),
     );

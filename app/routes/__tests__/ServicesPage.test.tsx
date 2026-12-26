@@ -15,19 +15,27 @@ describe('ServicesPage', () => {
       </RouterProvider>,
     );
     expect(SERVICES_LEAD).toBe(
-      'Three paid offers for businesses hiring an AI consultant, and for teams whose own agents need an owner. You run it, or the Studio ships it with you. Book a Consultation, or see how a Pilot works.',
+      'Consultation, Pilot, and Launch are three separate ways to work with RevealUI Studio. Every offer has a written scope, a published price, and a clean handover so you never depend on an agency retainer.',
     );
     expect(screen.getByText(SERVICES_LEAD)).toBeInTheDocument();
-    expect(screen.getByRole('heading', { level: 1, name: 'Offers' })).toBeInTheDocument();
-    const eyebrow = screen.getByText('AI Agent Setup');
+    expect(
+      screen.getByRole('heading', {
+        level: 1,
+        name: 'Fixed-price implementation on infrastructure you own.',
+      }),
+    ).toBeInTheDocument();
+    const eyebrow = screen.getByText('Services');
     expect(eyebrow.nextElementSibling).toBe(
-      screen.getByRole('heading', { level: 1, name: 'Offers' }),
+      screen.getByRole('heading', {
+        level: 1,
+        name: 'Fixed-price implementation on infrastructure you own.',
+      }),
     );
-    expect(screen.getAllByText('AI Agent Setup')).toHaveLength(1);
+    expect(screen.queryByText('AI Agent Setup')).not.toBeInTheDocument();
     const text = container.textContent ?? '';
     expect(text).not.toMatch(/done.for.you|managed|handed over on your accounts/i);
     expect(text).toContain(
-      'Pilot and Launch each include setup on one domain. Each extra domain is $297.',
+      'Pilot and Launch each include setup on one domain. Each extra domain is $297',
     );
     expect(text).not.toMatch(/Stage B|Pro Perpetual|\u2014|\u2013/);
   });

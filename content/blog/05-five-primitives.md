@@ -209,7 +209,7 @@ Offers are what turns your software from a project into a business. RevealUI's o
 
 ### License keys: JWTs signed with Ed25519
 
-License keys are JWT tokens signed with EdDSA (Ed25519). The payload contains the tier, customer ID, domain restrictions, site and user limits, and an optional perpetual flag. The private key signs; the public key verifies. This means license verification can happen offline, without calling home to a license server.
+License keys are JWT tokens signed with EdDSA (Ed25519). The payload contains the tier, customer ID, domain restrictions, site and user limits, and an optional flag for one-time licenses. The private key signs; the public key verifies. This means license verification can happen offline, without calling home to a license server.
 
 ```typescript
 // packages/core/src/license.ts
@@ -227,7 +227,7 @@ const licensePayloadSchema = z.object({
 });
 ```
 
-Perpetual licenses omit the `exp` claim entirely. They are valid forever unless explicitly revoked in the database.
+One-time licenses, such as RevealUI Owner Edition, omit the `exp` claim entirely. They stay valid unless explicitly revoked in the database.
 
 ### Feature gating
 
@@ -269,7 +269,7 @@ RevealUI supports three billing models simultaneously:
 
 1. **Subscriptions** -- Monthly recurring charges via the payments processor. Standard for SaaS.
 2. **Agent credits** -- Usage-based metering for AI tasks. Pro tier gets 10,000 tasks/month, Max gets 50,000, Enterprise is unlimited. Reporting overage to payments processor usage meters is in development. During early access, usage is tracked but not billed.
-3. **Perpetual licenses** -- One-time purchase, own forever, with an optional annual support renewal. The license JWT has no expiration, and the system tracks `supportExpiresAt` separately from the license validity.
+3. **Owner Edition** -- One-time, self-hosted license for your domain, with an optional annual renewal for updates and support. The license JWT has no expiration, and the system tracks `supportExpiresAt` separately from the license validity.
 
 ### License verification API
 
@@ -499,7 +499,7 @@ AI agents authenticate through the People system (session cookies or API keys). 
 
 ## The Compound Effect
 
-Any one of these primitives can be built in a weekend with the right libraries. But the compound effect of all five, pre-integrated and tested together, is what turns months of boilerplate into a single `npx create-revealui`.
+Any one of these primitives can be built in a weekend with the right libraries. But the compound effect of all five, pre-integrated and tested together, is what turns months of boilerplate into a single `pnpm dlx create-revealui`.
 
 The five primitives are not independent features. They are a directed graph:
 

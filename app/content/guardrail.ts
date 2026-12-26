@@ -6,4 +6,4 @@
 export const GUARDRAIL_HEADING = 'Guardrail agent (template)' as const;
 
 export const GUARDRAIL_BODY =
-  'The Guardrail template checks configured claims and records enforcement results. Lane ownership and pricing fields are illustrative; they are not enforced controls. We review the controls needed for your workflow when scoping Pilot or Launch.' as const;
+  'The Guardrail template checks configured claims and records enforcement results inside your action log. Example lane ownership and pricing fields are illustrative rather than automatic controls. During Pilot or Launch scoping, we review which concrete checks and human approval gates your workflow actually requires.' as const;

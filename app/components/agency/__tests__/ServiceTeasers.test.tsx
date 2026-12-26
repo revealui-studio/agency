@@ -11,19 +11,19 @@ describe('ServiceTeasers', () => {
     expect(screen.getByText(CONSULTATION.name)).toBeInTheDocument();
     expect(screen.getByText(PILOT.name)).toBeInTheDocument();
     expect(screen.getByText(LAUNCH.name)).toBeInTheDocument();
-    expect(screen.getByText(CONSULTATION.price)).toBeInTheDocument();
+    expect(screen.getByText(`${CONSULTATION.price}/hr`)).toBeInTheDocument();
     expect(screen.getByText(PILOT.price)).toBeInTheDocument();
     expect(screen.getByText(LAUNCH.price)).toBeInTheDocument();
-    expect(screen.getByText(CARE.name)).toBeInTheDocument();
-    expect(screen.getByText(CARE.price)).toBeInTheDocument();
-    expect(document.getElementById(CARE.id)).not.toBeNull();
+    expect(screen.getByText(`${CARE.name} (${CARE.price}, optional)`)).toBeInTheDocument();
+
+    expect(document.getElementById(`addon-${CARE.id}`)).not.toBeNull();
     expect(screen.queryByText('Fleet Stamp')).not.toBeInTheDocument();
     expect(screen.queryByText('Custom Build')).not.toBeInTheDocument();
     expect(screen.queryByText('AI Integration')).not.toBeInTheDocument();
     expect(screen.queryByText(/written plan/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/\bdemo\b/i)).not.toBeInTheDocument();
-    expect(container.textContent ?? '').toContain(LAUNCH.payment);
-    expect(container.textContent ?? '').toContain(PILOT.payment);
+    expect(container.textContent ?? '').toContain('Half to start, half on delivery');
+    expect(container.textContent ?? '').toContain('Fixed invoice after scope is agreed');
     expect(container.textContent ?? '').not.toMatch(/four tests/i);
     expect(container.textContent ?? '').not.toMatch(/first half back/i);
     expect(container.textContent ?? '').not.toMatch(/keep the stack/i);

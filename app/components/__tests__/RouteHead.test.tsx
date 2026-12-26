@@ -89,8 +89,8 @@ describe('RouteHead', () => {
     const head = headForPathname('/');
     expectHead(head);
     expect(head.title).toBe(HOME_DOCUMENT_TITLE);
-    expect(head.ogTitle).toBe('AI agents that answer, book and follow up for your business');
-    expect(head.h1Variant).toBe('h1-studio-outcome-20261207');
+    expect(head.ogTitle).toBe('We build where your AI agents run, and hand you the keys.');
+    expect(head.h1Variant).toBe('h1-studio-keys-20261226');
     expect(head.canonicalHref).toBe('https://revealuistudio.com/');
   });
 

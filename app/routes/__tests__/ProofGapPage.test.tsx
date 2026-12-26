@@ -60,7 +60,7 @@ describe('ProofGapPage', () => {
     expect(text).not.toMatch(/instant ROI/i);
     expect(text).not.toMatch(/limited (spots|time)|act now|sale ends/i);
     expect(screen.getByRole('heading', { name: PROOF_GAP_OFFER_NAME })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Download the free checklist PDF' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'Download the PDF' })).toHaveAttribute(
       'href',
       PROOF_GAP_PDF_HREF,
     );
@@ -82,7 +82,11 @@ describe('ProofGapPage', () => {
       expect(mockSubmit).toHaveBeenCalledTimes(1);
     });
     expect(await screen.findByText(PROOF_GAP_THANKS_TITLE)).toBeInTheDocument();
-    const pdf = screen.getByRole('link', { name: 'Download the PDF' });
+    const pdf =
+      screen
+        .getAllByRole('link', { name: 'Download the PDF' })
+        .find((link) => link.closest('form') === null) ??
+      screen.getAllByRole('link', { name: 'Download the PDF' })[0];
     expect(pdf).toHaveAttribute('href', PROOF_GAP_PDF_HREF);
     expect(screen.queryByRole('link', { name: 'Book a 30-minute intro' })).not.toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Book a Consultation' })).toHaveAttribute(

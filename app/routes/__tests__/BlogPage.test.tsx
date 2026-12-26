@@ -35,7 +35,8 @@ describe('Studio blog routes', () => {
     expect(screen.getByText(STUDIO_BLOG_HOME_SUB)).toBeInTheDocument();
     const docs = screen.getByRole('link', { name: 'RevealUI docs' });
     expect(docs).toHaveAttribute('href', 'https://docs.revealui.com');
-    expect(docs.parentElement?.textContent).toBe(BLOG_DOCS_BOUNDARY);
+    expect(docs.parentElement?.textContent).toContain(BLOG_DOCS_BOUNDARY);
+    expect(screen.getByRole('link', { name: 'RSS Feed' })).toHaveAttribute('href', '/rss.xml');
     const essay = screen.getByRole('link', {
       name: 'The open runtime for forward-deployed agent work',
     });

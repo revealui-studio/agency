@@ -2,8 +2,8 @@ import '@testing-library/jest-dom/vitest';
 import { Router, RouterProvider } from '@revealui/router';
 import { cleanup, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
-import { Footer } from '@/components/Footer';
-import { CONTACT_EMAIL, DOCS_URL, STUDIO_LEGAL_NAME } from '@/lib/site';
+import { FOOTER_BRAND_SUMMARY, Footer } from '@/components/Footer';
+import { CONTACT_EMAIL, DOCS_URL, PRODUCT_SITE_URL, STUDIO_LEGAL_NAME } from '@/lib/site';
 
 afterEach(cleanup);
 
@@ -16,6 +16,8 @@ function renderFooter() {
     { path: '/cookies', component: () => null },
     { path: '/terms', component: () => null },
     { path: '/blog', component: () => null },
+    { path: '/services', component: () => null },
+    { path: '/process', component: () => null },
   ]);
   window.history.pushState({}, '', '/');
   return render(
@@ -35,12 +37,20 @@ describe('Footer (agency)', () => {
     expect(blog.getAttribute('href')).not.toBe(DOCS_URL);
     const checklist = screen.getByRole('link', { name: 'Proof-gap checklist' });
     expect(checklist).toHaveAttribute('href', '/proof-gap');
+    expect(screen.getByRole('link', { name: 'Services' })).toHaveAttribute('href', '/services');
+    expect(screen.getByRole('link', { name: 'Process' })).toHaveAttribute('href', '/process');
+    expect(screen.getByRole('link', { name: 'RevealUI Software' })).toHaveAttribute(
+      'href',
+      PRODUCT_SITE_URL,
+    );
     expect(screen.queryByRole('link', { name: /docs\.revealui\.com/i })).not.toBeInTheDocument();
     const emails = screen.getAllByRole('link', { name: CONTACT_EMAIL });
     expect(emails).toHaveLength(1);
     expect(emails[0]).toHaveAttribute('href', `mailto:${CONTACT_EMAIL}`);
     const text = container.textContent ?? '';
-    expect(text).not.toMatch(/RevealUI Studio/);
+    // 2027 rewrite: the footer brand summary names RevealUI Studio once.
+    expect(text.match(/RevealUI Studio/g) ?? []).toHaveLength(1);
+    expect(text).toContain(FOOTER_BRAND_SUMMARY);
     expect(text).not.toMatch(/\bLLC\b/);
     expect(text).not.toMatch(
       /Working session|Written plan|Architecture artifact|Launch package|Fleet/i,

@@ -28,7 +28,7 @@ When you build a SaaS product today, the acquisition funnel looks something like
 
 Now consider what happens when a developer asks an AI model provider, "What platform has billing built in and supports MCP?" The agent does not open a browser. It does not read your hero banner. It does not care about your gradient backgrounds or testimonial carousel. It searches structured data sources -- package registries, OpenAPI specs, Agent Cards, tool definitions -- and evaluates them programmatically.
 
-This is not a hypothetical future. Industry coverage and analyst forecasts in 2025–2026 have consistently put autonomous AI agents on the path to becoming primary consumers of web APIs and structured data, with adoption projections in the tens of percent of enterprise applications and the agent-economy total addressable market growing at high double-digit rates year-over-year. (Specific figures cycle quickly; treat the directional signal as the durable claim, not the exact percentages.)
+This is not a hypothetical future. Industry coverage and analyst forecasts in 2025 to 2026 have consistently put autonomous AI agents on the path to becoming primary consumers of web APIs and structured data, with adoption projections in the tens of percent of enterprise applications and the agent-economy total addressable market growing at high double-digit rates year-over-year. (Specific figures cycle quickly; treat the directional signal as the durable claim, not the exact percentages.)
 
 The traditional marketing funnel is not going away. But it is being supplemented by a parallel funnel:
 
@@ -119,14 +119,14 @@ Four protocols converge to create the agent-first web. Each solves a different p
 
 | Protocol | Created by | Governed by | Purpose | RevealUI implementation |
 |---|---|---|---|---|
-| **A2A** (Agent-to-Agent) | Open protocol | Linux Foundation (Agentic AI Foundation) | Agents discover and delegate work to other agents | Agent Cards at `/.well-known/agent.json`. `POST /a2a` advertises `tasks/send`; the handler currently chats or stubs rather than a full task lifecycle |
+| **A2A** (Agent-to-Agent) | Open protocol | Linux Foundation | Agents discover and delegate work to other agents | Agent Cards at `/.well-known/agent.json`. `POST /a2a` advertises `tasks/send`; the handler currently chats or stubs rather than a full task lifecycle |
 | **MCP** (Model Context Protocol) | Published standard | Open standard | Agents use tools exposed by MCP servers | 14 first-party MCP servers: a payments processor, a database, and a hosting provider, plus Code Validator, Playwright, Next.js DevTools, and RevealUI-internal servers for content, email, memory, payments, and docs, the contracts introspection server, and the adapter base class |
 | **x402** (HTTP 402 Payment Required) | Open protocol | Open standard | Internet-native micropayments for machine-to-machine commerce | Per-call USDC payments on Base, a payment facilitator, marketplace payment proxy |
 | **OpenAPI** | OpenAPI Initiative | Linux Foundation | Machine-readable API descriptions | Auto-generated from Hono route definitions with Zod schemas |
 
 ### A2A: How agents find and talk to each other
 
-The Agent-to-Agent protocol, now stewarded by the Linux Foundation's Agentic AI Foundation, defines how agents discover each other and delegate tasks. The core primitive is the **Agent Card** -- a JSON document at a well-known URL that describes what an agent can do.
+The Agent-to-Agent protocol, now stewarded by the Linux Foundation, defines how agents discover each other and delegate tasks. The core primitive is the **Agent Card** -- a JSON document at a well-known URL that describes what an agent can do.
 
 RevealUI advertises an Agent Card and accepts JSON-RPC at `POST /a2a`. Discovery is public. `tasks/send` is advertised; the handler currently chats or stubs rather than running a full A2A 1.0 lifecycle. An external agent can:
 
@@ -290,7 +290,7 @@ curl -s https://your-api.example.com/.well-known/marketplace.json | jq '.servers
 
 **Step 4: Add `AGENTS.md` to your repository.**
 
-The Agentic AI Foundation (the same organization governing A2A) has standardized the `AGENTS.md` file as the equivalent of `README.md` for AI coding agents. It tells AI code editors how to work with your codebase: what the project does, how to build and test it, what conventions to follow.
+The Linux Foundation, through the same project that governs A2A, has standardized the `AGENTS.md` file as the equivalent of `README.md` for AI coding agents. It tells AI code editors how to work with your codebase: what the project does, how to build and test it, what conventions to follow.
 
 RevealUI already has a project instructions file that serves this purpose. An `AGENTS.md` in your repository root makes the same information available to all coding agents, not just one code editor.
 

@@ -19,8 +19,10 @@ import {
   type Outcome,
   PLACES_OPTIONS,
   type Places,
+  QUOTE_CALCULATOR_FOOTER_NOTE,
   QUOTE_CALCULATOR_HEADING,
   QUOTE_CALCULATOR_LEAD,
+  QUOTE_CALCULATOR_LEAD_LINK,
   QUOTE_INTRO_LINE,
   QUOTE_OWNERSHIP,
 } from '@/lib/quote';
@@ -94,7 +96,18 @@ export function QuoteCalculator() {
           <h2 className="mt-4 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
             {QUOTE_CALCULATOR_HEADING}
           </h2>
-          <p className="mt-4 text-base text-muted-foreground">{QUOTE_CALCULATOR_LEAD}</p>
+          <p className="mt-4 text-base text-muted-foreground">
+            {QUOTE_CALCULATOR_LEAD}{' '}
+            <a
+              href={QUOTE_CALCULATOR_LEAD_LINK.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-foreground hover:underline"
+            >
+              {QUOTE_CALCULATOR_LEAD_LINK.label}
+            </a>
+            .
+          </p>
         </div>
 
         <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-2">
@@ -254,6 +267,7 @@ export function QuoteCalculator() {
             </div>
           </aside>
         </div>
+        <p className="mt-8 text-sm text-muted-foreground">{QUOTE_CALCULATOR_FOOTER_NOTE}</p>
       </div>
     </section>
   );

@@ -9,7 +9,6 @@ import {
   CONSULTATION_DELIVERABLE,
   LAUNCH,
   PILOT,
-  PILOT_CREDIT_LINE,
   PUBLIC_OFFERS,
 } from '@/lib/engagements';
 import { CONSULTATION_BOOK_PATH, CONTACT_EMAIL } from '@/lib/site';
@@ -55,13 +54,13 @@ describe('ProcessPage', () => {
 
     expect(text).toContain(CONSULTATION_DELIVERABLE);
     expect(text).toContain('Implementation and ongoing support are separate engagements');
-    expect(text).toContain('RevealUI set up on one domain, with 1 Adapter');
-    expect(text).toContain(PILOT_CREDIT_LINE);
+    expect(text).toContain('RevealUI set up on one domain with 1 Adapter');
+    expect(text).toContain('100% of the Pilot price credits toward Launch within 45 days');
     expect(text).toContain(CARE.price);
     expect(document.getElementById(CARE.id)).not.toBeNull();
     expect(text).toContain('Architecture work');
-    expect(text).toContain(PILOT.payment);
-    expect(text).toContain(LAUNCH.payment);
+    expect(text).toContain('You own and run the setup.');
+    expect(text).toContain('Half paid to start, half paid on delivery.');
   });
 
   it('keeps the 30-minute intro off the page and keeps the email and Consultation link', () => {
@@ -94,7 +93,7 @@ describe('ProcessPage', () => {
     expect(text).not.toMatch(/first half back/i);
     expect(text).not.toMatch(/keep the stack/i);
     expect(text).not.toMatch(/make-good/i);
-    expect(text).toContain('Half now, half on delivery.');
+    expect(text).toContain('Half paid to start, half paid on delivery.');
     expect(text).not.toMatch(/\$25,?000|\$50,?000/);
     expect(text).not.toMatch(/limited (spots|time)|act now|discount|sale ends/i);
   });
@@ -110,11 +109,11 @@ describe('ProcessPage', () => {
     expect(screen.getByRole('heading', { name: GUARDRAIL_HEADING })).toBeInTheDocument();
     expect(text).toContain(GUARDRAIL_BODY);
     expect(text).toContain(
-      'We review the controls needed for your workflow when scoping Pilot or Launch',
+      'During Pilot or Launch scoping, we review which concrete checks and human approval gates',
     );
     expect(text).toContain(ADAPTER.price);
-    expect(text).toContain('Not sold alone');
-    expect(text).toContain('they are not enforced controls');
+    expect(text).toContain('never sold alone');
+    expect(text).toContain('illustrative rather than automatic controls');
     expect(document.getElementById('guardrail-agent')).not.toBeNull();
 
     expect(text).not.toMatch(/\$3,?500/);

@@ -10,15 +10,15 @@ import {
 import type { FormEvent } from 'react';
 import { useState } from 'react';
 import { submitContact } from '@/lib/api';
-import { CARE, CARE_PUBLIC_LABEL, CONSULTATION, LAUNCH, PILOT } from '@/lib/engagements';
+import { CARE, CARE_PUBLIC_LABEL, LAUNCH, PILOT } from '@/lib/engagements';
 import { CONTACT_EMAIL } from '@/lib/site';
 
 const topics = [
-  { value: CONSULTATION.id, label: `${CONSULTATION.name} (${CONSULTATION.price})` },
-  { value: PILOT.id, label: `${PILOT.name} (${PILOT.price}, includes 1 Adapter)` },
+  { value: PILOT.id, label: `${PILOT.name} (${PILOT.price})` },
   { value: LAUNCH.id, label: `${LAUNCH.name} (${LAUNCH.price})` },
   { value: CARE.id, label: CARE_PUBLIC_LABEL },
-  { value: 'general', label: "I'm not sure which engagement fits" },
+  { value: 'proof-gap-review', label: 'Proof-gap checklist review' },
+  { value: 'general', label: 'General question' },
 ] as const;
 
 /** Allowed topic values — defends the payload if formData.topic is ever off-list. */
@@ -86,9 +86,9 @@ export function ContactForm() {
 
   if (status === 'success') {
     return (
-      <Callout variant="success" title="Request received">
+      <Callout variant="success" title="Message received">
         <p className="text-sm">
-          We reply within 1 business day. If you haven&apos;t heard back, email{' '}
+          Joshua replies within 1 business day. If your note is time-sensitive, email{' '}
           <a
             href={`mailto:${CONTACT_EMAIL}`}
             className="font-semibold text-foreground hover:underline"
@@ -184,7 +184,7 @@ export function ContactForm() {
           onBlur={() => handleBlur('message')}
           aria-invalid={fieldErrors.message ? true : undefined}
           invalid={!!fieldErrors.message}
-          placeholder="What do you want your workflow to do, and what is getting in the way?"
+          placeholder="Tell us the one workflow you want running on your own domain, which tool categories it touches, and your rough timeline."
         />
       </FormField>
 

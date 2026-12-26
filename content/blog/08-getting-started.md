@@ -35,7 +35,7 @@ Before you begin, make sure you have the following installed and ready:
 Run the `create-revealui` initializer:
 
 ```bash
-npx create-revealui@latest my-business
+pnpm dlx create-revealui@latest my-business
 ```
 
 The CLI walks you through an 8-step setup wizard:
@@ -92,7 +92,7 @@ Now enter your project:
 cd my-business
 ```
 
-> **Tip:** You can skip all prompts and use defaults with `npx create-revealui@latest my-business -y`. You can also pre-select a template: `npx create-revealui@latest my-business --template e-commerce`.
+> **Tip:** You can skip all prompts and use defaults with `pnpm dlx create-revealui@latest my-business -y`. You can also pre-select a template: `pnpm dlx create-revealui@latest my-business --template e-commerce`.
 
 ---
 

@@ -20,10 +20,9 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 
-const HEADLINE =
-  'AI agents that answer, book and follow up for your business, set up on your own domain.';
-const HEADLINE_ROW_1 = 'AI agents that answer, book and follow up for';
-const HEADLINE_ROW_2 = 'your business, set up on your own domain.';
+const HEADLINE = 'We build where your AI agents run, and hand you the keys.';
+const HEADLINE_ROW_1 = 'We build where your AI agents run,';
+const HEADLINE_ROW_2 = 'and hand you the keys.';
 const SKU_LINE =
   'Consultation $300/hr, Pilot $3,997 (includes 1 Adapter), Launch $14,500 (up to 3 Adapters), Care $1,997/mo';
 const SKU_ROW_1 = 'Consultation $300/hr, Pilot $3,997 (includes 1 Adapter),';

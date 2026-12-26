@@ -5,6 +5,7 @@ import { Hero } from '@/components/agency/Hero';
 import { HomeSections } from '@/components/agency/HomeSections';
 import { QuoteCalculator } from '@/components/agency/QuoteCalculator';
 import { RevealFleet } from '@/components/agency/RevealFleet';
+import { ServiceTeasers } from '@/components/agency/ServiceTeasers';
 import { TrustRoadmap } from '@/components/agency/TrustRoadmap';
 import { WhoStudioIsFor } from '@/components/agency/WhoStudioIsFor';
 import { CONSULTATION_BOOK_PATH, CONTACT_EMAIL } from '@/lib/site';
@@ -21,6 +22,7 @@ export function HomePage() {
     <>
       <Hero />
       <HomeSections />
+      <ServiceTeasers />
       <WhoStudioIsFor />
       <RevealFleet />
       <QuoteCalculator />

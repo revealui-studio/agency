@@ -1,18 +1,27 @@
 import { Link } from '@revealui/router';
 import { BlogDocsBoundary } from '@/components/BlogDocsBoundary';
 import { formatBlogDate, publishedBlogPosts } from '@/data/blog';
-import { STUDIO_BLOG_HOME_H1, STUDIO_BLOG_HOME_SUB } from '@/lib/blog-copy';
+import { STUDIO_BLOG_FEED_PATH, STUDIO_BLOG_HOME_H1, STUDIO_BLOG_HOME_SUB } from '@/lib/blog-copy';
 
 export function BlogPage() {
   return (
     <>
       <section className="bg-background py-16 sm:py-24">
         <div className="mx-auto max-w-3xl px-6">
+          <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-primary">
+            Field notes
+          </p>
           <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
             {STUDIO_BLOG_HOME_H1}
           </h1>
           <p className="mt-6 text-lg text-muted-foreground">{STUDIO_BLOG_HOME_SUB}</p>
-          <p className="mt-4 text-base text-muted-foreground">
+          <p className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-base text-muted-foreground">
+            <a
+              href={STUDIO_BLOG_FEED_PATH}
+              className="font-semibold text-foreground hover:underline"
+            >
+              RSS Feed
+            </a>
             <BlogDocsBoundary />
           </p>
         </div>

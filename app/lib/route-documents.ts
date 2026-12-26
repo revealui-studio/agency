@@ -16,7 +16,6 @@ import {
 } from '../content/proof-gap.ts';
 import { publishedCases } from '../data/cases/index.ts';
 import { publishedPress } from '../data/press/index.ts';
-import { STUDIO_BLOG_HOME_H1, STUDIO_BLOG_HOME_SUB } from './blog-copy.ts';
 import { CONSULTATION_CANCEL, CONSULTATION_SUCCESS } from './consultation-buyer.ts';
 import {
   HOME_DOCUMENT_TITLE,
@@ -102,33 +101,34 @@ const ROUTE_SPECS: readonly RouteSpec[] = [
   },
   {
     path: '/services',
-    title: 'AI Consulting: Consultation, Pilot, Launch | RevealUI Studio',
+    title: 'Services: Consultation, Pilot, Launch, and Care | RevealUI Studio',
     description:
-      'Consultation, Pilot and Launch on a self-hosted AI agent runtime you own. An AI consultant hands you a runbook and a local action log.',
+      'Fixed-price AI agent implementation on your own domain. Compare Consultation ($300/hr), Pilot ($3,997), Launch ($14,500), and optional Care ($1,997/mo).',
   },
   {
     path: '/process',
-    title: 'How We Set Up AI Agents for Your Business | RevealUI Studio',
+    title: 'How We Set Up AI Agents on Your Domain | RevealUI Studio',
     description:
-      'Consultation, Pilot and Launch are three separate services from RevealUI Studio, on a self-hosted AI agent runtime you own, with a runbook and a local action log.',
+      'See what you send, what you get back, how long each offer takes, and what happens next across Consultation, Pilot, Launch, and optional Care.',
   },
   {
     path: '/blog',
-    title: `${STUDIO_BLOG_HOME_H1} | RevealUI Studio`,
-    description: STUDIO_BLOG_HOME_SUB,
+    title: 'Blog | RevealUI Studio',
+    description:
+      'Field notes on self-hosted AI agent runtimes, verifiable action logs, human approval gates, and building software you actually own.',
     feed: true,
   },
   {
     path: '/about',
-    title: 'Joshua Vaughn, Applied AI Engineer | RevealUI Studio',
+    title: 'About RevealUI Studio | Built by Joshua Vaughn',
     description:
-      'Joshua Vaughn, applied AI engineer. Builds RevealUI, a self-hosted AI agent runtime, and sets up AI agents for businesses and teams whose agents need an owner.',
+      'RevealUI Studio is a founder-led implementation studio run by Joshua Vaughn. We set up self-hosted AI agent runtimes on your own domain and hand over the keys cleanly.',
   },
   {
     path: '/consultation/book',
     title: 'Book a Consultation | RevealUI Studio',
     description:
-      'Book a paid Consultation with RevealUI Studio, on a video call, to scope the work.',
+      'Book a paid Consultation of 1 to 8 hours on a video call ($300/hr) to scope your self-hosted AI agent setup. Weekday slots in Eastern Time.',
   },
   {
     path: '/consultation/book/success',
@@ -145,7 +145,8 @@ const ROUTE_SPECS: readonly RouteSpec[] = [
   {
     path: '/contact',
     title: 'Contact | RevealUI Studio',
-    description: 'Book a Consultation, or email founder@revealui.com.',
+    description:
+      'Reach Joshua Vaughn at RevealUI Studio with questions about Consultation, Pilot, Launch, or Care. Replies within 1 business day.',
   },
   {
     path: PROOF_GAP_PATH,

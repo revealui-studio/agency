@@ -1,17 +1,16 @@
 import '@testing-library/jest-dom/vitest';
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { RevealFleet } from '@/components/agency/RevealFleet';
+import { BUILT_ON_HEADING, RevealFleet } from '@/components/agency/RevealFleet';
 import { CONSULTATION, LAUNCH, PILOT } from '@/lib/engagements';
-import { FLEET_NAME } from '@/lib/fleet';
 import { PRODUCT_SITE_URL } from '@/lib/site';
 
 describe('RevealFleet', () => {
-  it('names the family, leads with RevealUI, and links to the product site', () => {
+  it('names RevealUI and links to the product site', () => {
     render(<RevealFleet />);
-    expect(screen.getByRole('heading', { level: 2, name: FLEET_NAME })).toBeInTheDocument();
-    expect(screen.getByText(/family of software behind/)).toBeInTheDocument();
-    const product = screen.getByRole('link', { name: 'RevealUI on revealui.com' });
+    expect(screen.getByRole('heading', { level: 2, name: BUILT_ON_HEADING })).toBeInTheDocument();
+    expect(screen.getByText(/self-hosted AI agent runtime/)).toBeInTheDocument();
+    const product = screen.getByRole('link', { name: 'Explore RevealUI on revealui.com' });
     expect(product).toHaveAttribute('href', PRODUCT_SITE_URL);
   });
 
@@ -23,7 +22,7 @@ describe('RevealFleet', () => {
     expect(text).toContain(PILOT.name);
     expect(text).not.toContain(PILOT.price);
     expect(text).toContain(LAUNCH.name);
-    expect(text).toContain('Product licenses are separate');
+    expect(text).toContain('Software licenses, including RevealUI Owner Edition');
     expect(text).not.toMatch(/\$49/);
     expect(text).not.toMatch(/\$99/);
     expect(text).not.toMatch(/Pro Perpetual/);
@@ -35,7 +34,7 @@ describe('RevealFleet', () => {
     const { container } = render(<RevealFleet />);
     const text = container.textContent ?? '';
     expect(text).not.toContain('\u2014');
-    expect(text).toMatch(/RevealFleet/);
+    expect(text).not.toMatch(/RevealFleet/);
     expect(text).not.toMatch(/written plan/i);
     expect(text).not.toMatch(/\bSpec\b/);
     expect(text).not.toMatch(/RevForge|RevKit|RevDev|Agency Perpetual/);
