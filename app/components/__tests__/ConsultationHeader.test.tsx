@@ -34,7 +34,12 @@ describe('consultation book chrome', () => {
       CONSULTATION_BOOK_PATH,
     );
     expect(screen.queryByRole('link', { name: 'Book a 30-minute intro' })).not.toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Process' })).toBeInTheDocument();
+    const processLinks = screen.getAllByRole('link', { name: 'Process' });
+    expect(processLinks.length).toBeGreaterThanOrEqual(1);
+    for (const link of processLinks) expect(link).toHaveAttribute('href', '/process');
+    const servicesLinks = screen.getAllByRole('link', { name: 'Services' });
+    expect(servicesLinks.length).toBeGreaterThanOrEqual(1);
+    for (const link of servicesLinks) expect(link).toHaveAttribute('href', '/services');
     expect(screen.queryByText('Consultation')).not.toBeInTheDocument();
   });
 
@@ -52,7 +57,18 @@ describe('consultation book chrome', () => {
         screen.queryByRole('link', { name: 'Book a 30-minute intro' }),
       ).not.toBeInTheDocument();
       expect(screen.queryByRole('link', { name: 'Quote' })).not.toBeInTheDocument();
-      expect(screen.queryByRole('link', { name: 'Process' })).not.toBeInTheDocument();
+      const header = document.querySelector('header');
+      expect(header).not.toBeNull();
+      expect(
+        Array.from(header?.querySelectorAll('a') ?? []).map((a) => a.textContent),
+      ).not.toContain('Process');
+      expect(screen.getByRole('link', { name: 'Back to Process' })).toHaveAttribute(
+        'href',
+        '/process',
+      );
+      expect(
+        Array.from(header?.querySelectorAll('a') ?? []).map((a) => a.textContent),
+      ).not.toContain('Services');
       const home = screen.getByRole('link', { name: /RevealUI Studio/i });
       expect(home).toHaveAttribute('href', '/');
       expect(home.querySelector('img')).toHaveAttribute('src', '/revealui-mark.svg');

@@ -6,10 +6,10 @@
  * The Studio blog stays on this site. Setup steps live in the RevealUI docs.
  */
 
-export const STUDIO_BLOG_HOME_H1 = 'Own the stack. Keep the receipts.';
+export const STUDIO_BLOG_HOME_H1 = 'Notes from building and running self-hosted AI agents.';
 
 export const STUDIO_BLOG_HOME_SUB =
-  'Studio writes for technical founders and small agencies who already run agents. Existing tools report in. You keep the stack. Need setup steps? Read the RevealUI docs.';
+  'Architecture decisions, governance lessons, and practical writeups on running agents inside real business accounts without giving up ownership.';
 
 /** Channel title and alternate-link title for the Studio blog feed. */
 export const STUDIO_BLOG_FEED_TITLE = 'RevealUI Studio Blog';

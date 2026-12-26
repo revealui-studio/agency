@@ -33,7 +33,7 @@ function CircuitRMark(): React.JSX.Element {
 export function ConsultationHeader(): React.JSX.Element {
   return (
     <header className="sticky top-0 z-40 w-full border-b border-border bg-background">
-      <div className="mx-auto flex h-14 max-w-3xl items-center px-4 sm:px-6">
+      <div className="mx-auto flex h-14 max-w-3xl items-center justify-between gap-4 px-4 sm:px-6">
         <Link to="/" className="flex min-w-0 items-center gap-3">
           <CircuitRMark />
           <span className="min-w-0">
@@ -42,6 +42,12 @@ export function ConsultationHeader(): React.JSX.Element {
             </span>
             <span className="block truncate text-xs text-muted-foreground">Consultation</span>
           </span>
+        </Link>
+        <Link
+          to="/process"
+          className="shrink-0 text-sm font-semibold text-muted-foreground hover:text-foreground transition-colors"
+        >
+          Back to Process
         </Link>
       </div>
     </header>

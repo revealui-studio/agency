@@ -1,30 +1,25 @@
 import { AI_AGENT_SETUP_EYEBROW_CLASS, AI_AGENT_SETUP_LABEL } from '@/content/ai-agent-setup';
-import { ADAPTER_INCLUDED_ON_LAUNCH, CARE, CONSULTATION, LAUNCH, PILOT } from '@/lib/engagements';
 
 /**
- * Four home sections that follow the hero. Locked wording, 2026-12-07.
+ * Three home sections that follow the hero. 2027 rewrite, 2026-12-26.
+ * The offers block that follows is ServiceTeasers (id="offers").
  * No agency-capacity or overflow offer belongs here.
  */
 export const HOME_SECTIONS = [
   {
     id: 'start-with-one-job',
-    heading: 'Start with one job',
-    body: 'Answer new inquiries, book appointments, follow up on quotes. We pick one, scope it in writing, and build it on your accounts.',
+    heading: 'Start with one job that actually matters.',
+    body: 'Answer new inquiries, book appointments, or follow up on open quotes. Most teams stall when they try to automate ten workflows at once without clear permissions. We pick one concrete job, define where a human approves sends or payments, and build it directly inside your existing accounts.',
   },
   {
     id: 'take-it-to-production',
-    heading: 'Built it yourself? We take it to production.',
-    body: 'Your agent works on a good day. We connect it to your real systems, handle the edge cases, and write the runbook so someone owns it.',
+    heading: 'Built a prototype yourself? We take it to production.',
+    body: 'An agent that works in a local demo is only half the work. Production requires scoped credentials, clean error handling, approval boundaries, and a clear record of what ran yesterday. We connect your agent to your real systems, close the edge cases, and write the runbook so your team owns it cleanly.',
   },
   {
     id: 'you-own-it',
-    heading: 'You own it. You get a runbook and a local action log.',
-    body: 'It runs on your domain and your accounts. A person approves anything that sends money or messages, and you can read what the agent did yesterday.',
-  },
-  {
-    id: 'offers',
-    heading: `${CONSULTATION.name}, ${PILOT.name}, ${LAUNCH.name}`,
-    body: `A paid ${CONSULTATION.name} on a video call (${CONSULTATION.price}/hr) to scope it. A ${PILOT.name} (${PILOT.price}) on one domain with one Adapter. ${LAUNCH.name} (${LAUNCH.price}) with up to ${ADAPTER_INCLUDED_ON_LAUNCH} Adapters. ${CARE.name} (${CARE.price}) adds monitoring and incident help.`,
+    heading: 'You own the domain, the accounts, and the action log.',
+    body: 'Nothing is trapped inside a shared agency platform or a rented chatbot wrapper. Your runtime lives on your domain and your infrastructure. A person approves anything that sends money or messages, and you can inspect what your agent did at any time. When the engagement ends, you keep the code, the runbook, and the keys.',
   },
 ] as const;
 

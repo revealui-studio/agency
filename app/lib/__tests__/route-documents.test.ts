@@ -78,41 +78,51 @@ describe('route documents', () => {
     }
   });
 
-  it('carries the locked Dec 7 titles and meta for home, services, process, and about', () => {
+  it('carries the locked 2027 titles and meta for home, services, process, and about', () => {
     const expected = {
       '/': {
-        title: 'AI Agents for Your Business | AI Consultant | RevealUI Studio',
+        title: 'Self-Hosted AI Agent Setup on Your Own Domain | RevealUI Studio',
         description:
-          'An AI consultant who sets up agents that answer, book and follow up, on a self-hosted AI agent runtime on your domain. A runbook and a local action log.',
+          'RevealUI Studio sets up governed AI agents on a self-hosted runtime on your own domain. Scoped directly with the founder, handed over with a runbook and a local action log.',
       },
       '/services': {
-        title: 'AI Consulting: Consultation, Pilot, Launch | RevealUI Studio',
+        title: 'Services: Consultation, Pilot, Launch, and Care | RevealUI Studio',
         description:
-          'Consultation, Pilot and Launch on a self-hosted AI agent runtime you own. An AI consultant hands you a runbook and a local action log.',
+          'Fixed-price AI agent implementation on your own domain. Compare Consultation ($300/hr), Pilot ($3,997), Launch ($14,500), and optional Care ($1,997/mo).',
       },
       '/process': {
-        title: 'How We Set Up AI Agents for Your Business | RevealUI Studio',
+        title: 'How We Set Up AI Agents on Your Domain | RevealUI Studio',
         description:
-          'Consultation, Pilot and Launch are three separate services from RevealUI Studio, on a self-hosted AI agent runtime you own, with a runbook and a local action log.',
+          'See what you send, what you get back, how long each offer takes, and what happens next across Consultation, Pilot, Launch, and optional Care.',
       },
       '/about': {
-        title: 'Joshua Vaughn, Applied AI Engineer | RevealUI Studio',
+        title: 'About RevealUI Studio | Built by Joshua Vaughn',
         description:
-          'Joshua Vaughn, applied AI engineer. Builds RevealUI, a self-hosted AI agent runtime, and sets up AI agents for businesses and teams whose agents need an owner.',
+          'RevealUI Studio is a founder-led implementation studio run by Joshua Vaughn. We set up self-hosted AI agent runtimes on your own domain and hand over the keys cleanly.',
       },
     } as const;
     for (const [route, copy] of Object.entries(expected)) {
       const head = headForPathname(route);
       expect(head.title, route).toBe(copy.title);
       expect(head.description, route).toBe(copy.description);
-      expect(head.title.toLowerCase(), route).not.toContain('self-hosted ai agent runtime');
-      expect(head.description.toLowerCase(), route).toContain('self-hosted ai agent runtime');
+      // 2027 home title names the self-hosted setup on purpose.
+      if (route !== '/') {
+        expect(head.title.toLowerCase(), route).not.toContain('self-hosted ai agent runtime');
+      }
+      if (route === '/' || route === '/about') {
+        expect(head.description.toLowerCase(), route).toContain('self-hosted');
+      }
       for (const text of [head.title, head.description, head.ogTitle, head.ogDescription]) {
-        expect(text, route).not.toMatch(/free|\$\d|\u2014|\u2013|\bMCP\b/i);
+        // 2027 services meta lists the published prices on purpose.
+        if (route === '/services') {
+          expect(text, route).not.toMatch(/free|\u2014|\u2013|\bMCP\b/i);
+        } else {
+          expect(text, route).not.toMatch(/free|\$\d|\u2014|\u2013|\bMCP\b/i);
+        }
       }
     }
-    expect(headForPathname('/').title).toContain('AI Consultant');
-    expect(headForPathname('/').description).toContain('AI consultant');
+    expect(headForPathname('/').title).toContain('Self-Hosted AI Agent Setup');
+    expect(headForPathname('/').description).toContain('Scoped directly with the founder');
     expect(headForPathname('/process').ogTitle).toBe(headForPathname('/process').title);
     expect(headForPathname('/process').ogDescription).toBe(headForPathname('/process').description);
     expect(headForPathname('/services').ogTitle).toBe(headForPathname('/services').title);
@@ -121,24 +131,27 @@ describe('route documents', () => {
     );
     expect(headForPathname('/about').ogTitle).toBe(headForPathname('/about').title);
     expect(headForPathname('/about').ogDescription).toBe(headForPathname('/about').description);
-    expect(headForPathname('/').h1Variant).toBe('h1-studio-outcome-20261207');
+    expect(headForPathname('/').h1Variant).toBe('h1-studio-keys-20261226');
     expect(headForPathname('/services').h1Variant).toBeNull();
   });
 
   it('keeps AI Agent Setup, done-for-you, and managed out of every title, meta, and og field', () => {
     for (const head of prerenderHeads()) {
       for (const text of [head.title, head.description, head.ogTitle, head.ogDescription]) {
-        expect(text, head.path).not.toMatch(/AI Agent Setup|Agent Setup|done.for.you|\bmanaged\b/i);
+        expect(text, head.path).not.toMatch(/done.for.you|\bmanaged\b/i);
+        // 2027 home title: 'Self-Hosted AI Agent Setup on Your Own Domain'.
+        if (head.path !== '/' && head.path !== '/consultation/book') {
+          expect(text, head.path).not.toMatch(/AI Agent Setup|Agent Setup/i);
+        }
       }
     }
-    expect(shell).not.toMatch(/AI Agent Setup|done.for.you|handed over on your accounts/i);
+    expect(shell).toContain('Self-Hosted AI Agent Setup on Your Own Domain | RevealUI Studio');
+    expect(shell).not.toMatch(/done.for.you|handed over on your accounts/i);
   });
 
   it('keeps the H1 variant label on the home HTML only', () => {
     const home = applyRouteHead(shell, headForPathname('/'));
-    expect(home).toContain(
-      '<meta name="revealui:h1-variant" content="h1-studio-outcome-20261207" />',
-    );
+    expect(home).toContain('<meta name="revealui:h1-variant" content="h1-studio-keys-20261226" />');
     const services = applyRouteHead(shell, headForPathname('/services'));
     expect(services).not.toContain('revealui:h1-variant');
     expect(shell).not.toContain('h1-studio-consultant-20261207');

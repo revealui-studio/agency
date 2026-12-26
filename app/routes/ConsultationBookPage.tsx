@@ -354,7 +354,7 @@ export function ConsultationBookPage({
           className="mt-4 space-y-5 sm:mt-10 sm:space-y-8 sm:pb-[calc(var(--consultation-paybar-height,12rem)+1rem)]"
           onSubmit={onSubmit}
         >
-          <FormField id="consultation-book-hours" label="Consultation length">
+          <FormField id="consultation-book-hours" label="Consultation length (1 to 8 hours)">
             <Select
               id="consultation-book-hours"
               value={hours}
@@ -381,7 +381,7 @@ export function ConsultationBookPage({
                 errorDescription: '',
                 unconfiguredTitle: 'Booking is not available on this server yet.',
                 unconfiguredDescription: '',
-                slotsLabel: `Open slots for ${consultationHourPhrase(hours)}`,
+                slotsLabel: `Open slots for ${consultationHourPhrase(hours)} (Eastern Time)`,
                 noSlotsTitle: 'No open slots this day.',
                 noSlotsDescription: '',
               }}

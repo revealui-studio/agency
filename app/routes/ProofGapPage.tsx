@@ -1,6 +1,7 @@
 import { ProofGapForm } from '@/components/agency/ProofGapForm';
 import {
   PROOF_GAP_BULLETS,
+  PROOF_GAP_EYEBROW,
   PROOF_GAP_H1,
   PROOF_GAP_HOW_TO,
   PROOF_GAP_KNOWN_FOR,
@@ -107,7 +108,7 @@ export function ProofGapPage() {
       <section className="bg-background py-16 sm:py-24">
         <div className="mx-auto max-w-3xl px-6">
           <p className="text-sm font-semibold uppercase tracking-wider text-primary">
-            {PROOF_GAP_OFFER_NAME}
+            {PROOF_GAP_EYEBROW}
           </p>
           <h1 className="mt-4 text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
             {PROOF_GAP_H1}
@@ -134,7 +135,7 @@ export function ProofGapPage() {
               download
               className="inline-block font-semibold text-primary hover:underline"
             >
-              Download the free checklist PDF
+              Download the PDF
             </a>
             <h2 className="mt-10 text-2xl font-semibold text-foreground">
               Want help reviewing your checklist?

@@ -95,15 +95,17 @@ describe('buyer-facing tool names', () => {
 
   it('describes trust, process, and the proof gap by category', () => {
     const trust = read('app/content/trust.ts');
-    expect(trust).toContain('the database');
-    expect(trust).toContain('the hosting provider');
-    expect(trust).toContain('the payments processor');
+    expect(trust).toContain('database');
+    expect(trust).toContain('hosting');
+    expect(trust).toContain('payments processing');
     expect(trust).toContain('error telemetry');
-    expect(trust).toContain('Those reports cover the vendor, not RevealUI Studio.');
+    expect(trust).toContain('Those reports cover the underlying providers, not RevealUI Studio.');
 
     const process = read('app/routes/ProcessPage.tsx');
-    expect(process).toContain('hosting provider project');
-    expect(process).toContain('AI model provider key');
+    expect(process).toContain('hosting provider account');
+    expect(process.replace(/\s+/g, ' ')).toContain(
+      'model access (subscription, budget-capped API, or local inference)',
+    );
     const offers = read('app/lib/engagements.ts');
     expect(offers).toContain('on a video call');
     expect(offers).not.toContain('Google Meet');
@@ -271,19 +273,17 @@ describe('buyer-facing tool names', () => {
     });
     expect(hits).toEqual([]);
 
-    expect(servicesText).toContain(
-      'A paid session of 1 to 8 hours, on a video call, to scope your work.',
-    );
+    expect(servicesText).toContain('Consultation, Pilot, and Launch are three separate ways');
     expect(servicesText).toContain(CARE.name);
     expect(servicesText).toContain(CARE.price);
     expect(contactText).toContain(CARE_PUBLIC_LABEL);
     expect(homeText).toContain(CARE_PUBLIC_LABEL);
-    expect(homeText).toContain(PILOT_CREDIT_LINE);
+    expect(homeText).toContain('100% of the Pilot price credits toward Launch within 45 days');
     const processText = chunks.find((text) =>
       text.includes('Know what happens before the work starts.'),
     );
     expect(processText).toContain(CARE.price);
-    expect(processText).toContain(PILOT_CREDIT_LINE);
+    expect(processText).toContain('100% of the Pilot price credits toward Launch within 45 days');
     expect(PROOF_QUOTE_DETAIL).toContain(PILOT_CREDIT_LINE);
     expect(PROOF_QUOTE_DETAIL).not.toContain(
       'Credit toward Launch follows the agreed 45-day terms.',
@@ -317,7 +317,7 @@ describe('buyer-facing tool names', () => {
       const match = offerCopy(text).match(retiredOffers);
       return match ? [`${index}: ${match[0]}`] : [];
     });
-    expect(hourChoice).toBe('5 hours · $1,500');
+    expect(hourChoice).toBe('5 hours ($1,500)');
     expect(offerCopy(hourChoice)).not.toMatch(retiredOffers);
     expect(offerHits).toEqual([]);
   });

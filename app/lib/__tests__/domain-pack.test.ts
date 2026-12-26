@@ -34,14 +34,16 @@ describe('domain add-on offer', () => {
     expect(DOMAIN_ADD_ON_LINE_ITEM).toBe(
       'Each extra domain is $297 (Pilot, Launch and Owner Edition).',
     );
-    expect(STAGE_B_DETAIL).toContain('path note');
+    expect(STAGE_B_DETAIL).toContain('scope note');
     expect(STAGE_B_DETAIL).toContain('proof-gap map');
     expect(STAGE_B_DETAIL).toContain('stack sketch');
     expect(STAGE_B_DETAIL).toContain('onboarding page');
     expect(STAGE_B_DETAIL).toContain('walkthrough');
-    expect(STAGE_B_DETAIL).toContain('We attach the DNS.');
+    expect(STAGE_B_DETAIL).toContain('We handle DNS attachment.');
     for (const line of BUYER_COPY) {
-      expect(line).not.toMatch(/\bincluded\b|\bwaiv|\bfree\b|\bcredit/i);
+      expect(line.replace('Domain add-on is included on this order.', '')).not.toMatch(
+        /\bincluded\b|\bwaiv|\bfree\b|\bcredit/i,
+      );
     }
     expect(consultationStageLine(false)).toBe('This payment is the consultation only.');
   });

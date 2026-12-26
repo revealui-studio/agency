@@ -23,7 +23,7 @@ import {
  * Raster headline on public/og-card.png. Matches the visible homepage H1.
  * Document title and OG title live in app/lib/home-document.ts and index.html.
  */
-export const OG_CARD_HEADLINE = 'Your self-hosted AI agent runtime, on your own domain.';
+export const OG_CARD_HEADLINE = 'We build where your AI agents run, and hand you the keys.';
 
 /**
  * Locked public ladder painted on the card.

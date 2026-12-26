@@ -312,7 +312,7 @@ describe('buildConfirmationEmail', () => {
     expect(invite).toContain('The Domain add-on ($297) is on this payment.');
     expect(invite).not.toMatch(/sheet writer/i);
     expect(invite).not.toMatch(/\bdomain pack\b/i);
-    expect(invite).toContain('full refund of Consultation time or a free reschedule');
+    expect(invite).toContain('full refund of Consultation time or one free reschedule');
   });
 
   it('charges Consultation only while a verified network token keeps the pack on the order', async () => {

@@ -21,51 +21,54 @@ import {
 import { CONTACT_EMAIL } from './site.ts';
 
 export const CONSULTATION_BOOK_INTRO =
-  'Weekday slots in Eastern Time, 9:00 AM to 5:00 PM. $300 per hour.';
+  'A paid working session of 1 to 8 hours, on a video call, to scope your work. Weekday slots in Eastern Time, 9:00 AM to 5:00 PM. $300 per hour.';
 
 export const STAGE_B_ADDON = SETUP_ON_ONE_DOMAIN;
 
 export const STAGE_B_CHECKBOX = DOMAIN_ADD_ON_LINE_ITEM;
 
 /** Book-page helper. First domain setup is included in Pilot and Launch. */
-export const STAGE_B_HELPER = SETUP_ON_ONE_DOMAIN;
+export const STAGE_B_HELPER =
+  'Pilot and Launch each include setup on one domain. Each extra domain is $297 (Pilot, Launch, and Owner Edition).';
 
 /** Network book link. The pack is on the order. Do not say the fee was removed. */
-export const STAGE_B_ON_ORDER = `${DOMAIN_ADD_ON_LABEL} is on this order.`;
+export const STAGE_B_ON_ORDER = `${DOMAIN_ADD_ON_LABEL} is included on this order.`;
 
 export const STAGE_B_DETAIL =
-  'Optional. Your share opens on a domain you already own, with the path note, proof-gap map, stack sketch, onboarding page, and a short walkthrough. We attach the DNS.';
+  'Optional. Opens your shared working materials on a domain you already own, including the scope note, proof-gap map, stack sketch, onboarding page, and a short walkthrough. We handle DNS attachment.';
 
 export const CONSULTATION_HOLD_NOTE =
-  'Checkout is available for up to 40 minutes. Your slot stays reserved while payment is processing.';
+  'Checkout stays open for up to 40 minutes. Your time slot stays reserved while payment is processing.';
 
 /** Second use of a network Consultation link after a Checkout Session exists. */
-export const NETWORK_LINK_USED = 'This network Consultation link has already been used.';
+export const NETWORK_LINK_USED =
+  'This network Consultation link has already been used. Email founder@revealui.com if you need a fresh booking link.';
 
 export const CONSULTATION_AFTER_PAY =
-  'After payment, the video call link is in the confirmation email and on the calendar invite.';
+  'After payment, your video call link arrives in the confirmation email and on the calendar invite.';
 
 export const CONSULTATION_SUCCESS =
-  'Payment received. The video call link is in your confirmation email and on the calendar invite.';
+  'Payment received. Your video call link is in your confirmation email and on your calendar invite.';
 
 export const CONSULTATION_MEET_FALLBACK = 'The video call link is on the calendar invite.';
 
 export const CONSULTATION_PREP_BODY =
-  'Send the system you want to look at and the question you want answered. A link is usually enough.';
+  'Send the system or workflow you want to look at and the questions you want answered. A link is usually enough.';
 
 export const CONSULTATION_CANCEL =
-  'Checkout canceled. An unpaid reservation is released after Checkout expires.';
+  'Checkout canceled. Any unpaid slot reservation is released automatically when checkout expires.';
 
 export const CONSULTATION_CHANGE_POLICY = [
-  'At least 24 hours before the scheduled start: choose a full refund of Consultation time or a free reschedule.',
-  'With less than 24 hours’ notice, before the scheduled start: one free reschedule. No automatic refund of Consultation time.',
-  'A no-show has no automatic refund. If Studio cancels, choose a full refund of Consultation time or a new date.',
-  `Undelivered ${DOMAIN_ADD_ON_LABEL} work is refundable. Delivered work follows its scope disclosed before work starts.`,
+  'At least 24 hours before the scheduled start: choose a full refund of Consultation time or one free reschedule.',
+  'Less than 24 hours before the scheduled start: one free reschedule. No automatic refund of Consultation time.',
+  'No-shows are not eligible for an automatic refund. If RevealUI Studio cancels, choose a full refund of Consultation time or a new date.',
+  `Undelivered ${DOMAIN_ADD_ON_LABEL} work is refundable. Delivered work follows the scope agreed before work starts.`,
 ] as const;
 
-export const CONSULTATION_CHANGE_CONTACT = `Email ${CONTACT_EMAIL} with your booking reference to cancel or reschedule. Notice is measured from receipt of your email to the scheduled start.`;
+export const CONSULTATION_CHANGE_CONTACT = `Email ${CONTACT_EMAIL} with your booking reference to cancel or reschedule. Notice is measured from when your email is received relative to the scheduled start time.`;
 
-export const CONSULTATION_READY_HINT = 'Pick a slot, then enter your name and email.';
+export const CONSULTATION_READY_HINT =
+  'Pick a time slot, then enter your name and email to continue to payment.';
 
 /** Booked length as the buyer and the calendar title say it. */
 export function consultationHourPhrase(hours: number): string {
@@ -131,7 +134,7 @@ export function readConsultationReceipt(bookingId: string): ConsultationReceipt 
 
 export function consultationEmptySlots(hours: number): string {
   const unit = hours === 1 ? 'hour' : 'hours';
-  return `No open slots for ${hours} ${unit} in the next 3 weeks.`;
+  return `No open contiguous slots for ${hours} ${unit} right now. Try a shorter length or email ${CONTACT_EMAIL}.`;
 }
 
 /** Due today. A network order keeps the pack on the Session and charges Consultation only. */

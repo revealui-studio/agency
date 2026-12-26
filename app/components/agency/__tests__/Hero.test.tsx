@@ -23,9 +23,9 @@ describe('Studio hero', () => {
     expect(screen.getByText(HERO_BENEFIT_LINE)).toBeInTheDocument();
     expect(screen.getByText(HERO_SHOP_LINE)).toBeInTheDocument();
     expect(screen.getByText(HERO_RESULT)).toBeInTheDocument();
-    expect(screen.queryByText(HERO_MENU)).not.toBeInTheDocument();
+    expect(screen.getByText(HERO_MENU)).toBeInTheDocument();
     expect(container).not.toHaveTextContent(/Proof Sprint|Powerful \+ safe|PROOF|\u2014|\u2013/);
-    expect(HERO_HEADLINE).toBe('Your self-hosted AI agent runtime, on your own domain.');
+    expect(HERO_HEADLINE).toBe('We build where your AI agents run, and hand you the keys.');
   });
 
   it('links the intro and quote to their supported destinations', () => {
@@ -44,11 +44,13 @@ describe('Studio hero', () => {
 
   it('labels the sample receipt and shows paid Consultation before delivered notes', () => {
     render(<Hero />);
-    const receipt = screen.getByRole('region', { name: 'An example engagement record' });
+    const receipt = screen.getByRole('region', { name: 'Local action log (sample record)' });
     expect(receipt).toHaveTextContent('paid');
     expect(receipt).toHaveTextContent('session notes');
     expect(
-      screen.getByText('Illustration only. These are example events, not a customer engagement.'),
+      screen.getByText(
+        'Every supported agent action records who acted, what changed, and when, on your own domain.',
+      ),
     ).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'How we work →' })).toHaveAttribute('href', '/process');
   });

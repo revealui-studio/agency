@@ -84,7 +84,9 @@ describe('network redeem ledger', () => {
     expect(otherSession).toBe('rejected');
     const otherEmail = await ledger.reserve(reserveInput({ email: 'other@example.com' }));
     expect(otherEmail).toEqual({ outcome: 'rejected' });
-    expect(NETWORK_LINK_USED).toBe('This network Consultation link has already been used.');
+    expect(NETWORK_LINK_USED).toBe(
+      'This network Consultation link has already been used. Email founder@revealui.com if you need a fresh booking link.',
+    );
   });
 
   it('rejects a second redemption after the session is no longer open', async () => {
