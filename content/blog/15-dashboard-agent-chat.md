@@ -46,7 +46,7 @@ And because it runs on open-weight models by design, set your expectations accor
 
 ## Try it
 
-Spin up a RevealUI instance, open the admin, and ask it to do something. Watching your admin act on a plain-English instruction, with every tool call shown and every permission respected, is the moment the "agentic business runtime" stops being a tagline and starts being a tool you reach for.
+Spin up a RevealUI instance, open the admin, and ask it to do something. Watching your admin act on a plain-English instruction, with every tool call shown and every permission respected, is the moment the "AI agent runtime" stops being a tagline and starts being a tool you reach for.
 
 ---
 

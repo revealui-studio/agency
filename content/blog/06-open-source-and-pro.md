@@ -48,7 +48,7 @@ RevealUI Pro includes:
 - **Harness coordination** -- workboard-based agent orchestration, JSON-RPC communication, daemon management
 - **MCP framework** -- the hypervisor, 14 first-party servers, and the adapter base class that connect agents to tools
 
-These features are commercially licensed. The source code is available (you can read the compiled output on npm), but the license restricts redistribution and commercial use without a key.
+These features are commercially licensed. The source code is available (you can read the compiled output on the package registry), but the license restricts redistribution and commercial use without a key.
 
 Why AI specifically? Three reasons.
 
@@ -58,7 +58,7 @@ Why AI specifically? Three reasons.
 
 **It's the clearest value boundary.** The line between "business primitives everyone needs" and "AI capabilities power users want" is clean. There's no ambiguity about what you're paying for.
 
-Pro packages are published to npm as compiled distributions. You can install them, inspect the output, and verify what they do. We don't obfuscate the code or phone home. The license key unlocks the features; it doesn't enable surveillance.
+Pro packages are published to the package registry as compiled distributions. You can install them, inspect the output, and verify what they do. We don't obfuscate the code or phone home. The license key unlocks the features; it doesn't enable surveillance.
 
 ---
 
@@ -104,7 +104,7 @@ Not everyone wants a subscription. We offer three ways to pay:
 
 **Track C: Owner Edition.** RevealUI Owner Edition, $1,900 one-time. One-time, self-hosted license for your domain: built and licensed for your domain, yours to keep. Includes Pro and Max on one licensed domain, up to 15 sites, 100 users and 50,000 agent tasks a month. The first year of updates and email support is included, then $380/yr to renew.
 
-Perpetual licenses exist because some teams have procurement processes that can't handle subscriptions, and because "pay once, own it forever" is a model I personally respect.
+Owner Edition exists because some teams have procurement processes that can't handle subscriptions, and because a one-time, self-hosted license for your domain is a model I personally respect.
 
 **Early adopters get a discount.** Our first customers are taking a bet on a new product from a solo founder. That deserves recognition, not full price. Coupon codes will be available at launch for meaningful savings on the first year.
 
@@ -162,7 +162,7 @@ Commitments matter more when they're specific. Here's what we will not do:
 
 **We won't change the MIT license on existing code.** Code that's MIT today stays MIT forever. We might add new proprietary features in the future, but we will never relicense existing MIT code to something more restrictive. You can rely on that.
 
-**We won't force upgrades.** Your version works forever. License keys don't expire (perpetual) or deactivate on downgrade (subscription -- you just lose access to Pro features, the software keeps running on the free tier). We don't have a kill switch and we won't build one.
+**We won't force upgrades.** Your version works forever. Owner Edition license keys don't expire, and a lapsed subscription does not deactivate the software (you just lose access to Pro features, and the software keeps running on the free tier). We don't have a kill switch and we won't build one.
 
 **We won't sell user data.** We don't collect it. RevealUI runs on your infrastructure, connected to your database. We don't have access to your users' data, your content, or your transactions. The only data we store is your license key and account email.
 

@@ -7,7 +7,7 @@ audience: user
 author: Joshua Vaughn
 ---
 
-Most software companies accept a particular bargain without thinking about it: your secrets live in someone else's vault, your AI calls someone else's API, and your dev environment is a pile of global installs that one `npm install -g` can break.
+Most software companies accept a particular bargain without thinking about it: your secrets live in someone else's vault, your AI calls someone else's API, and your dev environment is a pile of global installs that a single bad install can break.
 
 RevealUI doesn't accept that bargain.
 
@@ -108,7 +108,7 @@ But there's a real and growing audience for whom those concerns matter:
 - **Developers in bandwidth-constrained environments**  -  offline-capable software, edge deployments
 - **Anyone who has been burned by a provider sunset**  -  your inference doesn't disappear when a company pivots
 
-For these cases, RevealUI with local inference is the only full-stack agentic runtime option that doesn't require trusting a cloud provider with your most sensitive business data.
+For these cases, RevealUI with local inference is the only full-stack AI agent runtime option that doesn't require trusting a cloud provider with your most sensitive business data.
 
 ## What you don't give up
 
@@ -127,4 +127,4 @@ See [Local-First Setup](/local-first) for the step-by-step guide: hardware requi
 
 ---
 
-*RevealUI is MIT licensed and available on [the source repository](https://github.com/RevealUIStudio/revealui). Get started with `npx create-revealui`.*
+*RevealUI is MIT licensed and available on [the source repository](https://github.com/RevealUIStudio/revealui). Get started with `pnpm dlx create-revealui`.*

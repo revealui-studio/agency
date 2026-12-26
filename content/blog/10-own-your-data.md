@@ -59,4 +59,4 @@ Build your business, not your boilerplate.
 
 ---
 
-*RevealUI is the open runtime for businesses that run their own AI. The data layer is MIT licensed and ships with every install. Get started with `npx create-revealui`, or read the [docs](https://docs.revealui.com).*
+*RevealUI is the open runtime for businesses that run their own AI. The data layer is MIT licensed and ships with every install. Get started with `pnpm dlx create-revealui`, or read the [docs](https://docs.revealui.com).*
