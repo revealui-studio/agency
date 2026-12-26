@@ -2,7 +2,7 @@ import '@testing-library/jest-dom/vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { QuoteCalculator } from '@/components/agency/QuoteCalculator';
-import { CARE, CARE_PUBLIC_LABEL, CONSULTATION, LAUNCH, PILOT } from '@/lib/engagements';
+import { CARE, CONSULTATION, LAUNCH, PILOT } from '@/lib/engagements';
 import {
   HOSTER_OPTIONS,
   INTRO_HEADING,
@@ -109,7 +109,9 @@ describe('QuoteCalculator', () => {
 
   it('offers Care and prices an added Adapter without a Domain add-on charge', () => {
     render(<QuoteCalculator />);
-    fireEvent.click(screen.getByRole('radio', { name: CARE_PUBLIC_LABEL }));
+    fireEvent.click(
+      screen.getByRole('radio', { name: 'Care: $1,997/mo (optional ongoing support)' }),
+    );
     expect(screen.getByRole('heading', { name: CARE.name })).toBeInTheDocument();
     expect(screen.getByLabelText('Adapters')).toBeInTheDocument();
     fireEvent.change(screen.getByLabelText('Adapters'), { target: { value: '1' } });

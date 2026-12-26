@@ -71,16 +71,16 @@ describe('consultation public claims', () => {
     expect(source).toContain('CONSULTATION_SUCCESS');
     expect(STAGE_B_CHECKBOX).toBe('Each extra domain is $297 (Pilot, Launch and Owner Edition).');
     expect(STAGE_B_HELPER).toBe(
-      'Pilot and Launch each include setup on one domain. Each extra domain is $297.',
+      'Pilot and Launch each include setup on one domain. Each extra domain is $297 (Pilot, Launch, and Owner Edition).',
     );
     expect(CONSULTATION_AFTER_PAY).toBe(
-      'After payment, the video call link is in the confirmation email and on the calendar invite.',
+      'After payment, your video call link arrives in the confirmation email and on the calendar invite.',
     );
     expect(CONSULTATION_SUCCESS).toBe(
-      'Payment received. The video call link is in your confirmation email and on the calendar invite.',
+      'Payment received. Your video call link is in your confirmation email and on your calendar invite.',
     );
     expect(CONSULTATION_CANCEL).toBe(
-      'Checkout canceled. An unpaid reservation is released after Checkout expires.',
+      'Checkout canceled. Any unpaid slot reservation is released automatically when checkout expires.',
     );
     for (const line of [
       STAGE_B_CHECKBOX,
@@ -93,7 +93,9 @@ describe('consultation public claims', () => {
       expect(line).not.toContain('\u2014');
       expect(line.replaceAll('Google Meet', '')).not.toMatch(/\bMeet\b/);
     }
-    expect(NETWORK_LINK_USED).toBe('This network Consultation link has already been used.');
+    expect(NETWORK_LINK_USED).toBe(
+      'This network Consultation link has already been used. Email founder@revealui.com if you need a fresh booking link.',
+    );
   });
 
   it('keeps buyer strings free of a network fee leak', () => {
@@ -111,6 +113,6 @@ describe('consultation public claims', () => {
       NETWORK_LINK_USED,
     ];
     for (const line of lines) expect(line).not.toMatch(leak);
-    expect(STAGE_B_ON_ORDER).toBe('Domain add-on is on this order.');
+    expect(STAGE_B_ON_ORDER).toBe('Domain add-on is included on this order.');
   });
 });

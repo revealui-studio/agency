@@ -102,7 +102,7 @@ describe('ConsultationBookPage', () => {
     expect(screen.getByText(CONSULTATION_AFTER_PAY)).toBeInTheDocument();
     expect(screen.getByText('1 hour at $300 per hour.')).toBeInTheDocument();
     expect(
-      await screen.findByRole('radiogroup', { name: 'Open slots for 1 hour' }),
+      await screen.findByRole('radiogroup', { name: 'Open slots for 1 hour (Eastern Time)' }),
     ).toBeInTheDocument();
     expect(view.container.textContent ?? '').not.toContain('Add the domain pack');
     expect(view.container.textContent ?? '').not.toMatch(/\bStage B\b/);
@@ -395,11 +395,17 @@ describe('ConsultationBookPage', () => {
     expect(screen.getByText('Due today $300.')).toBeInTheDocument();
     expect(window.location.search).toBe('?hours=1');
     expect(
-      await screen.findByText('No open slots for 1 hour in the next 3 weeks.'),
+      await screen.findByText(
+        'No open contiguous slots for 1 hour right now. Try a shorter length or email founder@revealui.com.',
+      ),
     ).toBeInTheDocument();
-    fireEvent.change(screen.getByLabelText('Consultation length'), { target: { value: '2' } });
+    fireEvent.change(screen.getByLabelText('Consultation length (1 to 8 hours)'), {
+      target: { value: '2' },
+    });
     expect(
-      await screen.findByText('No open slots for 2 hours in the next 3 weeks.'),
+      await screen.findByText(
+        'No open contiguous slots for 2 hours right now. Try a shorter length or email founder@revealui.com.',
+      ),
     ).toBeInTheDocument();
     expect(screen.getByText('2 hours at $300 per hour.')).toBeInTheDocument();
     expect(screen.getByText('Due today $600.')).toBeInTheDocument();
@@ -442,7 +448,9 @@ describe('ConsultationBookPage', () => {
     expect(await screen.findByText('Could not load open slots.')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
     expect(
-      await screen.findByText('No open slots for 1 hour in the next 3 weeks.'),
+      await screen.findByText(
+        'No open contiguous slots for 1 hour right now. Try a shorter length or email founder@revealui.com.',
+      ),
     ).toBeInTheDocument();
     expect(calls).toBeGreaterThan(1);
   });

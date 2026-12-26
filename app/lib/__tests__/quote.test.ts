@@ -16,6 +16,7 @@ import {
   INTRO_BODY,
   INTRO_HEADING,
   QUOTE_CALCULATOR_LEAD,
+  QUOTE_CALCULATOR_LEAD_LINK,
   SELF_HOST_HANDOFF,
 } from '@/lib/quote';
 
@@ -170,11 +171,9 @@ describe('buildQuote', () => {
   });
 
   it('names Care and the Domain add-on on the calculator lead', () => {
-    expect(QUOTE_CALCULATOR_LEAD).toContain('Adapter $2,497');
-    expect(QUOTE_CALCULATOR_LEAD).toContain('Care $1,997/mo');
-    expect(QUOTE_CALCULATOR_LEAD).toContain(
-      'Pilot and Launch each include setup on one domain. Each extra domain is $297.',
-    );
+    expect(QUOTE_CALCULATOR_LEAD).toContain('our published Studio prices');
+    expect(QUOTE_CALCULATOR_LEAD).toContain('Software licenses live separately on');
+    expect(QUOTE_CALCULATOR_LEAD_LINK.href).toBe('https://revealui.com/pricing');
     expect(QUOTE_CALCULATOR_LEAD).not.toMatch(/Stage B/);
     expect(QUOTE_CALCULATOR_LEAD).not.toContain('\u2014');
   });

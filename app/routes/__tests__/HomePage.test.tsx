@@ -3,9 +3,9 @@ import { Router, RouterProvider } from '@revealui/router';
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { HERO_HEADLINE, HERO_PROOF, HERO_RESULT, HERO_SHOP_LINE } from '@/components/agency/Hero';
+import { BUILT_ON_HEADING } from '@/components/agency/RevealFleet';
 import { STUDIO_FOR_TITLE } from '@/components/agency/WhoStudioIsFor';
 import { findBannedToolNames } from '@/lib/buyer-facing-names';
-import { FLEET_NAME } from '@/lib/fleet';
 import { CONSULTATION_BOOK_PATH, CONTACT_EMAIL, PRODUCT_SITE_URL } from '@/lib/site';
 import { HomePage } from '@/routes/HomePage';
 
@@ -31,7 +31,10 @@ describe('HomePage', () => {
     ).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 2, name: STUDIO_FOR_TITLE })).toBeInTheDocument();
     expect(
-      screen.getByRole('heading', { level: 2, name: 'A system your team can own and operate.' }),
+      screen.getByRole('heading', {
+        level: 2,
+        name: 'You own the domain, the accounts, and the action log.',
+      }),
     ).toBeInTheDocument();
     expect(document.getElementById('who')).not.toBeNull();
     expect(document.getElementById('trust')).not.toBeNull();
@@ -50,10 +53,12 @@ describe('HomePage', () => {
 
   it('shows an honest RevealFleet family highlight before the calculator', () => {
     renderHome();
-    expect(screen.getByRole('heading', { level: 2, name: FLEET_NAME })).toBeInTheDocument();
-    const buy = screen.getByRole('link', { name: 'RevealUI on revealui.com' });
+    expect(screen.getByRole('heading', { level: 2, name: BUILT_ON_HEADING })).toBeInTheDocument();
+    const buy = screen.getByRole('link', { name: 'Explore RevealUI on revealui.com' });
     expect(buy).toHaveAttribute('href', PRODUCT_SITE_URL);
-    const fleet = screen.getByRole('heading', { level: 2, name: FLEET_NAME }).closest('section');
+    const fleet = screen
+      .getByRole('heading', { level: 2, name: BUILT_ON_HEADING })
+      .closest('section');
     const calculator = document.getElementById('calculator');
     expect(fleet).not.toBeNull();
     expect(calculator).not.toBeNull();
@@ -85,11 +90,11 @@ describe('HomePage', () => {
     expect(text).not.toMatch(/Starter Kit/i);
     expect(text).not.toMatch(/waitlist/i);
     expect(text).not.toMatch(/HIPAA/i);
-    expect(text).toContain('The delivered system lives on your accounts.');
+    expect(text).toContain('Your runtime, your domain, your accounts.');
     expect(text).toContain('does not currently have an independent SOC 2 report');
     expect(text).not.toMatch(/We are SOC ?2 certified/i);
     expect(text).not.toMatch(/In audit/i);
-    expect(text).toContain('Those reports cover the vendor, not RevealUI Studio.');
+    expect(text).toContain('Those reports cover the underlying providers, not RevealUI Studio.');
     expect(findBannedToolNames(text)).toEqual([]);
     expect(text).not.toMatch(/SOC2 ready/i);
     expect(text).not.toMatch(/24\/7/);
@@ -105,12 +110,12 @@ describe('HomePage', () => {
     expect(text).toContain(HERO_RESULT);
     expect(text).toContain(HERO_PROOF);
     expect(text).not.toMatch(/make-good/i);
-    expect(text).toMatch(/RevealFleet/);
+    expect(text).not.toMatch(/RevealFleet/);
     expect(text).not.toMatch(/RevForge|RevKit|RevDev|Agency Perpetual/);
-    expect(text).toContain('More than one site');
+    expect(text).toContain('More than one domain');
     expect(text).not.toMatch(/intro/i);
     expect(text).not.toMatch(/Google Calendar/);
-    expect(text).toContain('Product licenses are separate');
+    expect(text).toContain('Software licenses, including RevealUI Owner Edition');
     expect(text).not.toMatch(/proof of work/i);
     expect(text).not.toContain('\u2014');
   });

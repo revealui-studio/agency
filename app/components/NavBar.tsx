@@ -17,6 +17,7 @@ import { CONSULTATION_BOOK_PATH, DOCS_URL } from '@/lib/site';
 
 const navLinks = [
   { href: '/#calculator', label: 'Quote', external: false },
+  { href: '/services', label: 'Services', external: false },
   { href: '/process', label: 'Process', external: false },
   { href: '/blog', label: BLOG_NAV_LABEL, external: false },
   { href: DOCS_URL, label: DOCS_NAV_LABEL, external: true },

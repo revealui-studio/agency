@@ -28,8 +28,10 @@ describe('TrustRoadmap', () => {
       expect(within(details as HTMLElement).getByText(item.a)).toBeInTheDocument();
     }
     expect(faq?.textContent).toContain('does not currently have an independent SOC 2 report');
-    expect(faq?.textContent).toContain('Those reports cover the vendor, not RevealUI Studio.');
-    expect(faq?.textContent).toContain('An independent assessment is not scheduled.');
-    expect(faq?.textContent).toContain('the roadmap is not an attestation');
+    expect(faq?.textContent).toContain(
+      'Those reports cover the underlying providers, not RevealUI Studio.',
+    );
+    expect(faq?.textContent).toContain('An independent assessment is not currently scheduled.');
+    expect(faq?.textContent).toContain('a roadmap is not an attestation');
   });
 });

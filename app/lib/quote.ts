@@ -27,7 +27,6 @@ import {
   ADAPTER_INCLUDED_ON_PILOT,
   ADAPTER_ROLE,
   CARE,
-  CARE_PUBLIC_LABEL,
   CONSULTATION,
   DOMAIN_ADD_ON_LINE_ITEM,
   EXTRA_DOMAIN_LINE,
@@ -50,32 +49,42 @@ export const DEFAULT_OUTCOME: Outcome = 'plan';
 export const DEFAULT_PLACES: Places = 'one';
 
 export const HOSTER_OPTIONS = [
-  { value: 'self-host', label: 'I self-host (product site)' },
+  { value: 'self-host', label: 'I self-host (go to revealui.com)' },
   { value: 'studio', label: 'Studio implements with me' },
 ] as const satisfies readonly { value: Hoster; label: string }[];
 
 export const OUTCOME_OPTIONS = [
-  { value: 'consultation', label: 'Consultation: $300/hr' },
+  { value: 'consultation', label: 'Consultation: $300/hr (1 to 8 hours on a video call)' },
   {
     value: 'plan',
-    label: 'Pilot: RevealUI set up on one domain, with 1 Adapter',
+    label: 'Pilot: $3,997 (one domain, 1 Adapter)',
   },
   {
     value: 'launch',
-    label: 'Launch: up to 3 Adapters, set up on one domain',
+    label: 'Launch: $14,500 (one domain, up to 3 Adapters, Owner Edition included)',
   },
-  { value: 'care', label: CARE_PUBLIC_LABEL },
+  { value: 'care', label: 'Care: $1,997/mo (optional ongoing support)' },
 ] as const satisfies readonly { value: Outcome; label: string }[];
 
 export const PLACES_OPTIONS = [
-  { value: 'one', label: 'One business, one site' },
-  { value: 'many', label: 'More than one site' },
+  { value: 'one', label: 'One business, one domain' },
+  { value: 'many', label: 'More than one domain ($297 per extra domain)' },
 ] as const satisfies readonly { value: Places; label: string }[];
 
 export const QUOTE_CALCULATOR_HEADING = 'Find your starting point.' as const;
 
 export const QUOTE_CALCULATOR_LEAD =
-  `Choose who will implement the system, the outcome you need, and the number of sites. The result shows the relevant engagement and listed price. ${ADAPTER.name} ${ADAPTER.price}. ${CARE.name} ${CARE.price}. ${SETUP_ON_ONE_DOMAIN} Product licenses are separate.` as const;
+  'Choose whether you want to self-host or have the Studio build with you, pick the outcome you need, and select your site count. The estimate reflects our published Studio prices. Software licenses live separately on' as const;
+
+/** Link target for the calculator lead. */
+export const QUOTE_CALCULATOR_LEAD_LINK = {
+  label: 'revealui.com',
+  href: 'https://revealui.com/pricing',
+} as const;
+
+/** Calculator footer note. */
+export const QUOTE_CALCULATOR_FOOTER_NOTE =
+  'Every Studio engagement begins with written scope agreement before work starts. No hidden fees, no token markups.' as const;
 
 export const CONSULTATION_QUOTE_DETAIL =
   'A paid session of 1 to 8 hours, on a video call, to scope your work. Pay $300 per hour when you book the slot.' as const;

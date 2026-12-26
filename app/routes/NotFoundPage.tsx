@@ -10,16 +10,22 @@ export function NotFoundPage() {
           Page not found
         </h1>
         <p className="mt-4 max-w-md text-base text-muted-foreground">
-          The page you're looking for isn't here. Try the home page or contact us if you think
-          something is broken.
+          The page you requested is not here or has moved. Return to the home page, review our
+          process, or send a note if a link brought you here in error.
         </p>
-        <div className="mt-8 flex items-center justify-center gap-4">
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
           <LinkButton href="/">Return home</LinkButton>
+          <Link
+            to="/process"
+            className="text-sm font-semibold text-muted-foreground hover:text-foreground transition-colors"
+          >
+            View Process
+          </Link>
           <Link
             to="/contact"
             className="text-sm font-semibold text-muted-foreground hover:text-foreground transition-colors"
           >
-            Contact us →
+            Contact us
           </Link>
         </div>
       </div>

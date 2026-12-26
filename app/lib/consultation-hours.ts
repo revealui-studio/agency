@@ -27,5 +27,5 @@ export function consultationDueCents(hours: number): number {
 export function consultationHourLabel(hours: number): string {
   const count = consultationHourCount(hours);
   const unit = count === 1 ? 'hour' : 'hours';
-  return `${count} ${unit} · ${formatUsdFromCents(consultationDueCents(count))}`;
+  return `${count} ${unit} (${formatUsdFromCents(consultationDueCents(count))})`;
 }

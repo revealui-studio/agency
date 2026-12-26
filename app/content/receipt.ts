@@ -6,7 +6,7 @@
 
 import type { AuditEvent } from '@revealui/presentation';
 
-export const RECEIPT_HERO_TITLE = 'An example engagement record' as const;
+export const RECEIPT_HERO_TITLE = 'Local action log (sample record)' as const;
 
 export const RECEIPT_HERO_LINES: readonly AuditEvent[] = [
   {
@@ -41,8 +41,11 @@ export const RECEIPT_HERO_INTEGRITY = {
   value: '4c1a…9e20',
 } as const;
 
-// Canonical foil. Process page is the honest next hop, not a second CTA.
+// Sample-record caption and integrity note under the homepage action log panel.
 export const RECEIPT_HERO_CAPTION = {
-  text: 'Illustration only. These are example events, not a customer engagement.',
+  text: 'Every supported agent action records who acted, what changed, and when, on your own domain.',
   link: { label: 'How we work →', href: '/process' },
 } as const;
+
+export const RECEIPT_HERO_INTEGRITY_NOTE =
+  'An action record lets you inspect what ran. It does not by itself verify that a business outcome was correct.' as const;
