@@ -133,8 +133,8 @@ export function ProcessPage() {
                 <p className={body}>
                   RevealUI set up on one domain with 1 Adapter wired to one tool category, human
                   approval gates for sensitive actions, a written runbook, and a local action log.
-                  Pilot and Launch each include setup on one domain. Each extra domain is $297. You
-                  keep the accounts, code, and data.
+                  Pilot and Launch each include setup on one domain. Each extra root domain is $297
+                  (Owner Edition, Pilot, and Launch). You keep the accounts, code, and data.
                 </p>
               </div>
               <div>
@@ -160,7 +160,7 @@ export function ProcessPage() {
               {LAUNCH.name}. {LAUNCH.price}.
             </h2>
             <p className="mt-4 text-base text-muted-foreground">
-              Up to 3 Adapters wired into one cohesive business flow on your domain, with
+              Up to 4 Adapters wired into one cohesive business flow on your domain, with
               architecture work and RevealUI Owner Edition included.
             </p>
             <div className="mt-8 space-y-6 text-base leading-7 text-foreground">
@@ -175,10 +175,10 @@ export function ProcessPage() {
               <div>
                 <h3 className={h3}>What you get</h3>
                 <p className={body}>
-                  Up to 3 Adapters set up on one domain, RevealUI Owner Edition for your domain with
+                  Up to 4 Adapters set up on one domain, RevealUI Owner Edition for your domain with
                   the first year of updates and support, a written runbook, and a local action log.
-                  Each extra domain is $297 (Pilot, Launch, and Owner Edition). You keep the code,
-                  accounts, and data. Work outside the agreed flow is scoped separately.
+                  Each extra root domain is $297 (Owner Edition, Pilot, and Launch). You keep the
+                  code, accounts, and data. Work outside the agreed flow is scoped separately.
                 </p>
               </div>
               <div>
@@ -248,7 +248,7 @@ export function ProcessPage() {
               One Adapter connects one tool category to your RevealUI runtime, such as field-service
               CRM, estimating or dispatch, gallery or proofing, shopping cart, phone or SMS,
               calendar, payments or wallets, or labs and fulfillment. Adapters come inside Pilot (1
-              included), Launch (up to 3 included), or as a scoped add-on during Pilot, Launch, or
+              included), Launch (up to 4 included), or as a scoped add-on during Pilot, Launch, or
               Care. Adapters are never sold alone.
             </p>
           </aside>

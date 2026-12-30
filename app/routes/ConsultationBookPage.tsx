@@ -128,11 +128,9 @@ export function ConsultationBookPage({
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [company, setCompany] = useState('');
-  const [stageB, setStageB] = useState(
-    () =>
-      typeof window !== 'undefined' &&
-      new URLSearchParams(window.location.search).get('stage_b') === 'true',
-  );
+  // The retired stage_b query parameter is ignored. Only a verified network link
+  // puts the Domain add-on on the order.
+  const [stageB, setStageB] = useState(false);
   const [packOnOrder, setPackOnOrder] = useState(false);
   const [linkToken] = useState(networkTokenFromLocation);
   const [networkToken, setNetworkToken] = useState('');
@@ -217,8 +215,12 @@ export function ConsultationBookPage({
     fetch(`/api/consultation/availability?${params}`, { signal: controller.signal })
       .then(async (response) => {
         if (response.status === 503) {
+          const failure: unknown = await response.json().catch(() => null);
+          const code =
+            failure && typeof failure === 'object' && 'error' in failure ? failure.error : '';
           setSlots([]);
-          setStatus('unconfigured');
+          // A configured calendar that cannot be read is a temporary failure, not a missing setup.
+          setStatus(code === 'calendar-unavailable' ? 'error' : 'unconfigured');
           return;
         }
         if (!response.ok) {
@@ -406,6 +408,18 @@ export function ConsultationBookPage({
               >
                 Try again
               </Button>
+            ) : null}
+            {status === 'error' || status === 'unconfigured' ? (
+              <p className="mt-3 text-sm text-muted-foreground">
+                Prefer to book by email? Write to{' '}
+                <a
+                  href={`mailto:${CONTACT_EMAIL}`}
+                  className="font-semibold text-foreground hover:underline"
+                >
+                  {CONTACT_EMAIL}
+                </a>
+                .
+              </p>
             ) : null}
           </div>
 

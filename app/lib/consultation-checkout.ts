@@ -18,10 +18,12 @@ export const DEFAULT_CONSULTATION_PRICE_ID = 'price_1TxpQTJz64n6uEibitNE5eJP' as
 export const DEFAULT_STAGE_B_PRICE_ID = 'price_1UIjpPJz64n6uEibxJOYKJ3t' as const;
 
 /**
- * Live Adapter price. $2,497 once. Lookup key `studio_adapter`.
+ * Live Adapter price. $2,997 once. Lookup key `studio_adapter`.
  * Not a Consultation Checkout line. The Stripe product id stays in Stripe.
  */
-export const DEFAULT_ADAPTER_PRICE_ID = 'price_1UJqwUJz64n6uEibb00OrqFM' as const;
+export const DEFAULT_ADAPTER_PRICE_ID = 'price_1Us2GGJz64n6uEiblcz8491J' as const;
+/** Retired Adapter price. Still refused on Consultation Checkout. */
+const RETIRED_ADAPTER_PRICE_ID = 'price_1UJqwUJz64n6uEibb00OrqFM' as const;
 export const ADAPTER_LOOKUP_KEY = 'studio_adapter' as const;
 
 /**
@@ -88,7 +90,7 @@ export function consultationCheckoutDescription(hours: number): string {
 }
 
 export function domainAddOnCheckoutDescription(): string {
-  return 'Each extra domain is $297. Pilot and Launch each include setup on one domain.';
+  return 'Each extra root domain is $297 (Owner Edition, Pilot, and Launch). Pilot and Launch each include setup on one domain.';
 }
 
 export function consultationPriceDataLine(hours: number): CheckoutPriceDataLine {
@@ -120,7 +122,7 @@ export function domainAddOnPriceDataLine(): CheckoutPriceDataLine {
 }
 
 function refuseAdapterOnConsultationCheckout(price: string): void {
-  if (price === DEFAULT_ADAPTER_PRICE_ID) {
+  if (price === DEFAULT_ADAPTER_PRICE_ID || price === RETIRED_ADAPTER_PRICE_ID) {
     throw new Error('adapter-not-on-consultation-checkout');
   }
 }

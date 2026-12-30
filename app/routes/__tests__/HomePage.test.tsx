@@ -81,9 +81,9 @@ describe('HomePage', () => {
     expect(text).toContain('Consultation $300');
     expect(text).toContain('Pilot');
     expect(text).toContain('$3,997');
-    expect(text).toContain('$2,497');
+    expect(text).toContain('$2,997');
     expect(text).toContain('Pilot and Launch each include setup on one domain');
-    expect(text).toContain('Each extra domain is $297');
+    expect(text).toContain('Each extra root domain is $297 (Owner Edition, Pilot, and Launch)');
     expect(text).not.toMatch(/\bdomain pack\b|\bstage b\b/i);
     expect(text).toContain('Launch');
     expect(text).not.toMatch(/\bHour\b/);

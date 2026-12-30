@@ -42,10 +42,60 @@ commands = []
 y = 754
 
 
+# Helvetica advance widths for printable ASCII, in 1/1000 em.
+HELVETICA_WIDTHS = (
+    278, 278, 355, 556, 556, 889, 667, 191, 333, 333, 389, 584, 278, 333, 278, 278,
+    556, 556, 556, 556, 556, 556, 556, 556, 556, 556, 278, 278, 584, 584, 584, 556,
+    1015, 667, 667, 722, 722, 667, 611, 778, 722, 278, 500, 667, 556, 833, 722, 778,
+    667, 778, 722, 667, 611, 722, 667, 944, 667, 667, 611, 278, 278, 278, 469, 556,
+    333, 556, 556, 500, 556, 556, 278, 556, 556, 222, 222, 500, 222, 833, 556, 556,
+    556, 556, 333, 500, 278, 556, 500, 722, 500, 500, 500, 334, 260, 334, 584,
+)
+LEFT_MARGIN = 40
+RIGHT_MARGIN = 572
+CONTENT_WIDTH = RIGHT_MARGIN - LEFT_MARGIN
+
+
+def text_width(value: str, size: int) -> float:
+    total = 0
+    for char in value:
+        code = ord(char)
+        # Non-ASCII characters get a conservative width.
+        total += HELVETICA_WIDTHS[code - 32] if 32 <= code <= 126 else 1000
+    return total * size / 1000
+
+
+def wrapped(value: str, size: int) -> list[str]:
+    if text_width(value, size) <= CONTENT_WIDTH:
+        return [value]
+    parts: list[str] = []
+    current = ""
+    for word in value.split(" "):
+        candidate = f"{current} {word}" if current else word
+        if text_width(candidate, size) <= CONTENT_WIDTH:
+            current = candidate
+            continue
+        if current.strip():
+            parts.append(current)
+        current = ""
+        # Split a single word only when it cannot fit on its own line.
+        while text_width(word, size) > CONTENT_WIDTH:
+            count = 1
+            while count < len(word) and text_width(word[: count + 1], size) <= CONTENT_WIDTH:
+                count += 1
+            parts.append(word[:count])
+            word = word[count:]
+        current = word
+    if current or not parts:
+        parts.append(current)
+    return parts
+
+
 def line(value: str, size: int = 8, gap: int = 10) -> None:
     global y
-    commands.append(f"BT /F1 {size} Tf 40 {y} Td {literal(value)} Tj ET")
-    y -= gap
+    for part in wrapped(value, size):
+        commands.append(f"BT /F1 {size} Tf {LEFT_MARGIN} {y} Td {literal(part)} Tj ET")
+        y -= gap
 
 
 line("Proof-gap checklist", 18, gap=23)

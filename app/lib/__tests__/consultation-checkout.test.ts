@@ -56,7 +56,8 @@ describe('consultationCheckoutLines', () => {
     expect(domain.priceData.unitAmount).toBe(29_700);
     expect(domain.priceData.productData).toEqual({
       name: 'Domain add-on',
-      description: 'Each extra domain is $297. Pilot and Launch each include setup on one domain.',
+      description:
+        'Each extra root domain is $297 (Owner Edition, Pilot, and Launch). Pilot and Launch each include setup on one domain.',
     });
     expect(domainAddOnCheckoutDescription()).toBe(domain.priceData.productData.description);
 
@@ -87,7 +88,7 @@ describe('consultationCheckoutLines', () => {
     expect(params.get('line_items[1][price_data][unit_amount]')).toBe('29700');
     expect(params.get('line_items[1][price_data][product_data][name]')).toBe('Domain add-on');
     expect(params.get('line_items[1][price_data][product_data][description]')).toBe(
-      'Each extra domain is $297. Pilot and Launch each include setup on one domain.',
+      'Each extra root domain is $297 (Owner Edition, Pilot, and Launch). Pilot and Launch each include setup on one domain.',
     );
     expect(params.toString()).not.toMatch(RETIRED_CHECKOUT_COPY);
     const plainParams = new URLSearchParams(
@@ -138,7 +139,14 @@ describe('consultationCheckoutLines', () => {
       false,
     );
     expect(ADAPTER_LOOKUP_KEY).toBe('studio_adapter');
-    expect(DEFAULT_ADAPTER_PRICE_ID).toBe('price_1UJqwUJz64n6uEibb00OrqFM');
+    expect(DEFAULT_ADAPTER_PRICE_ID).toBe('price_1Us2GGJz64n6uEiblcz8491J');
+    expect(() =>
+      consultationCheckoutLines({
+        hours: 1,
+        stageB: true,
+        stageBPriceId: 'price_1UJqwUJz64n6uEibb00OrqFM',
+      }),
+    ).toThrow(/adapter-not-on-consultation-checkout/);
   });
 });
 
@@ -250,7 +258,7 @@ describe('encodeCheckoutForm', () => {
     expect(params.get('line_items[1][price]')).toBeNull();
     expect(params.get('line_items[1][price_data][product_data][name]')).toBe('Domain add-on');
     expect(params.get('line_items[1][price_data][product_data][description]')).toBe(
-      'Each extra domain is $297. Pilot and Launch each include setup on one domain.',
+      'Each extra root domain is $297 (Owner Edition, Pilot, and Launch). Pilot and Launch each include setup on one domain.',
     );
     expect(params.get('line_items[1][quantity]')).toBe('1');
     expect(params.get('metadata[booking_id]')).toBe('book_stage');

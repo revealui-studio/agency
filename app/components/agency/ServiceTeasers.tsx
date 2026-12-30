@@ -6,7 +6,7 @@ import { CONSULTATION_BOOK_PATH } from '@/lib/site';
 export const OFFERS_HEADING = 'Three ways to work with the Studio' as const;
 
 export const OFFERS_INTRO =
-  'Consultation, Pilot, and Launch are three separate offers with published prices and clear deliverables. Pick the one that fits where you are today. Consultation is paid when you book. Pilot and Launch are invoiced after we agree on scope in writing. Pilot and Launch each include setup on one domain. Each extra domain is $297.' as const;
+  'Consultation, Pilot, and Launch are three separate offers with published prices and clear deliverables. Pick the one that fits where you are today. Consultation is paid when you book. Pilot and Launch are invoiced after we agree on scope in writing. Pilot and Launch each include setup on one domain. Each extra root domain is $297 (Owner Edition, Pilot, and Launch).' as const;
 
 interface OfferCard {
   readonly id: string;
@@ -30,7 +30,7 @@ export const OFFER_CARDS: readonly OfferCard[] = [
       'A paid session of 1 to 8 hours, on a video call, to scope your work, review an existing setup, or untangle a stuck workflow.',
     includes: [
       'Live working session with Joshua Vaughn (1 to 8 hours)',
-      'Written session notes and a recommended next step',
+      'Scoped follow-up emails (Pending, Resolved, and Cancelled statuses) and an Action Asset Bundle, all within booked hours',
       'Honest assessment of whether you need a Pilot, Launch, or a simpler fix',
     ],
     notIncluded: 'Implementation work or ongoing maintenance',
@@ -61,10 +61,10 @@ export const OFFER_CARDS: readonly OfferCard[] = [
     tagline: 'Full operational flow on your domain',
     price: LAUNCH.price,
     summary:
-      'One complete business flow wired across up to 3 Adapters on your own domain, including architecture review and RevealUI Owner Edition.',
+      'One complete business flow wired across up to 4 Adapters on your own domain, including architecture review and RevealUI Owner Edition.',
     includes: [
       'Architecture work (schema, primitives, permissions, and review) inside the engagement',
-      'Up to 3 Adapters wired to your existing tool categories on one domain',
+      'Up to 4 Adapters wired to your existing tool categories on one domain',
       'RevealUI Owner Edition included for your domain, with the first year of updates and support',
       'Complete handover: code, accounts, data, runbook, and local action log',
     ],
@@ -83,7 +83,7 @@ export const OFFER_ADDONS = [
   {
     id: 'domain-add-on',
     label: `Domain add-on (${STAGE_B_PRICE})`,
-    text: 'Pilot and Launch each include setup on one domain. Each extra domain is $297 (Pilot, Launch, and Owner Edition).',
+    text: 'Pilot and Launch each include setup on one domain. Each extra root domain is $297 (Owner Edition, Pilot, and Launch).',
   },
   {
     id: CARE.id,

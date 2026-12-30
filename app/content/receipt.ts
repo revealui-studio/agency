@@ -1,7 +1,7 @@
 // Demonstration content for the homepage receipt motif.
 // Static timestamps only (never Date.now()). Not live production data.
 // Shows how a studio engagement runs: Consultation booked, $300 Consultation
-// paid when booked, notes delivered, audit-log records the receipt. No customer
+// paid when booked, Action Asset Bundle delivered, audit-log records the receipt. No customer
 // name, no case study, no invented company.
 
 import type { AuditEvent } from '@revealui/presentation';
@@ -25,7 +25,7 @@ export const RECEIPT_HERO_LINES: readonly AuditEvent[] = [
     ts: '11:15:03',
     actor: 'studio',
     action: 'delivered',
-    object: 'session notes',
+    object: 'scoped follow-up emails and an Action Asset Bundle',
   },
   {
     ts: '11:15:07',

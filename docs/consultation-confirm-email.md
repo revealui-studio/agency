@@ -18,7 +18,7 @@ Company: {company, when present}
 The Domain add-on ($297) is on this payment.
 OR
 This payment is the consultation only.
-Your session includes: Session notes and a recommended next step.
+Your session includes: Scoped follow-up emails (Pending, Resolved, and Cancelled statuses) and an Action Asset Bundle, all within booked hours.
 
 Prep: send the system you want to look at and the question you want answered. A link is usually enough.
 Questions: founder@revealui.com

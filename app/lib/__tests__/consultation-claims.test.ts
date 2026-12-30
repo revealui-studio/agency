@@ -69,9 +69,11 @@ describe('consultation public claims', () => {
     expect(source).not.toContain('STAGE_B_DETAIL');
     expect(source).not.toContain('Add the domain pack');
     expect(source).toContain('CONSULTATION_SUCCESS');
-    expect(STAGE_B_CHECKBOX).toBe('Each extra domain is $297 (Pilot, Launch and Owner Edition).');
+    expect(STAGE_B_CHECKBOX).toBe(
+      'Each extra root domain is $297 (Owner Edition, Pilot, and Launch).',
+    );
     expect(STAGE_B_HELPER).toBe(
-      'Pilot and Launch each include setup on one domain. Each extra domain is $297 (Pilot, Launch, and Owner Edition).',
+      'Pilot and Launch each include setup on one domain. Each extra root domain is $297 (Owner Edition, Pilot, and Launch).',
     );
     expect(CONSULTATION_AFTER_PAY).toBe(
       'After payment, your video call link arrives in the confirmation email and on the calendar invite.',

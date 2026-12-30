@@ -31,7 +31,7 @@ export const OG_CARD_HEADLINE = 'We build where your AI agents run, and hand you
  * Must stay equal to Consultation, Pilot, Launch, and Care.
  */
 export const OG_CARD_SKU_LINE =
-  'Consultation $300/hr, Pilot $3,997 (includes 1 Adapter), Launch $14,500 (up to 3 Adapters), Care $1,997/mo';
+  'Consultation $300/hr, Pilot $3,997 (includes 1 Adapter), Launch $14,500 (up to 4 Adapters), Care $1,997/mo';
 
 /** Catalog composition the SKU line must stay equal to. */
 export const OG_CARD_SKU_FROM_OFFERS = `${CONSULTATION.name} ${CONSULTATION.price}/hr, ${PILOT.name} ${PILOT.price} (includes ${ADAPTER_INCLUDED_ON_PILOT} Adapter), ${LAUNCH.name} ${LAUNCH.price} (up to ${ADAPTER_INCLUDED_ON_LAUNCH} Adapters), ${CARE.name} ${CARE.price}`;

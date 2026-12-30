@@ -655,8 +655,9 @@ export async function fulfillConsultation(
     if (session.siteId !== siteId || session.status !== 'open')
       throw new FulfillmentError(403, 'session-binding');
     const material: Record<string, { title: string; content: string }> = {
-      'session-notes': { title: 'Session notes', content: body.notes },
-      'recommended-next-step': { title: 'Recommended next step', content: body.nextStep },
+      // Slugs stay stable for existing pages. Titles are shown to the buyer after publication.
+      'session-notes': { title: 'Scoped follow-up', content: body.notes },
+      'recommended-next-step': { title: 'Action Asset Bundle', content: body.nextStep },
     };
     for (const [slug, content] of Object.entries(body.domainPack ?? {})) {
       material[slug] = { title: `${DOMAIN_ADD_ON_LABEL}: ${slug}`, content };

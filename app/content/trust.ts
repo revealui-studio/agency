@@ -8,7 +8,7 @@ export const TRUST_TITLE = 'Plain answers on security, control, and compliance.'
 
 export const TRUST_SHORT = [
   'Your runtime, your domain, your accounts. RevealUI Studio does not hold your customer data on a shared multi-tenant platform.',
-  'Every engagement has a defined scope: Consultation gives you session notes and a clear next step. Pilot delivers RevealUI on one domain with 1 Adapter, a runbook, and a local action log. Launch delivers up to 3 Adapters and includes Owner Edition for your domain.',
+  'Every engagement has a defined scope: Consultation includes scoped follow-up emails and an Action Asset Bundle, all within booked hours. Pilot delivers RevealUI on one domain with 1 Adapter, a runbook, and a local action log. Launch delivers up to 4 Adapters and includes Owner Edition for your domain.',
   'Inspect the public source code and documentation before making any commitment.',
 ] as const;
 

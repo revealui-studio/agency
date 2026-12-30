@@ -1,6 +1,6 @@
 /**
  * Buyer-facing extra-domain add-on. The Stripe SKU stays `stage-b`.
- * Pilot and Launch each include setup on one domain. Each extra domain is $297.
+ * Pilot and Launch each include setup on one domain. Each extra root domain is $297 (Owner Edition, Pilot, and Launch).
  * Public copy must not describe a fee as waived.
  */
 

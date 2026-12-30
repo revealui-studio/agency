@@ -3,7 +3,7 @@
  * and the calendar invite share these sentences.
  *
  * Do not describe a fee as waived or free.
- * Pilot and Launch each include setup on one domain. Each extra domain is $297.
+ * Pilot and Launch each include setup on one domain. Each extra root domain is $297 (Owner Edition, Pilot, and Launch).
  * The Stripe SKU stays stage-b. The buyer invite is the calendar event.
  */
 
@@ -29,7 +29,7 @@ export const STAGE_B_CHECKBOX = DOMAIN_ADD_ON_LINE_ITEM;
 
 /** Book-page helper. First domain setup is included in Pilot and Launch. */
 export const STAGE_B_HELPER =
-  'Pilot and Launch each include setup on one domain. Each extra domain is $297 (Pilot, Launch, and Owner Edition).';
+  'Pilot and Launch each include setup on one domain. Each extra root domain is $297 (Owner Edition, Pilot, and Launch).';
 
 /** Network book link. The pack is on the order. Do not say the fee was removed. */
 export const STAGE_B_ON_ORDER = `${DOMAIN_ADD_ON_LABEL} is included on this order.`;

@@ -136,6 +136,51 @@ function bookHttp(error: ActionError): { status: number; error: string } {
   return { status: 502, error: 'checkout' };
 }
 
+const CALENDAR_FAILURE_REASONS = [
+  'google-auth',
+  'calendar-booking-ambiguous',
+  'calendar-booking-integrity',
+  'calendar-busy-integrity',
+  'calendar-contention',
+  'calendar-list-integrity',
+  'calendar-list-pagination',
+  'calendar-refund-integrity',
+  'calendar-version-missing',
+  'booking-expiry',
+  'checkout-binding',
+  'stripe-lifecycle-unconfigured',
+  'stripe-lifecycle-unavailable',
+  'stripe-pagination',
+] as const;
+
+type CalendarFailureReason =
+  | (typeof CALENDAR_FAILURE_REASONS)[number]
+  | `google-calendar:${number}`
+  | 'provider-timeout'
+  | 'google-credential-format'
+  | 'unknown';
+
+/**
+ * Safe reason code for a failed calendar read. Only listed internal codes and
+ * numeric provider HTTP statuses pass through; anything else becomes 'unknown'.
+ * Never includes credentials, tokens, calendar ids, or provider bodies.
+ */
+export function calendarFailureReason(error: unknown): CalendarFailureReason {
+  const message = error instanceof Error ? error.message : '';
+  const known = CALENDAR_FAILURE_REASONS.find((reason) => reason === message);
+  if (known) return known;
+  const status = /^google-calendar:(\d{3})$/.exec(message);
+  if (status?.[1]) {
+    const code = Number(status[1]);
+    if (code >= 100 && code <= 599) return `google-calendar:${code}`;
+  }
+  if (error instanceof Error && (error.name === 'TimeoutError' || error.name === 'AbortError'))
+    return 'provider-timeout';
+  if (error instanceof Error && /^(DataError|InvalidCharacterError|SyntaxError)$/.test(error.name))
+    return 'google-credential-format';
+  return 'unknown';
+}
+
 async function availability(
   request: Request,
   calendar: CalendarPort,
@@ -173,8 +218,15 @@ async function availability(
       return { timezone: CONSULTATION_TZ, hours, slots };
     });
     return json(200, body);
-  } catch {
-    return json(502, { error: 'calendar' });
+  } catch (error) {
+    // Log the reason code only, so a hosted failure can be diagnosed from runtime logs.
+    console.error(
+      `consultation availability: calendar read failed (${calendarFailureReason(error)})`,
+    );
+    return json(503, {
+      error: 'calendar-unavailable',
+      message: 'Open slots cannot be loaded right now. Try again shortly.',
+    });
   }
 }
 

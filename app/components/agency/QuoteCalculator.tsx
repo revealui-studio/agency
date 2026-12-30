@@ -252,7 +252,7 @@ export function QuoteCalculator() {
               ) : null}
               {quote.stopQuoting || outcome !== 'consultation' ? null : (
                 <LinkButton
-                  href={`${CONSULTATION_BOOK_PATH}?hours=${consultationHours}&stage_b=${stageB ? 'true' : 'false'}`}
+                  href={`${CONSULTATION_BOOK_PATH}?hours=${consultationHours}`}
                   className="w-full justify-center"
                 >
                   Book a Consultation

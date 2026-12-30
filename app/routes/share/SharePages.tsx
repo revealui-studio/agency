@@ -28,8 +28,8 @@ export function shareHome(slug: string) {
           {STAGE_B_ADDON} {STAGE_B_DETAIL}
         </p>
         <p>
-          Pilot and Launch each include setup on one domain. Each extra domain is $297. The studio
-          attaches the DNS.
+          Pilot and Launch each include setup on one domain. Each extra root domain is $297 (Owner
+          Edition, Pilot, and Launch). The studio attaches the DNS.
         </p>
       </Frame>
     );

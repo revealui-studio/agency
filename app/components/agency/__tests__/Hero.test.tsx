@@ -42,11 +42,12 @@ describe('Studio hero', () => {
     expect(screen.queryByRole('link', { name: INTRO_NAME })).not.toBeInTheDocument();
   });
 
-  it('labels the sample receipt and shows paid Consultation before delivered notes', () => {
+  it('labels the sample receipt and shows paid Consultation before the delivered Action Asset Bundle', () => {
     render(<Hero />);
     const receipt = screen.getByRole('region', { name: 'Local action log (sample record)' });
     expect(receipt).toHaveTextContent('paid');
-    expect(receipt).toHaveTextContent('session notes');
+    expect(receipt).toHaveTextContent('scoped follow-up emails and an Action Asset Bundle');
+    expect(receipt).not.toHaveTextContent('session notes');
     expect(
       screen.getByText(
         'Every supported agent action records who acted, what changed, and when, on your own domain.',

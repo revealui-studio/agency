@@ -36,7 +36,7 @@ export const SHARE_SEED: Readonly<Record<string, Readonly<Record<string, string>
     'home.txt': exampleNote('/', [
       'Share page for demo.revealuistudio.com.',
       `${STAGE_B_ADDON} ${STAGE_B_DETAIL}`,
-      'Pilot and Launch each include setup on one domain. Each extra domain is $297.',
+      'Pilot and Launch each include setup on one domain. Each extra root domain is $297 (Owner Edition, Pilot, and Launch).',
       'The studio attaches the DNS.',
     ]),
     ...domainPackFiles,

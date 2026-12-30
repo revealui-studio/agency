@@ -34,7 +34,8 @@ a refund.
 ## Consultation deliverable and share fulfillment
 
 `CONSULTATION_DELIVERABLE` in `app/lib/engagements.ts` owns the advertised
-session scope: session notes and a recommended next step. Booking, confirmation,
+session scope: scoped follow-up emails (Pending, Resolved, and Cancelled statuses)
+and an Action Asset Bundle, all within booked hours. Booking, confirmation,
 the calendar invite, process copy, and the checklist consume that same scope.
 Payment and scheduling confirmation does not establish that session notes or a
 domain pack have been delivered. The optional domain pack retains its separate

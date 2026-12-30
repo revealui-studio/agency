@@ -35,7 +35,7 @@ describe('ServicesPage', () => {
     const text = container.textContent ?? '';
     expect(text).not.toMatch(/done.for.you|managed|handed over on your accounts/i);
     expect(text).toContain(
-      'Pilot and Launch each include setup on one domain. Each extra domain is $297',
+      'Pilot and Launch each include setup on one domain. Each extra root domain is $297 (Owner Edition, Pilot, and Launch)',
     );
     expect(text).not.toMatch(/Stage B|Pro Perpetual|\u2014|\u2013/);
   });

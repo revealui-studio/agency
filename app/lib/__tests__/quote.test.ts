@@ -41,9 +41,9 @@ describe('buildQuote', () => {
       'Included',
       '$297',
     ]);
-    expect(launch.lines[0]?.detail).toContain('Up to 3 Adapters, set up on one domain');
+    expect(launch.lines[0]?.detail).toContain('Up to 4 Adapters, set up on one domain');
     expect(launch.lines.find((line) => line.id === 'stage-b-list')?.title).toBe(
-      'Each extra domain',
+      'Each extra root domain',
     );
   });
 
@@ -130,7 +130,9 @@ describe('buildQuote', () => {
     expect(quote.lines.find((line) => line.id === 'stage-b')?.price).toBe('Included');
     expect(quote.lines.find((line) => line.id === 'stage-b')?.title).toBe('Setup on one domain');
     expect(quote.lines.find((line) => line.id === 'stage-b-list')?.price).toBe('$297');
-    expect(quote.lines.find((line) => line.id === 'stage-b-list')?.title).toBe('Each extra domain');
+    expect(quote.lines.find((line) => line.id === 'stage-b-list')?.title).toBe(
+      'Each extra root domain',
+    );
     expect(quote.lines.some((line) => line.id === 'stage-b-credit')).toBe(false);
   });
 
@@ -148,25 +150,25 @@ describe('buildQuote', () => {
     expect(quote.lines.find((line) => line.id === 'adapter-extra')?.title).toBe(
       'Adapter (extra) (2)',
     );
-    expect(quote.lines.find((line) => line.id === 'adapter-extra')?.price).toBe('$4,994');
+    expect(quote.lines.find((line) => line.id === 'adapter-extra')?.price).toBe('$5,994');
     expect(quote.lines.find((line) => line.id === 'adapter-extra')?.detail).toContain(
       '2nd and later',
     );
     expect(JSON.stringify(quote)).not.toMatch(/Not sold alone/);
   });
 
-  it('includes up to 3 Adapters on Launch and prices the 4th and later', () => {
+  it('includes up to 4 Adapters on Launch and prices the 5th and later', () => {
     const quote = buildQuote({
       hoster: 'studio',
       outcome: 'launch',
       places: 'one',
       adapterExtras: 1,
     });
-    expect(quote.lines.find((line) => line.id === 'adapter-included')?.detail).toContain('up to 3');
+    expect(quote.lines.find((line) => line.id === 'adapter-included')?.detail).toContain('up to 4');
     expect(quote.lines.find((line) => line.id === 'adapter-extra')?.title).toBe('Adapter (extra)');
-    expect(quote.lines.find((line) => line.id === 'adapter-extra')?.price).toBe('$2,497');
+    expect(quote.lines.find((line) => line.id === 'adapter-extra')?.price).toBe('$2,997');
     expect(quote.lines.find((line) => line.id === 'adapter-extra')?.detail).toContain(
-      '4th and later',
+      '5th and later',
     );
   });
 
@@ -193,7 +195,7 @@ describe('buildQuote', () => {
       stageB: true,
     });
     expect(withAdapter.lines.map((line) => line.title)).toEqual([CARE.name, 'Adapter']);
-    expect(withAdapter.lines.map((line) => line.price)).toEqual([CARE.price, '$2,497']);
+    expect(withAdapter.lines.map((line) => line.price)).toEqual([CARE.price, '$2,997']);
     expect(withAdapter.lines.some((line) => line.id.startsWith('stage-b'))).toBe(false);
     expect(CARE_PUBLIC_LABEL).toBe(`${CARE.name} ${CARE.price}`);
   });

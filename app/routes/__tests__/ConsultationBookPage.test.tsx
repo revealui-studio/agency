@@ -512,4 +512,68 @@ describe('ConsultationBookCancelPage', () => {
     expect(again.className).toContain('w-full');
     expect(again.className).toContain('min-h-12');
   });
+  it('treats a calendar-unavailable 503 as a temporary failure with an email fallback', async () => {
+    vi.stubGlobal('fetch', () =>
+      Promise.resolve(
+        new Response(
+          JSON.stringify({
+            error: 'calendar-unavailable',
+            message: 'Open slots cannot be loaded right now. Try again shortly.',
+          }),
+          { status: 503, headers: { 'content-type': 'application/json' } },
+        ),
+      ),
+    );
+    render(<ConsultationBookPage />);
+    expect(await screen.findByText('Could not load open slots.')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Try again' })).toBeInTheDocument();
+    expect(screen.queryByText('Booking is not available on this server yet.')).toBeNull();
+    expect(screen.getByText(/Prefer to book by email\?/)).toBeInTheDocument();
+  });
+
+  it('ignores the retired stage_b query parameter', async () => {
+    window.history.pushState({}, '', '/consultation/book?hours=1&stage_b=true');
+    const posted: unknown[] = [];
+    vi.stubGlobal('fetch', (input: RequestInfo | URL, init?: RequestInit) => {
+      const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
+      if (url.includes('/api/consultation/book') && init?.body) {
+        posted.push(JSON.parse(String(init.body)));
+        return Promise.resolve(
+          new Response(
+            JSON.stringify({
+              booking_id: 'book_q',
+              checkout_url: 'https://checkout.stripe.com/c/pay/cs_test_q',
+            }),
+            { status: 200, headers: { 'content-type': 'application/json' } },
+          ),
+        );
+      }
+      return Promise.resolve(
+        new Response(
+          JSON.stringify({
+            timezone: 'America/New_York',
+            hours: 1,
+            slots: [
+              {
+                start: '2026-01-07T14:00:00.000Z',
+                end: '2026-01-07T15:00:00.000Z',
+                label: '9:00 AM',
+              },
+            ],
+          }),
+          { status: 200, headers: { 'content-type': 'application/json' } },
+        ),
+      );
+    });
+    render(<ConsultationBookPage onCheckout={() => {}} />);
+    fireEvent.click(await screen.findByRole('radio', { name: /9:00 AM/ }));
+    expect(screen.getByText('Due today $300.')).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText('Name'), { target: { value: 'Ada Buyer' } });
+    fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'ada@example.com' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Continue to payment' }));
+    await waitFor(() => {
+      expect(posted).toHaveLength(1);
+    });
+    expect(posted[0]).toMatchObject({ stage_b: false });
+  });
 });

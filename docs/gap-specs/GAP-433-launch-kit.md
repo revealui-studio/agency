@@ -39,7 +39,7 @@ The coordination-repo copy of this kit was not reachable from this checkout. Thi
 | Enterprise | Inquire / contact sales | Unlimited sites, users, and agent tasks on the published table. Customer still self-hosts. |
 | RevealUI Owner Edition | $1,900 one-time, first year of updates and email support included, then $380/yr to renew | If someone asks about a one-time license. Say: "One-time, self-hosted license for your domain." "Built and licensed for your domain." "Includes Pro and Max on one licensed domain, up to 15 sites, 100 users and 50,000 agent tasks a month, on infrastructure you own." Do not say lifetime, buy once, or Pro Perpetual. |
 
-Each extra domain is $297 (Pilot, Launch and Owner Edition).
+Each extra root domain is $297 (Owner Edition, Pilot, and Launch).
 
 Max is **$99/mo**. Do not write **$299**.
 
@@ -177,7 +177,7 @@ No. RevealUI is not SOC 2 certified, and RevealUI Studio is not SOC 2 or ISO 270
 **“Can you just host it / build it for me?”**
 
 ```
-This thread is the self-host product. If you want RevealUI Studio to implement it: Consultation is $300 (tax $0, default one hour), Pilot is $3,997 (includes 1 Adapter), Launch is $14,500 (up to 3 Adapters). Adapter is $2,497 and is not sold alone. A 30-minute intro is on https://revealuistudio.com. Product licenses stay on https://revealui.com.
+This thread is the self-host product. If you want RevealUI Studio to implement it: Consultation is $300 (tax $0, default one hour), Pilot is $3,997 (includes 1 Adapter), Launch is $14,500 (up to 4 Adapters). Adapter is $2,997 and is not sold alone. A 30-minute intro is on https://revealuistudio.com. Product licenses stay on https://revealui.com.
 ```
 
 That stub is the only Studio price block. It has no Care line. It has no waiver line. It has no Pilot line.

@@ -36,7 +36,7 @@ export const HERO_RESULT =
   'Work directly with Joshua Vaughn, the founder and builder of RevealUI. We agree on scope, deliverables, and maintenance responsibilities in writing before work starts.' as const;
 
 export const HERO_MENU =
-  `${CONSULTATION.name} ${CONSULTATION.price}/hr (1 to 8 hours) | ${PILOT.name} ${PILOT.price} (1 domain, 1 Adapter) | ${LAUNCH.name} ${LAUNCH.price} (1 domain, up to 3 Adapters) | ${ADAPTER.name} ${ADAPTER.price} (add-on) | ${CARE.name} ${CARE.price} (optional) | ${DOMAIN_ADD_ON_LABEL} ${STAGE_B_PRICE}.` as const;
+  `${CONSULTATION.name} ${CONSULTATION.price}/hr (1 to 8 hours) | ${PILOT.name} ${PILOT.price} (1 domain, 1 Adapter) | ${LAUNCH.name} ${LAUNCH.price} (1 domain, up to 4 Adapters) | ${ADAPTER.name} ${ADAPTER.price} (add-on) | ${CARE.name} ${CARE.price} (optional) | ${DOMAIN_ADD_ON_LABEL} ${STAGE_B_PRICE}.` as const;
 
 export const HERO_PROOF = RECEIPT_HERO_CAPTION.text;
 

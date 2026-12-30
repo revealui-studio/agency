@@ -22,7 +22,7 @@ describe('QuoteCalculator', () => {
     expect(screen.queryByLabelText('Consultation hours')).not.toBeInTheDocument();
     expect(
       screen.getByRole('checkbox', {
-        name: 'Each extra domain is $297 (Pilot, Launch and Owner Edition).',
+        name: 'Each extra root domain is $297 (Owner Edition, Pilot, and Launch).',
       }),
     ).not.toBeChecked();
     expect(screen.getByRole('link', { name: 'Book a Consultation' })).toHaveAttribute(
@@ -81,12 +81,12 @@ describe('QuoteCalculator', () => {
     expect(screen.getByText('$1,200')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Book a Consultation' })).toHaveAttribute(
       'href',
-      `${CONSULTATION_BOOK_PATH}?hours=4&stage_b=false`,
+      `${CONSULTATION_BOOK_PATH}?hours=4`,
     );
     expect(container.textContent ?? '').not.toMatch(/\bHour\b/);
     expect(
       screen.queryByRole('checkbox', {
-        name: 'Each extra domain is $297 (Pilot, Launch and Owner Edition).',
+        name: 'Each extra root domain is $297 (Owner Edition, Pilot, and Launch).',
       }),
     ).not.toBeInTheDocument();
     expect(screen.queryByRole('checkbox', { name: /On Care/ })).not.toBeInTheDocument();
@@ -98,13 +98,13 @@ describe('QuoteCalculator', () => {
     render(<QuoteCalculator />);
     fireEvent.click(screen.getByRole('radio', { name: OUTCOME_OPTIONS[0].label }));
     expect(screen.queryByLabelText('Extra Adapters')).not.toBeInTheDocument();
-    expect(screen.queryByText('$2,497')).not.toBeInTheDocument();
+    expect(screen.queryByText('$2,997')).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole('radio', { name: OUTCOME_OPTIONS[1].label }));
     fireEvent.change(screen.getByLabelText('Extra Adapters'), { target: { value: '1' } });
-    expect(screen.getByText('$2,497')).toBeInTheDocument();
+    expect(screen.getByText('$2,997')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('radio', { name: OUTCOME_OPTIONS[0].label }));
     expect(screen.queryByLabelText('Extra Adapters')).not.toBeInTheDocument();
-    expect(screen.queryByText('$2,497')).not.toBeInTheDocument();
+    expect(screen.queryByText('$2,997')).not.toBeInTheDocument();
   });
 
   it('offers Care and prices an added Adapter without a Domain add-on charge', () => {
@@ -115,10 +115,10 @@ describe('QuoteCalculator', () => {
     expect(screen.getByRole('heading', { name: CARE.name })).toBeInTheDocument();
     expect(screen.getByLabelText('Adapters')).toBeInTheDocument();
     fireEvent.change(screen.getByLabelText('Adapters'), { target: { value: '1' } });
-    expect(screen.getByText('$2,497')).toBeInTheDocument();
+    expect(screen.getByText('$2,997')).toBeInTheDocument();
     expect(
       screen.queryByRole('checkbox', {
-        name: 'Each extra domain is $297 (Pilot, Launch and Owner Edition).',
+        name: 'Each extra root domain is $297 (Owner Edition, Pilot, and Launch).',
       }),
     ).not.toBeInTheDocument();
   });
@@ -128,17 +128,17 @@ describe('QuoteCalculator', () => {
     fireEvent.click(screen.getByRole('radio', { name: OUTCOME_OPTIONS[0].label }));
     expect(
       screen.queryByRole('checkbox', {
-        name: 'Each extra domain is $297 (Pilot, Launch and Owner Edition).',
+        name: 'Each extra root domain is $297 (Owner Edition, Pilot, and Launch).',
       }),
     ).not.toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Book a Consultation' })).toHaveAttribute(
       'href',
-      `${CONSULTATION_BOOK_PATH}?hours=1&stage_b=false`,
+      `${CONSULTATION_BOOK_PATH}?hours=1`,
     );
     fireEvent.click(screen.getByRole('radio', { name: OUTCOME_OPTIONS[1].label }));
     fireEvent.click(
       screen.getByRole('checkbox', {
-        name: 'Each extra domain is $297 (Pilot, Launch and Owner Edition).',
+        name: 'Each extra root domain is $297 (Owner Edition, Pilot, and Launch).',
       }),
     );
     expect(screen.queryByRole('checkbox', { name: /waive/i })).not.toBeInTheDocument();

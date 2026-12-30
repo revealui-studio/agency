@@ -3,10 +3,10 @@
  *
  * Stranger-facing ladder (2026-09-26): Consultation, Pilot, Launch.
  * Pilot is $3,997 and includes 1 Adapter. Launch is the published contracts
- * list and includes up to 3 Adapters. Proof Sprint is retired as the public
+ * list and includes up to 4 Adapters. Proof Sprint is retired as the public
  * middle name. Architecture stays inside Launch.
  *
- * Adapter is a public add-on at $2,497 (one tool category per unit). It is
+ * Adapter is a public add-on at $2,997 (one tool category per unit). It is
  * not a fourth homepage card and is not sold alone.
  *
  * Care is an optional export and is not on the homepage trio. A scoped
@@ -47,35 +47,36 @@ export interface PublicOffer {
 
 export const CONSULTATION_PRICE = '$300' as const;
 /** Advertised session scope. A share URL or the Domain add-on is not part of this promise. */
-export const CONSULTATION_DELIVERABLE = 'Session notes and a recommended next step.' as const;
+export const CONSULTATION_DELIVERABLE =
+  'Scoped follow-up emails (Pending, Resolved, and Cancelled statuses) and an Action Asset Bundle, all within booked hours.' as const;
 export const PILOT_PRICE = '$3,997' as const;
 
 /** Published Launch list from `@revealui/contracts/pricing` (0.12.0 is $14,500). */
 export const LAUNCH_PRICE = LAUNCH_PACKAGE_PRICE;
 
-/** Each extra domain is $297 (Pilot, Launch and Owner Edition). Pilot and Launch each include setup on one domain. The first domain is not charged as a Domain add-on. Not a homepage SKU. SKU id stays stage-b. */
+/** Each extra root domain is $297 (Owner Edition, Pilot, and Launch). Pilot and Launch each include setup on one domain. The first domain is not charged as a Domain add-on. Not a homepage SKU. SKU id stays stage-b. */
 export const STAGE_B_PRICE = '$297' as const;
 /** List price in cents. Matches STAGE_B_PRICE. */
 export const STAGE_B_CENTS = 29_700 as const;
-/** Pilot and Launch each include setup on one domain. Each extra domain is $297. */
+/** Pilot and Launch each include setup on one domain. Each extra root domain is $297 (Owner Edition, Pilot, and Launch). */
 export const SETUP_ON_ONE_DOMAIN =
-  'Pilot and Launch each include setup on one domain. Each extra domain is $297.' as const;
+  'Pilot and Launch each include setup on one domain. Each extra root domain is $297 (Owner Edition, Pilot, and Launch).' as const;
 /** Extra-domain list line. Not charged on the first domain. */
 export const EXTRA_DOMAIN_LINE =
-  'Each extra domain is $297 (Pilot, Launch and Owner Edition).' as const;
+  'Each extra root domain is $297 (Owner Edition, Pilot, and Launch).' as const;
 /** Studio add-ons line from the locked master offer. */
 export const ADDONS_LINE =
-  'Adapter $2,497 (added to Pilot, Launch or Care; never sold alone). Each extra domain is $297 (Pilot, Launch and Owner Edition).' as const;
+  'Adapter $2,997 (added to Pilot, Launch or Care; never sold alone). Each extra root domain is $297 (Owner Edition, Pilot, and Launch).' as const;
 /** Buyer line for an extra domain. */
 export const DOMAIN_ADD_ON_LINE_ITEM = EXTRA_DOMAIN_LINE;
 
 export const CARE_PRICE = '$1,997/mo' as const;
 
 /** One tool category. Extras, or a scoped Adapter while on Care. Not sold alone. */
-export const ADAPTER_PRICE = '$2,497' as const;
-export const ADAPTER_CENTS = 249_700 as const;
+export const ADAPTER_PRICE = '$2,997' as const;
+export const ADAPTER_CENTS = 299_700 as const;
 export const ADAPTER_INCLUDED_ON_PILOT = 1 as const;
-export const ADAPTER_INCLUDED_ON_LAUNCH = 3 as const;
+export const ADAPTER_INCLUDED_ON_LAUNCH = 4 as const;
 
 /** Categorical tool names only. No vendor or competitor company brands. */
 export const ADAPTER_CATEGORIES =
@@ -103,7 +104,7 @@ export const PILOT_CREDIT_LINE =
   '100% of the Pilot price credits to Launch within 45 days.' as const;
 
 export const OWNER_EDITION_POLICY_EXTRA_DOMAIN =
-  'Each extra domain is $297 (Pilot, Launch and Owner Edition).' as const;
+  'Each extra root domain is $297 (Owner Edition, Pilot, and Launch).' as const;
 export const OWNER_EDITION_POLICY_LAUNCH =
   'Launch includes Owner Edition for your domain, with the first year of updates and support.' as const;
 export const OWNER_EDITION_POLICY_CARE =
@@ -136,18 +137,18 @@ export const LAUNCH = {
   id: 'launch-package',
   name: 'Launch',
   price: LAUNCH_PRICE,
-  tagline: 'Up to 3 Adapters, set up on one domain.',
+  tagline: 'Up to 4 Adapters, set up on one domain.',
   description:
-    'Up to 3 Adapters, set up on one domain. Launch includes Owner Edition for your domain, with the first year of updates and support. You own the result.',
+    'Up to 4 Adapters, set up on one domain. Launch includes Owner Edition for your domain, with the first year of updates and support. You own the result.',
   includes: [
-    'Up to 3 Adapters',
+    'Up to 4 Adapters',
     'Set up on one domain',
     'Owner Edition for your domain, with the first year of updates and support',
     'You own the result',
   ],
   notIncluded: [
     `Care (${CARE_PRICE}), which is optional`,
-    'A fourth Adapter at list price',
+    'A fifth Adapter at list price',
     'A multi-month platform',
     'An “AI” headline',
   ],
@@ -158,8 +159,8 @@ export const LAUNCH = {
 export const PUBLIC_OFFERS = [CONSULTATION, PILOT, LAUNCH] as const;
 
 /**
- * Public add-on. Not in PUBLIC_OFFERS. Pilot includes 1. Launch includes up to 3.
- * $2,497 buys an extra, or a scoped Adapter while on Care ($1,997/mo). Refuse Adapter-only.
+ * Public add-on. Not in PUBLIC_OFFERS. Pilot includes 1. Launch includes up to 4.
+ * $2,997 buys an extra, or a scoped Adapter while on Care ($1,997/mo). Refuse Adapter-only.
  */
 export const ADAPTER_CARE_HELP =
   `Scoped Adapter while on Care (${CARE_PRICE}). ${ADAPTER_PRICE}. One tool category.` as const;
@@ -175,7 +176,7 @@ export const ADAPTER = {
   name: 'Adapter',
   price: ADAPTER_PRICE,
   tagline: 'One tool category on Pilot, Launch, or Care.',
-  description: `${ADAPTER_DEFINITION} Pilot includes 1. Launch includes up to 3. List price is for extras. ${ADAPTER_CARE_HELP} Not sold alone.`,
+  description: `${ADAPTER_DEFINITION} Pilot includes 1. Launch includes up to 4. List price is for extras. ${ADAPTER_CARE_HELP} Not sold alone.`,
 } as const;
 
 /** Adapter is how one tool category stays on Pilot, Launch, or Care. */

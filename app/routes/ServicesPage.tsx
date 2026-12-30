@@ -14,7 +14,8 @@ export const SERVICES_TABLE = [
     offer: 'Consultation',
     price: `${CONSULTATION.price}/hr (1 to 8 hours)`,
     scope: 'Scope, review, or architecture on a video call',
-    includes: 'Session notes and a recommended next step',
+    includes:
+      'Scoped follow-up emails (Pending, Resolved, and Cancelled statuses) and an Action Asset Bundle, all within booked hours',
     payment: 'Paid when booking',
   },
   {
@@ -28,7 +29,7 @@ export const SERVICES_TABLE = [
   {
     offer: 'Launch',
     price: LAUNCH.price,
-    scope: '1 domain, up to 3 Adapters',
+    scope: '1 domain, up to 4 Adapters',
     includes:
       'Architecture, live operational flow, Owner Edition (first year updates and support), runbook, local action log',
     payment: 'Half to start, half on delivery',
@@ -142,8 +143,8 @@ export function ServicesPage() {
                 Domain add-on ({STAGE_B_PRICE})
               </dt>
               <dd className="mt-2 text-base text-muted-foreground">
-                Pilot and Launch each include setup on one domain. Each extra domain is $297 (Pilot,
-                Launch, and Owner Edition).
+                Pilot and Launch each include setup on one domain. Each extra root domain is $297
+                (Owner Edition, Pilot, and Launch).
               </dd>
             </div>
             <div>

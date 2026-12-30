@@ -192,10 +192,10 @@ describe('buyer-facing tool names', () => {
       ...ownerInvoice.lines.map((line) => line.label),
     );
     expect(guestInvoice.lines.map((line) => line.label)).toEqual([
-      'Each extra domain is $297 (Pilot, Launch and Owner Edition).',
+      'Each extra root domain is $297 (Owner Edition, Pilot, and Launch).',
     ]);
     expect(DOMAIN_ADD_ON_LINE_ITEM).toBe(
-      'Each extra domain is $297 (Pilot, Launch and Owner Edition).',
+      'Each extra root domain is $297 (Owner Edition, Pilot, and Launch).',
     );
     expect(STAGE_B_CHECKBOX).toBe(DOMAIN_ADD_ON_LINE_ITEM);
 

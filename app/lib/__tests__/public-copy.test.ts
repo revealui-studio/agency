@@ -212,7 +212,12 @@ describe('public copy gates', () => {
     expect(PROOF_GAP_CHECK_COUNT).toBe(count);
     expect(PROOF_GAP_SCORE_PROMPT).toContain(`/ ${count} checks`);
     const pdf = pdfPageText(readFileSync(path.join(repoRoot, 'public/proof-gap-checklist.pdf')));
-    expect(pdf).toContain(CONSULTATION_DELIVERABLE);
+    // The longer locked deliverable wraps onto a second PDF text line.
+    const pdfLinesJoined = pdf.replace(/\) Tj ET\nBT[^\n]*?\(/g, ' ');
+    // PDF literal strings escape parentheses.
+    const pdfText = pdfLinesJoined.replace(/\\([()])/g, '$1');
+    expect(pdfText).toContain(CONSULTATION_DELIVERABLE);
+    expect(pdfText).toContain('Each extra root domain is $297 (Owner Edition, Pilot, and Launch).');
     expect(pdf).not.toMatch(/living pack|session share URL|one business day/i);
     expect(pdf).toContain(`/ ${count} checks`);
     for (const section of PROOF_GAP_SECTIONS) {
@@ -497,7 +502,7 @@ describe('public copy gates', () => {
     expect(OG_CARD_HEADLINE).toBe(HERO_HEADLINE);
     expect(OG_CARD_HEADLINE).not.toBe(HERO_SHOP_LINE);
     expect(OG_CARD_SKU_LINE).toBe(
-      'Consultation $300/hr, Pilot $3,997 (includes 1 Adapter), Launch $14,500 (up to 3 Adapters), Care $1,997/mo',
+      'Consultation $300/hr, Pilot $3,997 (includes 1 Adapter), Launch $14,500 (up to 4 Adapters), Care $1,997/mo',
     );
     expect(OG_CARD_SKU_LINE).toBe(OG_CARD_SKU_FROM_OFFERS);
     expect(OG_CARD_SKU_LINE).not.toContain('Proof Sprint');
@@ -521,10 +526,11 @@ describe('public copy gates', () => {
     // Raster walk: utf-8 readFile of public/ misses PNG. tEXt chunks are
     // written by scripts/gen-og-card.mjs so the committed bytes stay honest.
     expect(png.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]))).toBe(true);
-    // Brand's approved Studio 2027 card (sha256 a1a700b3) carries no tEXt chunks,
-    // so pin the exact approved bytes instead of the generator's text chunks.
+    // Derived from Brand's approved Studio 2027 card (sha256 a1a700b3), changing
+    // only the Adapter count from 3 to 4. It carries no tEXt chunks,
+    // so pin the exact bytes instead of the generator's text chunks.
     expect(createHash('sha256').update(png).digest('hex')).toBe(
-      'a1a700b3b55d3c4caf8681ff03f18cc5bf08d09cc1315affc92b3aeb2b2e500e',
+      '681cde411ff4f547c7f4c9cc2e4c4b38f758cf951e096b81540038f594452d84',
     );
     expect(pngLatin1).not.toMatch(bannedRaster);
     expect(pngLatin1).not.toContain('A local studio for a site or booking flow.');
@@ -677,7 +683,7 @@ describe('public copy gates', () => {
     expect(jsonLd).toContain('"name": "Consultation"');
     expect(jsonLd).toContain('"name": "Pilot"');
     expect(jsonLd).toContain('"name": "Adapter"');
-    expect(jsonLd).toContain('"price": "2497"');
+    expect(jsonLd).toContain('"price": "2997"');
     expect(jsonLd).not.toContain('"name": "Proof Sprint"');
     expect(jsonLd).toContain('"name": "Launch"');
     expect(jsonLd).toContain('"price": "300"');
@@ -708,13 +714,13 @@ describe('public copy gates', () => {
       jsonLd.indexOf('"name": "Launch"'),
       jsonLd.indexOf('"name": "Adapter"'),
     );
-    expect(launchOffer).toContain('Up to 3 Adapters, set up on one domain.');
+    expect(launchOffer).toContain('Up to 4 Adapters, set up on one domain.');
     expect(launchOffer).toContain('You own the result.');
     expect(quote).toContain("DEFAULT_OUTCOME: Outcome = 'plan'");
     expect(quote).toContain("label: 'Consultation: $300/hr (1 to 8 hours on a video call)'");
     expect(quote).toContain("label: 'Pilot: $3,997 (one domain, 1 Adapter)'");
     expect(quote).toContain(
-      "label: 'Launch: $14,500 (one domain, up to 3 Adapters, Owner Edition included)'",
+      "label: 'Launch: $14,500 (one domain, up to 4 Adapters, Owner Edition included)'",
     );
     expect(quote).toContain('Software licenses live separately on');
     expect(quote).not.toContain('outcome validation or proof of work. Licenses');
@@ -912,12 +918,12 @@ describe('public copy gates', () => {
     expect(offers).toContain("name: 'Pilot'");
     expect(offers).toContain("name: 'Launch'");
     expect(offers).not.toMatch(/name: 'Knowledge Graph'/);
-    expect(offers).toContain('Up to 3 Adapters, set up on one domain');
+    expect(offers).toContain('Up to 4 Adapters, set up on one domain');
     expect(PUBLIC_OFFERS).toHaveLength(3);
     expect(quote).toContain("label: 'Consultation: $300/hr (1 to 8 hours on a video call)'");
     expect(quote).toContain("label: 'Pilot: $3,997 (one domain, 1 Adapter)'");
     expect(quote).toContain(
-      "label: 'Launch: $14,500 (one domain, up to 3 Adapters, Owner Edition included)'",
+      "label: 'Launch: $14,500 (one domain, up to 4 Adapters, Owner Edition included)'",
     );
     expect(quote).not.toMatch(/Knowledge Graph/);
     expect(quote).not.toMatch(/RevMind/);

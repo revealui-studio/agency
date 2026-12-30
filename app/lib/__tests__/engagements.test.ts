@@ -85,8 +85,8 @@ describe('public studio offers', () => {
     expect(PILOT.description).not.toMatch(/\bdemo\b/i);
     expect(PILOT.description).not.toMatch(/\bSpec\b/);
     expect(PILOT.description).not.toMatch(/Proof Sprint/);
-    expect(LAUNCH.description).toMatch(/Up to 3 Adapters, set up on one domain/);
-    expect(LAUNCH.includes).toContain('Up to 3 Adapters');
+    expect(LAUNCH.description).toMatch(/Up to 4 Adapters, set up on one domain/);
+    expect(LAUNCH.includes).toContain('Up to 4 Adapters');
     expect(LAUNCH.includes).toContain('Set up on one domain');
     expect(PUBLIC_OFFERS).toHaveLength(3);
     expect(LAUNCH.description).not.toMatch(/\$\d/);
@@ -112,14 +112,14 @@ describe('public studio offers', () => {
   it('prices Adapter as an add-on that is not a fourth homepage card', () => {
     expect(PUBLIC_OFFERS.map((offer) => offer.name)).not.toContain(ADAPTER.name);
     expect(ADAPTER.price).toBe(ADAPTER_PRICE);
-    expect(ADAPTER.price).toBe('$2,497');
-    expect(ADAPTER_CENTS).toBe(249_700);
+    expect(ADAPTER.price).toBe('$2,997');
+    expect(ADAPTER_CENTS).toBe(299_700);
     expect(PILOT.description).toMatch(/with 1 Adapter/);
-    expect(LAUNCH.description).toMatch(/Up to 3 Adapters/);
+    expect(LAUNCH.description).toMatch(/Up to 4 Adapters/);
     expect(ADAPTER.description).toMatch(/Not sold alone/);
     expect(ADAPTER.description).toMatch(/while on Care \(\$1,997\/mo\)/);
     expect(ADAPTER_CARE_HELP).toBe(
-      'Scoped Adapter while on Care ($1,997/mo). $2,497. One tool category.',
+      'Scoped Adapter while on Care ($1,997/mo). $2,997. One tool category.',
     );
     expect(ADAPTER_CALC_LABEL).toBe('Adapter: one tool category, one custom integration');
     expect(LAUNCH.notIncluded).toContain(`Care (${CARE_PRICE}), which is optional`);
@@ -133,7 +133,7 @@ describe('public studio offers', () => {
       'field-service CRM / estimating / dispatch, gallery / proofing, shopping cart, phone / SMS, calendar, payments / wallets, or labs / fulfillment',
     );
     expect(ADAPTER.description).toBe(
-      `${ADAPTER_DEFINITION} Pilot includes 1. Launch includes up to 3. List price is for extras. ${ADAPTER_CARE_HELP} Not sold alone.`,
+      `${ADAPTER_DEFINITION} Pilot includes 1. Launch includes up to 4. List price is for extras. ${ADAPTER_CARE_HELP} Not sold alone.`,
     );
     expect(ADAPTER.description).not.toMatch(/MCP/i);
     expect(ADAPTER.description).not.toMatch(/\u2014/);

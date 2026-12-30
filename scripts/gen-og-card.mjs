@@ -24,9 +24,9 @@ const HEADLINE = 'We build where your AI agents run, and hand you the keys.';
 const HEADLINE_ROW_1 = 'We build where your AI agents run,';
 const HEADLINE_ROW_2 = 'and hand you the keys.';
 const SKU_LINE =
-  'Consultation $300/hr, Pilot $3,997 (includes 1 Adapter), Launch $14,500 (up to 3 Adapters), Care $1,997/mo';
+  'Consultation $300/hr, Pilot $3,997 (includes 1 Adapter), Launch $14,500 (up to 4 Adapters), Care $1,997/mo';
 const SKU_ROW_1 = 'Consultation $300/hr, Pilot $3,997 (includes 1 Adapter),';
-const SKU_ROW_2 = 'Launch $14,500 (up to 3 Adapters), Care $1,997/mo';
+const SKU_ROW_2 = 'Launch $14,500 (up to 4 Adapters), Care $1,997/mo';
 const BOOKING_LINE = 'Book a Consultation.';
 const URL_LINE = 'revealuistudio.com';
 const PLATE = '#060d1a';

@@ -40,7 +40,9 @@ describe('consultation mail copy', () => {
     );
     expect(CONSULTATION.description).not.toContain(CONSULTATION_DELIVERABLE);
     expect(CONSULTATION.includes).not.toContain(CONSULTATION_DELIVERABLE);
-    expect(CONSULTATION_DELIVERABLE).toBe('Session notes and a recommended next step.');
+    expect(CONSULTATION_DELIVERABLE).toBe(
+      'Scoped follow-up emails (Pending, Resolved, and Cancelled statuses) and an Action Asset Bundle, all within booked hours.',
+    );
     expect(CONSULTATION_DELIVERABLE).not.toMatch(/each extra domain|Domain add-on/i);
     expect(CONSULTATION.description).not.toMatch(/each extra domain|Domain add-on/i);
     for (const stage_b of [false, true]) {

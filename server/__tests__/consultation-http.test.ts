@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { Booking, ConfirmationEmail } from '../../app/lib/consultation-booking';
 import { NETWORK_LINK_USED } from '../../app/lib/consultation-buyer';
 import {
@@ -14,7 +14,11 @@ import {
   type ConsultationEnv,
   createMemoryCalendar,
 } from '../consultation-calendar';
-import { type ConsultationDeps, handleConsultationRequest } from '../consultation-http';
+import {
+  type ConsultationDeps,
+  calendarFailureReason,
+  handleConsultationRequest,
+} from '../consultation-http';
 import {
   consultationRateConfigFromEnv,
   createConsultationThrottle,
@@ -956,5 +960,80 @@ describe('consultation http', () => {
     });
     expect(checkouts).toHaveLength(1);
     expect((await networkLedger.get('jti-throttle'))?.status).toBe('open');
+  });
+  it('returns 503 with a retry message and logs only a safe reason when the calendar read fails', async () => {
+    const { deps } = harness();
+    const failing: CalendarPort = {
+      ...(deps.calendar as CalendarPort),
+      busy: async () => {
+        throw new Error('google-auth');
+      },
+    };
+    const logged = vi.spyOn(console, 'error').mockImplementation(() => {});
+    try {
+      const response = await handleConsultationRequest(
+        request('/api/consultation/availability?hours=1'),
+        { ...deps, calendar: failing },
+      );
+      expect(response.status).toBe(503);
+      expect(await response.json()).toEqual({
+        error: 'calendar-unavailable',
+        message: 'Open slots cannot be loaded right now. Try again shortly.',
+      });
+      expect(logged).toHaveBeenCalledWith(
+        'consultation availability: calendar read failed (google-auth)',
+      );
+    } finally {
+      logged.mockRestore();
+    }
+  });
+
+  it('never logs an unrecognized calendar error message', () => {
+    expect(calendarFailureReason(new Error('google-calendar:403'))).toBe('google-calendar:403');
+    expect(calendarFailureReason(new Error('calendar-busy-integrity'))).toBe(
+      'calendar-busy-integrity',
+    );
+    expect(calendarFailureReason(new Error('token=secret-value'))).toBe('unknown');
+    const badKey = new Error('invalid key material');
+    badKey.name = 'DataError';
+    expect(calendarFailureReason(badKey)).toBe('google-credential-format');
+    expect(calendarFailureReason('plain string')).toBe('unknown');
+  });
+  it('maps unlisted codes with a known prefix to unknown', async () => {
+    const unlisted = [
+      'calendar-private-person-name',
+      'stripe-private-person-name',
+      'provider-private-person-name',
+      'google-calendar:999',
+      'google-calendar:403-private',
+      '__proto__',
+    ];
+    for (const code of unlisted) {
+      expect(calendarFailureReason(new Error(code))).toBe('unknown');
+    }
+    const { deps } = harness();
+    const failing: CalendarPort = {
+      ...(deps.calendar as CalendarPort),
+      busy: async () => {
+        throw new Error('calendar-private-person-name');
+      },
+    };
+    const logged = vi.spyOn(console, 'error').mockImplementation(() => {});
+    try {
+      const response = await handleConsultationRequest(
+        request('/api/consultation/availability?hours=1'),
+        { ...deps, calendar: failing },
+      );
+      expect(response.status).toBe(503);
+      expect(await response.json()).toEqual({
+        error: 'calendar-unavailable',
+        message: 'Open slots cannot be loaded right now. Try again shortly.',
+      });
+      expect(logged.mock.calls).toEqual([
+        ['consultation availability: calendar read failed (unknown)'],
+      ]);
+    } finally {
+      logged.mockRestore();
+    }
   });
 });

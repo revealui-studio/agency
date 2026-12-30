@@ -61,14 +61,14 @@ export const OUTCOME_OPTIONS = [
   },
   {
     value: 'launch',
-    label: 'Launch: $14,500 (one domain, up to 3 Adapters, Owner Edition included)',
+    label: 'Launch: $14,500 (one domain, up to 4 Adapters, Owner Edition included)',
   },
   { value: 'care', label: 'Care: $1,997/mo (optional ongoing support)' },
 ] as const satisfies readonly { value: Outcome; label: string }[];
 
 export const PLACES_OPTIONS = [
   { value: 'one', label: 'One business, one domain' },
-  { value: 'many', label: 'More than one domain ($297 per extra domain)' },
+  { value: 'many', label: 'More than one domain ($297 per extra root domain)' },
 ] as const satisfies readonly { value: Places; label: string }[];
 
 export const QUOTE_CALCULATOR_HEADING = 'Find your starting point.' as const;
@@ -95,7 +95,7 @@ export const PROOF_QUOTE_DETAIL =
 export const CARE_QUOTE_DETAIL = CARE.description;
 
 export const LAUNCH_QUOTE_DETAIL =
-  'Up to 3 Adapters, set up on one domain. Launch includes Owner Edition for your domain, with the first year of updates and support. You own the result.' as const;
+  'Up to 4 Adapters, set up on one domain. Launch includes Owner Edition for your domain, with the first year of updates and support. You own the result.' as const;
 
 export const QUOTE_OWNERSHIP = [
   'You own the accounts and the data.',
@@ -206,7 +206,7 @@ function stageBLines(answers: QuoteAnswers): readonly QuoteLine[] {
   if (answers.stageB === true) {
     lines.push({
       id: 'stage-b-list',
-      title: 'Each extra domain',
+      title: 'Each extra root domain',
       price: STAGE_B_PRICE,
       detail: EXTRA_DOMAIN_LINE,
       highlighted: true,
@@ -250,7 +250,7 @@ function adapterLines(answers: QuoteAnswers): readonly QuoteLine[] {
       price: formatUsdFromCents(ADAPTER_CENTS * extras),
       detail: onPilot
         ? `2nd and later Adapters are ${ADAPTER.price} each. One tool category per unit.`
-        : `4th and later Adapters are ${ADAPTER.price} each. One tool category per unit.`,
+        : `5th and later Adapters are ${ADAPTER.price} each. One tool category per unit.`,
       highlighted: true,
     });
   }
