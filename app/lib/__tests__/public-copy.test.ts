@@ -361,37 +361,30 @@ describe('public copy gates', () => {
     const favicon = readFileSync(path.join(repoRoot, 'public/favicon.svg'), 'utf8');
     const mark = readFileSync(path.join(repoRoot, 'public/revealui-mark.svg'), 'utf8');
     const nav = readFileSync(path.join(repoRoot, 'app/components/NavBar.tsx'), 'utf8');
-    const pathCount = (mark.match(/<path/g) ?? []).length;
-    const viaCount = (mark.match(/<circle/g) ?? []).length;
+    // Canonical Dec 5, 2026 optically centered Circuit-R, traced to vector on Jan 1, 2027.
     expect(mark).toContain('viewBox="0 0 512 512"');
-    expect(pathCount).toBeGreaterThanOrEqual(70);
-    expect(viaCount).toBeGreaterThanOrEqual(50);
-    expect(mark).toContain('Q207,159');
-    // Locked kit master: true alpha, translate(-310,-320). sha256 a9403150…
-    expect(mark).toContain('translate(256,256) scale(1.06) translate(-310,-320)');
+    expect(mark).toContain('id="circuit-r-light"');
+    expect(mark).toContain('linearGradient id="flesh-light"');
+    expect(mark).toContain('fill-rule="evenodd"');
+    expect(mark).not.toContain('Q207,159');
+    expect(mark).not.toContain('translate(-310,-320)');
     expect(mark).not.toContain('translate(-300');
     expect(mark).not.toContain('translate(-330');
     expect(mark).not.toContain('<rect');
     expect(mark).not.toContain('#060d1a');
-    expect(mark).toContain('mask="url(#cm)"');
-    expect(mark).toContain('maskUnits="userSpaceOnUse"');
-    expect(mark).toContain('#0a2c5a');
-    expect(mark).toContain('#002247');
-    expect(mark).toContain('#0e3468');
-    expect(mark).toContain('#9fc9ff');
-    expect(mark).toContain('#f0b519');
+    expect(mark).not.toContain('mask="url(#cm)"');
+    expect(mark).not.toContain('<script');
+    expect(mark).not.toContain('foreignObject');
     expect(mark).not.toContain('#164687');
     expect(mark).not.toContain('#1e57a8');
     expect(mark).not.toContain('#e8f1ff');
-    expect(mark).not.toContain('#f8fafd');
     expect(mark).not.toContain('M26 50');
     expect(mark).not.toContain('M34 11');
     expect(mark).not.toContain('viewBox="0 0 82 100"');
-    expect(mark).not.toContain('fill="#003d94"');
     expect(mark).not.toContain('rx="22"');
     expect(mark).toBe(favicon);
     expect(createHash('sha256').update(mark).digest('hex')).toBe(
-      'a94031503236900c7711cc3c9b766e584fc1079ff820a05a969e8cc1d7acfa33',
+      '446397e05bd568a3bbbb301028dd2541c52aafefc8189e4ca332af6ef7bc370e',
     );
     expect(nav).toContain('RevealUIWordmark');
     expect(nav).toContain('aria-label="RevealUI Studio home"');
